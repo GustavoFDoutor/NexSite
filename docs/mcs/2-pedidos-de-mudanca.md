@@ -50,13 +50,13 @@ Cada pedido responde, antes de ir ao CCB:
 
 | CR | Título | Tipo | Origem | Prioridade | Tamanho | Decisão do CCB | Situação |
 |---|---|---|---|---|---|---|---|
-| [CR-01](#cr-01-contraste-das-cores) | Contraste das cores (âmbar, texto de exemplo, borda dos campos) | Corretiva | A01/P05, A05, A06 | Alta | P | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
+| [CR-01](#cr-01-contraste-das-cores) | Contraste das cores (âmbar, texto de exemplo, borda dos campos) | Corretiva | A01/P05, A05, A06 | Alta | P | Aprovado em 03/12/2026 (4 a 0) | Implementado (branch `cr/01-contraste`) |
 | [CR-02](#cr-02-rótulos-e-foco-nos-campos-de-busca-e-filtro) | Rótulos e foco nos campos de busca e filtro | Corretiva | A02/P07, A07 | Alta | M | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
 | [CR-03](#cr-03-estrutura-das-páginas-h1-main-e-pular-para-o-conteúdo) | Estrutura das páginas: `h1`, `main` e "Pular para o conteúdo" | Corretiva | A03, A04, A08 | Média | M | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
 | [CR-04](#cr-04-taxa-de-contato-acima-de-100) | Taxa de contato acima de 100% | Corretiva | P01 | Média | P ou M | Aprovado em 03/12/2026 (4 a 0), opção A | Aprovado |
 | [CR-05](#cr-05-consistência-e-navegação-do-admin) | Consistência: abas do admin com Voltar, aviso no lugar do `alert()`, nome único do botão | Corretiva | P02, P03, P08 | Baixa | P | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
-| [CR-06](#cr-06-testes-de-regressão-automáticos-nos-pull-requests) | Testes de regressão automáticos nos pull requests | Preventiva | Processo de MCS | Alta | M | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
-| [CR-07](#cr-07-prévias-do-site-por-branch-no-cloudflare) | Prévias do site por branch no Cloudflare | Adaptativa | Falha do check no PR #1 | Alta (Emergencial) | P | Confirmado em 03/12/2026 (4 a 0) | Implementado |
+| [CR-06](#cr-06-testes-de-regressão-automáticos-nos-pull-requests) | Testes de regressão automáticos nos pull requests | Preventiva | Processo de MCS | Alta | M | Aprovado em 03/12/2026 (4 a 0) | Concluído (PR #3) |
+| [CR-07](#cr-07-prévias-do-site-por-branch-no-cloudflare) | Prévias do site por branch no Cloudflare | Adaptativa | Falha do check no PR #1 | Alta (Emergencial) | P | Confirmado em 03/12/2026 (4 a 0) | Concluído (PR #1) |
 | [CR-08](#cr-08-filtros-ativos-visíveis-no-celular) | Filtros ativos visíveis no celular | Perfectiva | P04 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
 | [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
 
