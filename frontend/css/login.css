@@ -22,7 +22,7 @@ body{background:var(--surface);}
 /* ===== Formulário (direita) ===== */
 .form-panel{display:flex;align-items:center;justify-content:center;padding:40px;}
 .form-box{width:100%;max-width:380px;}
-.form-box h2{font-size:28px;font-weight:500;margin-bottom:8px;}
+.form-box h1{font-family:inherit;font-size:28px;font-weight:500;margin-bottom:8px;}   /* h1 desde o CR-03, com a mesma aparência do antigo h2 */
 .form-box .sub{font-size:15px;color:var(--muted);margin-bottom:36px;}
 .row-between{display:flex;justify-content:space-between;align-items:center;margin:-6px 0 24px;}
 .checkbox-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);}
@@ -50,7 +50,7 @@ body{background:var(--surface);}
   .form-box{max-width:420px;}
 }
 @media (max-width:700px){
-  .form-box h2{font-size:25px;}
+  .form-box h1{font-size:25px;}
   .form-box .sub{margin-bottom:26px;font-size:14.5px;}
   .row-between{margin-bottom:20px;}
   .checkbox-row{font-size:14px;min-height:32px;}
