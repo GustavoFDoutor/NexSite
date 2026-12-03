@@ -859,8 +859,8 @@ async function iniciarBusca() {
 
     function mostrarFavoritasIndisponiveis() {
         const usuario = obterUsuarioLogado();
-        if (usuario && usuario.token) { // conta de empresa
-            mostrarMensagem(lista, 'Favoritas indisponíveis', 'Contas de empresa não podem favoritar empresas.', false);
+        if (usuario && usuario.token) { // conta de empresa ou de administrador
+            mostrarMensagem(lista, 'Favoritas indisponíveis', msgNaoFavorita(usuario), false);
             return;
         }
         const entrar = criar('a', null, 'Entrar');
@@ -1881,7 +1881,9 @@ function iniciarAvaliacoes(empresa) {
             return;
         }
         if (usuario.tipoPerfil !== 'USUARIO') {
-            areaForm.replaceChildren(criar('p', 'vazio', 'Contas de empresa não podem avaliar outras empresas.'));
+            areaForm.replaceChildren(criar('p', 'vazio', usuario.tipoPerfil === 'ADMIN'
+                ? 'A conta de administrador não avalia empresas.'
+                : 'Contas de empresa não podem avaliar outras empresas.'));
             return;
         }
         areaForm.replaceChildren(criar('p', 'vazio', 'Carregando…'));
@@ -2431,6 +2433,13 @@ async function chamarApiAutenticada(caminho, { method = 'GET', corpo } = {}) {
 
 let _favoritos = null; // ids das favoritas do usuário logado (null = ainda não carregado)
 
+// Quem não é conta de pessoa (empresa ou administrador) não favorita: a mensagem diz qual é a conta
+function msgNaoFavorita(usuario) {
+    return usuario && usuario.tipoPerfil === 'ADMIN'
+        ? 'A conta de administrador não favorita empresas.'
+        : 'Contas de empresa não podem favoritar empresas.';
+}
+
 function usuarioPodeFavoritar() {
     const usuario = obterUsuarioLogado();
     return Boolean(usuario && usuario.token && usuario.tipoPerfil === 'USUARIO');
@@ -2497,7 +2506,7 @@ async function alternarFavorito(botao, empresaId, retorno) {
         return;
     }
     if (usuario.tipoPerfil !== 'USUARIO') {
-        mostrarAviso('Contas de empresa não podem favoritar empresas.');
+        mostrarAviso(msgNaoFavorita(usuario));
         return;
     }
     if (botao.disabled) return;
