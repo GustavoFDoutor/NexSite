@@ -1,7 +1,9 @@
 package com.nexsite.backend.util;
 
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class NomeUtil {
@@ -36,10 +38,10 @@ public final class NomeUtil {
         String primeiro = maiusculaNoInicio(partes[0]); // "carla mendes" (cadastrado antes do ajuste) aparece "Carla M."
         if (partes.length == 1) return primeiro;
         String ultimo = partes[partes.length - 1];
-        return primeiro + " " + ultimo.substring(0, ultimo.offsetByCodePoints(0, 1)).toUpperCase() + ".";
+        return primeiro + " " + ultimo.substring(0, ultimo.offsetByCodePoints(0, 1)).toUpperCase(Locale.ROOT) + ".";
     }
 
-    // Ligações do nome que ficam em minúsculas no meio: "Maria da Silva", "João e Souza"
+    // Ligações que ficam em minúsculas no meio do nome ("Maria da Silva", "João e Souza"); no começo e no fim, maiúsculas
     private static final Set<String> LIGACOES = Set.of("de", "da", "do", "das", "dos", "e", "di", "du", "del");
     private static final Pattern INICIO_DE_PARTE = Pattern.compile("(^|[-'’])(\\p{L})");
 
@@ -49,11 +51,15 @@ public final class NomeUtil {
      * ("McDonald", "DiCaprio"). Espera o nome já limpo (ver limpar).
      */
     public static String capitalizar(String nome) {
-        if (nome == null || nome.isEmpty() || !nome.equals(nome.toLowerCase())) return nome;
+        // Locale.ROOT: o resultado não depende do idioma do servidor (em turco, "i" viraria "İ")
+        if (nome == null || nome.isEmpty() || !nome.equals(nome.toLowerCase(Locale.ROOT))) return nome;
         String[] palavras = nome.split(" ");
         for (int i = 0; i < palavras.length; i++) {
-            if (i > 0 && LIGACOES.contains(palavras[i])) continue;
-            palavras[i] = INICIO_DE_PARTE.matcher(palavras[i]).replaceAll(m -> m.group(1) + m.group(2).toUpperCase());
+            boolean noMeio = i > 0 && i < palavras.length - 1;
+            if (noMeio && LIGACOES.contains(palavras[i])) continue;
+            // quoteReplacement por garantia: o texto trocado nunca é lido como comando da troca (ex.: "$1")
+            palavras[i] = INICIO_DE_PARTE.matcher(palavras[i])
+                    .replaceAll(m -> Matcher.quoteReplacement(m.group(1) + m.group(2).toUpperCase(Locale.ROOT)));
         }
         return String.join(" ", palavras);
     }
@@ -61,6 +67,6 @@ public final class NomeUtil {
     private static String maiusculaNoInicio(String palavra) {
         if (palavra.isEmpty()) return palavra;
         int fim = palavra.offsetByCodePoints(0, 1);
-        return palavra.substring(0, fim).toUpperCase() + palavra.substring(fim);
+        return palavra.substring(0, fim).toUpperCase(Locale.ROOT) + palavra.substring(fim);
     }
 }
