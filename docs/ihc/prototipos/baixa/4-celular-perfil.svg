@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 600" font-family="Segoe Print, Comic Sans MS, cursive" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Esboço de baixa fidelidade: perfil no celular</title>
+  <rect x="0" y="0" width="320" height="600" fill="#fffdf6" stroke="none"/>
+  <path d="M20 14 Q20 6 30 6 L290 8 Q300 8 300 18 L302 584 Q302 594 292 594 L28 592 Q18 592 18 582 Z"/>
+  <circle cx="44" cy="36" r="9"/><text x="58" y="42" fill="#222" stroke="none" font-size="15">NexSite</text>
+  <path d="M22 56 L298 57"/>
+  <path d="M32 70 L90 70 L90 126 L32 126 Z"/><path d="M32 70 L90 126 M90 70 L32 126"/>
+  <text x="100" y="88" fill="#222" stroke="none" font-size="14">Nome da empresa</text>
+  <text x="100" y="108" fill="#555" stroke="none" font-size="10">categoria · tipo</text>
+  <text x="100" y="124" fill="#555" stroke="none" font-size="10">★★★★☆ 4,5 · 📍 cidade</text>
+  <path d="M32 140 L288 139 L289 220 L33 221 Z"/>
+  <text x="44" y="160" fill="#222" stroke="none" font-size="10">FAIXA DE PREÇO</text>
+  <text x="44" y="186" fill="#222" stroke="none" font-size="16">R$ 5 – R$ 80</text>
+  <path d="M44 200 Q150 196 270 202" stroke-dasharray="5 5"/>
+  <path d="M32 234 L288 233 L289 330 L33 331 Z"/>
+  <text x="44" y="254" fill="#222" stroke="none" font-size="10">SOBRE</text>
+  <path d="M44 274 Q150 270 270 276" stroke-dasharray="5 5"/><path d="M44 292 Q140 288 230 294" stroke-dasharray="5 5"/>
+  <path d="M32 344 L288 343 L289 440 L33 441 Z" stroke-dasharray="7 5"/>
+  <text x="44" y="364" fill="#222" stroke="none" font-size="10">AVALIAÇÕES…</text>
+  <!-- barra de contato fixa -->
+  <path d="M22 470 L298 471"/>
+  <path d="M30 482 L100 481 L101 512 L31 513 Z" fill="#ccc"/><text x="50" y="502" fill="#222" stroke="none" font-size="11">Site</text>
+  <path d="M108 482 L198 481 L199 512 L109 513 Z" fill="#ccc"/><text x="118" y="502" fill="#222" stroke="none" font-size="11">WhatsApp</text>
+  <path d="M206 482 L262 481 L263 512 L207 513 Z"/><text x="216" y="502" fill="#222" stroke="none" font-size="11">Ligar</text>
+  <path d="M268 482 L292 482 L292 512 L268 512 Z"/><text x="274" y="502" fill="#222" stroke="none" font-size="11">♡</text>
+  <!-- barra inferior -->
+  <path d="M22 530 L298 531"/>
+  <text x="38" y="566" fill="#222" stroke="none" font-size="11">Início</text>
+  <text x="104" y="566" fill="#222" stroke="none" font-size="11">Buscar</text>
+  <text x="170" y="566" fill="#222" stroke="none" font-size="11">Favoritas</text>
+  <text x="246" y="566" fill="#222" stroke="none" font-size="11">Conta</text>
+  <text x="150" y="458" fill="#c0392b" stroke="none" font-size="10">fixa no rodapé ↓</text>
+</svg>

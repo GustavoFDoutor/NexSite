@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" font-family="Segoe UI, Arial, sans-serif">
+  <title>Wireframe de média fidelidade: busca com filtros</title>
+  <rect width="1000" height="680" fill="#f2f2f2"/>
+  <rect width="1000" height="64" fill="#fff"/><line x1="0" y1="64" x2="1000" y2="64" stroke="#d6d6d6"/>
+  <circle cx="40" cy="32" r="11" fill="#9a9a9a"/><text x="58" y="38" font-size="18" font-weight="700" fill="#333">NexSite</text>
+  <rect x="180" y="14" width="400" height="36" rx="8" fill="#fff" stroke="#bbb"/><text x="194" y="37" font-size="13" fill="#999">Buscar empresas...</text>
+  <rect x="580" y="14" width="72" height="36" rx="8" fill="#444"/><text x="594" y="37" font-size="13" fill="#fff">Buscar</text>
+  <text x="820" y="37" font-size="13" fill="#333">Entrar</text><rect x="870" y="18" width="100" height="30" rx="6" fill="#555"/><text x="886" y="38" font-size="13" fill="#fff">Criar conta</text>
+  <!-- filtros -->
+  <rect x="30" y="84" width="230" height="580" rx="10" fill="#fff" stroke="#ccc"/>
+  <text x="48" y="114" font-size="16" font-weight="700" fill="#333">Filtros</text>
+  <g font-size="11" font-weight="700" fill="#777"><text x="48" y="146">FAVORITAS</text><text x="48" y="200">CATEGORIA</text><text x="48" y="352">TIPO</text><text x="48" y="430">AVALIAÇÃO</text><text x="48" y="490">LOCALIZAÇÃO</text><text x="48" y="586">FAIXA DE PREÇO</text></g>
+  <rect x="48" y="156" width="190" height="28" rx="14" fill="none" stroke="#bbb"/><text x="62" y="175" font-size="12" fill="#555">♥ Só as minhas favoritas</text>
+  <g fill="none" stroke="#999"><rect x="48" y="212" width="12" height="12" rx="2"/><rect x="48" y="236" width="12" height="12" rx="2"/><rect x="48" y="260" width="12" height="12" rx="2"/><rect x="48" y="284" width="12" height="12" rx="2"/><rect x="48" y="308" width="12" height="12" rx="2"/><rect x="48" y="364" width="12" height="12" rx="2"/><rect x="48" y="388" width="12" height="12" rx="2"/></g>
+  <g font-size="12" fill="#444"><text x="68" y="223">Tecnologia</text><text x="68" y="247">Marketing</text><text x="68" y="271">Design</text><text x="68" y="295">Educação</text><text x="68" y="319">…</text><text x="68" y="375">Prestadora de serviços</text><text x="68" y="399">Loja</text></g>
+  <g fill="none" stroke="#bbb"><rect x="48" y="442" width="52" height="26" rx="13"/><rect x="106" y="442" width="44" height="26" rx="13"/><rect x="156" y="442" width="44" height="26" rx="13"/></g>
+  <g font-size="11" fill="#555"><text x="56" y="459">★ 4,5+</text><text x="114" y="459">★ 4+</text><text x="164" y="459">★ 3+</text></g>
+  <rect x="48" y="500" width="190" height="32" rx="6" fill="#fff" stroke="#bbb"/><text x="58" y="521" font-size="12" fill="#555">Todos os estados ▾</text>
+  <rect x="48" y="540" width="190" height="32" rx="6" fill="#eee" stroke="#ccc"/><text x="58" y="561" font-size="12" fill="#999">Todas as cidades ▾</text>
+  <rect x="48" y="598" width="90" height="32" rx="6" fill="#fff" stroke="#bbb"/><rect x="148" y="598" width="90" height="32" rx="6" fill="#fff" stroke="#bbb"/>
+  <g font-size="12" fill="#999"><text x="58" y="619">R$ mín.</text><text x="158" y="619">R$ máx.</text></g>
+  <!-- resultados -->
+  <text x="282" y="108" font-size="14" fill="#444"><tspan font-weight="700">15</tspan> empresas encontradas</text>
+  <text x="742" y="108" font-size="13" fill="#777">Ordenar por</text><rect x="820" y="90" width="150" height="28" rx="6" fill="#fff" stroke="#bbb"/><text x="830" y="109" font-size="12" fill="#444">Mais recentes ▾</text>
+  <g>
+    <rect x="282" y="132" width="688" height="112" rx="10" fill="#fff" stroke="#ccc"/><rect x="302" y="152" width="44" height="44" rx="8" fill="#9a9a9a"/>
+    <text x="362" y="170" font-size="16" font-weight="700" fill="#333">Nome da empresa</text><text x="362" y="190" font-size="12" fill="#777">Categoria · Tipo de empresa</text>
+    <text x="362" y="210" font-size="12" fill="#777">Descrição curta da empresa</text><text x="362" y="232" font-size="12" fill="#555">★ 4,5 (2)    📍 Cidade, UF    R$ 5 – R$ 80</text>
+    <rect x="850" y="152" width="100" height="32" rx="6" fill="#444"/><text x="866" y="173" font-size="12" fill="#fff">Ver empresa</text>
+    <rect x="918" y="196" width="32" height="32" rx="6" fill="#fff" stroke="#bbb"/><text x="927" y="217" font-size="13" fill="#555">♡</text>
+  </g>
+  <g>
+    <rect x="282" y="258" width="688" height="112" rx="10" fill="#fff" stroke="#ccc"/><rect x="302" y="278" width="44" height="44" rx="8" fill="#9a9a9a"/>
+    <text x="362" y="296" font-size="16" font-weight="700" fill="#333">Nome da empresa</text><text x="362" y="316" font-size="12" fill="#777">Categoria · Tipo de empresa</text>
+    <text x="362" y="336" font-size="12" fill="#777">Descrição curta da empresa</text><text x="362" y="358" font-size="12" fill="#555">Sem avaliações    📍 Cidade, UF    R$ 10 – R$ 100</text>
+    <rect x="850" y="278" width="100" height="32" rx="6" fill="#444"/><text x="866" y="299" font-size="12" fill="#fff">Ver empresa</text>
+    <rect x="918" y="322" width="32" height="32" rx="6" fill="#fff" stroke="#bbb"/><text x="927" y="343" font-size="13" fill="#555">♡</text>
+  </g>
+  <rect x="282" y="384" width="688" height="112" rx="10" fill="#fff" stroke="#ccc"/>
+  <rect x="282" y="510" width="688" height="112" rx="10" fill="#fff" stroke="#ccc"/>
+  <g font-size="13" fill="#555"><text x="560" y="650">←</text><rect x="584" y="634" width="26" height="26" rx="5" fill="#444"/><text x="592" y="652" fill="#fff">1</text><text x="624" y="652">2</text><text x="648" y="652">→</text></g>
+</svg>

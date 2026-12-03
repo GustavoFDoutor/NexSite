@@ -77,12 +77,14 @@ frontend/              → site (HTML/CSS/JS puro)
 backend/               → API (Spring Boot + PostgreSQL) e os testes (backend/src/test)
 docs/ARQUITETURA.md    → arquitetura, banco de dados (modelagem com diagrama, backup, segurança) e
                          infraestrutura (camadas, protocolos, provisionamento, orquestração, observabilidade)
+docs/ihc/              → Interação Humano-Computador: usuários e personas, tarefas e diálogo, protótipos
+                         (baixa, média e alta fidelidade), heurísticas de Nielsen e acessibilidade
 scripts/               → backup-banco.ps1 e restaurar-banco.ps1 (cópia do banco com o pg_dump)
 ```
 
 **Ordem dos scripts:** toda página carrega `js/config.js`, depois `js/nucleo.js` e só então o(s) arquivo(s) dela (ex.: `perfil.html` carrega `perfil.js`; `editar-empresa.html` carrega `campos-empresa.js`, `seguranca-conta.js` e `editar-empresa.js`). São `<script>` comuns, sem `import`, para o site funcionar também aberto direto do disco. O início (no fim do `nucleo.js`) só chama as funções `iniciar...` que existem na página. Uma função nova usada por mais de uma página vai para o `nucleo.js`.
 
-Para a visão de arquitetura e infraestrutura (com os diagramas), veja **[docs/ARQUITETURA.md](docs/ARQUITETURA.md)**.
+Para a visão de arquitetura e infraestrutura (com os diagramas), veja **[docs/ARQUITETURA.md](docs/ARQUITETURA.md)**. Para a parte de usabilidade e acessibilidade, veja **[docs/ihc/](docs/ihc/README.md)**.
 
 Cada página carrega `css/base.css` e depois o seu próprio CSS, que pode ajustar algo do base (por isso a ordem dos `<link>` importa). Nenhum HTML tem `<style>`, `style="..."` ou `onclick` (a única exceção são as alturas das barrinhas do gráfico ilustrativo da home).
 
