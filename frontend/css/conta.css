@@ -25,7 +25,7 @@ h2{font-size:19px;font-weight:600;}
   width:38px;height:38px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);
   display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;cursor:pointer;
 }
-.co-fav.favorita{color:var(--beacon-dark);border-color:var(--beacon);background:#FEF6E7;}
+.co-fav.favorita{color:var(--beacon-text);border-color:var(--beacon);background:#FEF6E7;}
 .co-fav:disabled{opacity:.6;cursor:default;}
 
 /* ===== Minhas avaliações ===== */

@@ -41,7 +41,7 @@ Telas do site rodando, com os dados fictícios do banco de teste. No computador,
 | Elemento | Escolha |
 |---|---|
 | Cor principal (cobalto) | `#1F3A8F`: botões principais, links, item ativo |
-| Cor de destaque (âmbar) | `#F2A93B`: estrelas, favoritos, selo de destaque |
+| Cor de destaque (âmbar) | `#F2A93B`: estrelas, favoritos, selo de destaque. Textos em âmbar usam o tom escuro `#8A5A00`, para ter contraste (CR-01) |
 | Texto e fundo | `#14161F` sobre `#F1F2F6` e cartões brancos |
 | Texto secundário | `#5B5F6B` |
 | Estados | Sucesso `#1E7B45`, erro `#B42318` |

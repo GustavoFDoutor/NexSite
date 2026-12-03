@@ -1,6 +1,6 @@
 # 5. Acessibilidade
 
-O NexSite foi auditado contra os critérios de nível **A e AA da WCAG 2.1**, as diretrizes internacionais em que o e-MAG (Modelo de Acessibilidade em Governo Eletrônico) se baseia. Resultado: **a maior parte dos critérios é atendida**. Ficaram 8 pontos a corrigir, sendo os mais importantes o contraste do texto em âmbar e os campos de filtro sem rótulo.
+O NexSite foi auditado contra os critérios de nível **A e AA da WCAG 2.1**, as diretrizes internacionais em que o e-MAG (Modelo de Acessibilidade em Governo Eletrônico) se baseia. Resultado: **a maior parte dos critérios é atendida**. Ficaram 8 pontos a corrigir, sendo os mais importantes o contraste do texto em âmbar e os campos de filtro sem rótulo. O contraste (A01, A05 e A06) já foi corrigido pelo pedido de mudança CR-01; os demais estão nos pedidos CR-02 e CR-03 (veja [docs/mcs](../mcs/2-pedidos-de-mudanca.md)).
 
 ## 5.1 Como foi feita a auditoria
 
@@ -35,9 +35,9 @@ Mínimo exigido (AA): **4,5:1** para texto normal, **3:1** para texto grande e p
 | Links e botões | `#1F3A8F` e branco | 10,2:1 | Atende |
 | Erro | `#B42318` sobre branco | 6,6:1 | Atende |
 | Sucesso | `#1E7B45` sobre branco | 5,3:1 | Atende |
-| **Texto âmbar** (nota "★ 4,5", tipo, "Novo", "Patrocinado", favorita) | `#D98F1F` sobre `#FEF0DB` / branco | **2,4 a 2,7:1** | **Não atende** (A01) |
-| **Texto de exemplo** (placeholder) | `#9498A3` sobre branco | **2,9:1** | **Não atende** (A05) |
-| **Borda dos campos** | `#DEE1E8` sobre branco | **1,3:1** | **Não atende** (A06) |
+| Texto âmbar (nota "★ 4,5", tipo, "Novo", "Patrocinado", favorita) | `#8A5A00` sobre `#FEF0DB` / branco (antes `#D98F1F`: 2,4 a 2,7:1) | 5,3 a 5,9:1 | Atende (A01, corrigido pelo CR-01) |
+| Texto de exemplo (placeholder) | `#6B7080` sobre branco (antes `#9498A3`: 2,9:1) | 4,9:1 | Atende (A05, corrigido pelo CR-01) |
+| Borda dos campos | `#8A8F9C` sobre branco (antes `#DEE1E8`: 1,3:1) | 3,2:1 | Atende (A06, corrigido pelo CR-01) |
 | Estrela cheia (ícone) | `#F2A93B` sobre branco | 2,0:1 | Aceitável: a nota também aparece em número ao lado |
 
 ## 5.4 Checklist WCAG 2.1 (A e AA)
@@ -48,10 +48,10 @@ Mínimo exigido (AA): **4,5:1** para texto normal, **3:1** para texto grande e p
 | 1.3.1 Informações e relações | A | Parcial | Filtros sem rótulo (A02); busca e login sem título `h1` (A03); 4 páginas sem `main` (A08) |
 | 1.3.5 Identificar o propósito da entrada | AA | Atende | `autocomplete` nos campos pessoais |
 | 1.4.1 Uso de cor | A | Atende | Erros e favoritos também têm texto ou símbolo |
-| 1.4.3 Contraste (mínimo) | AA | Não atende | A01 e A05 |
+| 1.4.3 Contraste (mínimo) | AA | Atende | A01 e A05 corrigidos pelo CR-01 |
 | 1.4.4 Redimensionar texto | AA | Atende | Tamanhos relativos e layout responsivo |
 | 1.4.10 Refluxo | AA | Atende | Sem rolagem horizontal a 375 px |
-| 1.4.11 Contraste não textual | AA | Não atende | Borda dos campos (A06) |
+| 1.4.11 Contraste não textual | AA | Atende | Borda dos campos (A06) corrigida pelo CR-01 |
 | 2.1.1 Teclado | A | Atende | Todos os controles são links, botões ou campos nativos |
 | 2.1.2 Sem bloqueio do teclado | A | Atende | Esc e "Cancelar" fecham as janelas |
 | 2.4.1 Ignorar blocos | A | Não atende | Não há link "Pular para o conteúdo" (A04) |
@@ -73,12 +73,12 @@ Mínimo exigido (AA): **4,5:1** para texto normal, **3:1** para texto grande e p
 
 | Código | Problema | Critério | Gravidade | Correção sugerida |
 |---|---|---|---|---|
-| A01 | Texto âmbar com contraste de 2,4 a 2,7:1 | 1.4.3 | Alta | Usar `#8A5A00` (já usado no site) nos textos âmbar: 5,3:1 sobre o fundo da etiqueta |
+| A01 | Texto âmbar com contraste de 2,4 a 2,7:1 | 1.4.3 | Alta | Usar `#8A5A00` (já usado no site) nos textos âmbar: 5,3:1 sobre o fundo da etiqueta **Resolvido (CR-01)** |
 | A02 | Estado, cidade, preço mínimo e máximo (Busca e Filtros) e a caixa de busca do topo sem rótulo acessível | 1.3.1, 3.3.2 | Alta | `<label>` ligado ao campo ou `aria-label` ("Estado", "Preço mínimo"…) |
 | A03 | Busca e Entrar não têm título `h1` | 1.3.1, 2.4.6 | Média | Título principal em `h1` (pode ficar visualmente igual) |
 | A04 | Sem link "Pular para o conteúdo" | 2.4.1 | Média | Link escondido que aparece ao receber foco e leva ao `main` |
-| A05 | Texto de exemplo com contraste de 2,9:1 | 1.4.3 | Baixa | Escurecer para `#6B7080` ou mais |
-| A06 | Borda dos campos com contraste de 1,3:1 | 1.4.11 | Média | Borda `#8A8F9C` (3,2:1) |
+| A05 | Texto de exemplo com contraste de 2,9:1 | 1.4.3 | Baixa | Escurecer para `#6B7080` ou mais **Resolvido (CR-01)** |
+| A06 | Borda dos campos com contraste de 1,3:1 | 1.4.11 | Média | Borda `#8A8F9C` (3,2:1) **Resolvido (CR-01)** |
 | A07 | A caixa de busca não mostra foco | 2.4.7 | Média | Contorno na barra de busca quando o campo recebe foco (`:focus-within`) |
 | A08 | Início, Criar conta, Entrar e Filtros não marcam a região principal (`main`) | 1.3.1 | Média | Envolver o conteúdo principal em `<main>` (também é o destino do A04) |
 

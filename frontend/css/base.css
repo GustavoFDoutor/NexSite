@@ -15,7 +15,9 @@
   --beacon-dark:#D98F1F;
   --success:#1E7B45;
   --muted:#5B5F6B;
-  --line:#DEE1E8;
+  --line:#DEE1E8;        /* divisórias e bordas de cartões (decorativas) */
+  --line-field:#8A8F9C;  /* borda de campos de formulário: 3,2:1 sobre branco (WCAG 1.4.11, CR-01) */
+  --beacon-text:#8A5A00; /* âmbar para TEXTO: 5,3:1 sobre #FEF0DB (WCAG 1.4.3, CR-01) */
 }
 
 /* ===== Base ===== */
@@ -34,7 +36,7 @@ header{background:var(--surface);border-bottom:1px solid var(--line);position:st
 .header-actions{display:flex;gap:10px;margin-left:auto;flex-shrink:0;min-width:0;}
 
 /* Barra de busca do cabeçalho */
-.search-bar{flex:1;display:flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;max-width:640px;}
+.search-bar{flex:1;display:flex;border:1.5px solid var(--line-field);border-radius:9px;overflow:hidden;max-width:640px;}
 .search-bar input{flex:1;min-width:0;border:none;padding:12px 16px;font-size:14.5px;font-family:inherit;outline:none;}
 .search-bar button{background:var(--ink);color:#fff;padding:0 22px;flex-shrink:0;font-weight:600;font-size:14px;}
 
@@ -76,11 +78,11 @@ a.user-name:hover,a.user-name:focus-visible{color:var(--cobalt);text-decoration:
 .chip{font-size:11.5px;padding:4px 9px;border-radius:5px;background:var(--surface);border:1px solid var(--line);color:var(--muted);}
 .sponsor-tag{
   font-size:11px;font-weight:700;letter-spacing:.02em;padding:4px 8px;border-radius:5px;
-  background:#FEF0DB;color:var(--beacon-dark);white-space:nowrap;
+  background:#FEF0DB;color:var(--beacon-text);white-space:nowrap;
 }
 
 /* Nota média e estrelas */
-.co-rating{font-weight:600;color:var(--beacon-dark);}
+.co-rating{font-weight:600;color:var(--beacon-text);}
 .co-rating.sem{font-weight:500;color:var(--muted);}
 .estrelas{position:relative;display:inline-block;font-size:16px;line-height:1;letter-spacing:1px;color:#CBD0DA;white-space:nowrap;vertical-align:middle;}
 .estrelas::before{content:'★★★★★';}
@@ -96,7 +98,7 @@ a.user-name:hover,a.user-name:focus-visible{color:var(--cobalt);text-decoration:
 .field{margin-bottom:18px;}
 .field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;}
 .field input{
-  width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:8px;
+  width:100%;padding:13px 14px;border:1.5px solid var(--line-field);border-radius:8px;
   font-size:15px;font-family:inherit;outline:none;transition:border-color .15s;
 }
 .field input:focus{border-color:var(--cobalt);}
@@ -203,7 +205,7 @@ body.tem-nav-app .aviso-flutuante.aviso-servidor{top:84px;bottom:auto;transform:
 
 /* Selo dos anúncios patrocinados (cartões e perfil) */
 .selo-patrocinado{
-  display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--beacon-dark);
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--beacon-text);
   background:#FEF6E7;border:1px solid var(--beacon);padding:2px 8px;border-radius:5px;margin-bottom:6px;
 }
 .p-tags .selo-patrocinado{font-size:12.5px;padding:4px 11px;border-radius:999px;margin-bottom:0;background:var(--ink);border-color:var(--ink);color:#fff;}
