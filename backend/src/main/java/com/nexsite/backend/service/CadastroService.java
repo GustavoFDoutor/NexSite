@@ -63,6 +63,7 @@ public class CadastroService {
             if (!NomeUtil.ehNomeCompleto(nome)) {
                 throw new RegraNegocioException("Informe o nome completo (nome e sobrenome).");
             }
+            nome = NomeUtil.capitalizar(nome); // "carla mendes" -> "Carla Mendes" (com alguma maiúscula, fica como veio)
         }
 
         // Para empresa o CNPJ é obrigatório e precisa ter dígitos verificadores corretos;

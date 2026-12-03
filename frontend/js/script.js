@@ -2592,7 +2592,9 @@ function iniciarDesempenho() {
         grafico.setAttribute('aria-label', `Visitas por dia: ${numero.format(a.visitas)} no total, no máximo ${numero.format(maiorDia)} num dia.`);
         document.getElementById('desEixoInicio').textContent = dataCurta(d.de);
         document.getElementById('desEixoFim').textContent = 'Hoje';
+        // Sem nenhuma visita no período: só o aviso, sem um gráfico em branco
         document.getElementById('desVazio').hidden = a.visitas > 0;
+        secao.querySelector('.des-grafico-area').hidden = a.visitas === 0;
     }
 
     async function carregar(dias) {

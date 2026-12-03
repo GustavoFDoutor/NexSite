@@ -17,7 +17,9 @@ class NomeUtilTest {
             "Maria da Silva,       Maria S.",
             "Maria,                Maria",
             "'  João   souza  ',   João S.",
-            "Ana Élida,            Ana É."
+            "Ana Élida,            Ana É.",
+            "carla mendes,         Carla M.",
+            "élida,                Élida"
     })
     void abrevia(String nome, String esperado) {
         assertThat(NomeUtil.abreviar(nome)).isEqualTo(esperado);
@@ -48,5 +50,20 @@ class NomeUtilTest {
     @ValueSource(strings = {"   "})
     void semNomeViraUsuario(String nome) {
         assertThat(NomeUtil.abreviar(nome)).isEqualTo("Usuário");
+    }
+
+    @ParameterizedTest(name = "\"{0}\" vira \"{1}\"")
+    @CsvSource(delimiter = '|', value = {
+            "carla mendes              | Carla Mendes",
+            "maria da silva e souza    | Maria da Silva e Souza",
+            "ana-clara d'ávila         | Ana-Clara D'Ávila",
+            "élida dos santos          | Élida dos Santos",
+            "da silva maria            | Da Silva Maria",
+            "McDonald souza            | McDonald souza",
+            "Maria da Silva            | Maria da Silva",
+            "JOÃO SOUZA                | JOÃO SOUZA"
+    })
+    void capitaliza(String nome, String esperado) {
+        assertThat(NomeUtil.capitalizar(nome)).isEqualTo(esperado);
     }
 }

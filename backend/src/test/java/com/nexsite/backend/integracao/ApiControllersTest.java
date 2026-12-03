@@ -368,6 +368,32 @@ class ApiControllersTest extends TesteComBanco {
     }
 
     @Test
+    @DisplayName("tipos com nome fixo não aceitam número no lugar do nome (ex.: tipoPerfil 0, tipo de evento 0)")
+    void numeroNoLugarDoTipoRecusado() throws Exception {
+        Empresa loja = criarEmpresa("Loja");
+        Resposta cadastro = chamar(post("/api/auth/cadastro").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"nome\":\"Ana Souza\",\"email\":\"ana-num@teste.com\",\"senha\":\"senha-forte-123\",\"tipoPerfil\":0}"));
+        assertThat(cadastro.status()).isEqualTo(400);
+        assertThat(usuarios.findByEmail("ana-num@teste.com")).isEmpty();
+
+        Resposta evento = chamar(post("/api/empresas/" + loja.getId() + "/eventos").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"tipo\":0}"));
+        assertThat(evento.status()).isEqualTo(400);
+        assertThat(chamar(post("/api/empresas/" + loja.getId() + "/eventos").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"tipo\":\"VISITA\"}")).status()).isEqualTo(204);
+    }
+
+    @Test
+    @DisplayName("cadastro: nome de pessoa todo em minúsculas ganha as iniciais maiúsculas; com maiúscula, fica como veio")
+    void nomeEmMinusculasCapitalizado() throws Exception {
+        String corpo = "{\"nome\":\"%s\",\"email\":\"%s\",\"senha\":\"senha-forte-123\",\"tipoPerfil\":\"USUARIO\"}";
+        chamar(post("/api/auth/cadastro").contentType(MediaType.APPLICATION_JSON).content(corpo.formatted("  carla   da silva ", "carla@teste.com")));
+        chamar(post("/api/auth/cadastro").contentType(MediaType.APPLICATION_JSON).content(corpo.formatted("Ronald McDonald", "ronald@teste.com")));
+        assertThat(usuarios.findByEmail("carla@teste.com").orElseThrow().getNome()).isEqualTo("Carla da Silva");
+        assertThat(usuarios.findByEmail("ronald@teste.com").orElseThrow().getNome()).isEqualTo("Ronald McDonald");
+    }
+
+    @Test
     @DisplayName("avaliação: nota quebrada (4.5) ou em texto dá 400 com mensagem clara, e nada é gravado; comentário longo cita \"comentário\"")
     void notaQuebradaRecusada() throws Exception {
         Usuario maria = criarPessoa("Maria Souza");
