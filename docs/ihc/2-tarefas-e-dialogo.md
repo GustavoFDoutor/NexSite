@@ -91,7 +91,7 @@ flowchart TD
     O --> O1["2.1 Enviar o logo"]
     O --> O2["2.2 Adicionar até 6 fotos ou remover"]
     Q --> Q1["4.1 Escolher 7 ou 30 dias"]
-    Q --> Q2["4.2 Ler visitas, cliques e taxa de contato"]
+    Q --> Q2["4.2 Ler visitas, cliques e cliques por visita"]
 ```
 
 **Plano 0:** qualquer subtarefa, em qualquer ordem, quando a empresa quiser.

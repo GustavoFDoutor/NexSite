@@ -70,12 +70,14 @@ function iniciarDesempenho() {
             cartao('Cliques no site', a.site, p.site, d.dias)
         );
 
-        // Taxa de contato: de cada 100 visitas, quantas viraram um clique em algum contato
+        // Cliques por visita (CR-04): média de cliques em contatos para cada visita.
+        // Não é porcentagem: cada pessoa conta uma visita por dia, mas cada clique conta separado,
+        // então a média pode passar de 1 (antes aparecia, por exemplo, "300%", que parecia erro).
         const ctr = document.getElementById('desCtr');
         if (a.visitas > 0) {
-            const taxa = Math.round((a.cliques / a.visitas) * 100);
-            ctr.replaceChildren('Taxa de contato: ', criar('b', null, `${taxa}%`),
-                ` (${numero.format(a.cliques)} ${a.cliques === 1 ? 'clique' : 'cliques'} em contatos a cada ${numero.format(a.visitas)} ${a.visitas === 1 ? 'visita' : 'visitas'}).`);
+            const media = (a.cliques / a.visitas).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+            ctr.replaceChildren('Cliques por visita: ', criar('b', null, media),
+                ` (${numero.format(a.cliques)} ${a.cliques === 1 ? 'clique' : 'cliques'} em contatos e ${numero.format(a.visitas)} ${a.visitas === 1 ? 'visita' : 'visitas'} no período).`);
         } else {
             ctr.textContent = '';
         }
