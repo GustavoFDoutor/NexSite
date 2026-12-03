@@ -20,6 +20,7 @@ import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import tools.jackson.databind.DatabindException;
 
+import java.sql.SQLException;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -133,8 +134,9 @@ public class GlobalExceptionHandler {
         Throwable causa = NestedExceptionUtils.getMostSpecificCause(ex);
         String detalhe = causa.getMessage() == null ? "" : causa.getMessage().toLowerCase();
 
-        if (detalhe.contains("duplicate key") || detalhe.contains("unique")) {
-            // O PostgreSQL informa a coluna na mensagem: "Key (email)=(...) already exists."
+        if (valorRepetido(ex, detalhe)) {
+            // O PostgreSQL informa a coluna na mensagem, igual em qualquer idioma:
+            // "Key (email)=(...) already exists." / "Chave (email)=(...) já existe."
             if (detalhe.contains("(email)")) {
                 return erro(HttpStatus.CONFLICT, "Este e-mail já está em uso.");
             }
@@ -159,6 +161,22 @@ public class GlobalExceptionHandler {
         // Qualquer outra violação (coluna obrigatória vazia etc.) é problema nosso, não do usuário
         log.error("Violação de integridade não esperada", ex);
         return erro(HttpStatus.INTERNAL_SERVER_ERROR, "Erro ao salvar os dados. Tente novamente.");
+    }
+
+    /** Código do PostgreSQL (e do padrão SQL) para "valor repetido numa coluna única". */
+    static final String SQLSTATE_VALOR_REPETIDO = "23505";
+
+    /**
+     * O banco recusou por valor repetido? O código 23505 vale em qualquer idioma (o PostgreSQL instalado em
+     * português escreve "duplicar valor da chave viola a restrição de unicidade", sem "duplicate key").
+     * O texto em inglês fica como reserva, para o caso de o código não vir.
+     */
+    static boolean valorRepetido(Throwable ex, String detalhe) {
+        for (Throwable t = ex; t != null; t = t.getCause()) {
+            if (t instanceof SQLException sql && SQLSTATE_VALOR_REPETIDO.equals(sql.getSQLState())) return true;
+            if (t.getCause() == t) break;
+        }
+        return detalhe.contains("duplicate key") || detalhe.contains("unique");
     }
 
     /**
