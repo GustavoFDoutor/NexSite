@@ -109,20 +109,20 @@ Feita em 03/12/2026 sobre a `main` no commit `998ef73` (merge do PR #8) mais a b
 |---|---|
 | Versão auditada | `v1.1.0` (candidata: `main` em `998ef73` + CR-10 em `a5f398a`) |
 | Data | 03/12/2026 |
-| Auditores | Gustavo Fernandes (gerente de configuração); *falta o membro que não implementou os pedidos (4.1)* |
+| Auditores | Gustavo Fernandes (gerente de configuração); *João Victor Gonçalves (conferência pendente)* |
 | Pedidos incluídos | CR-01, CR-02, CR-03, CR-04, CR-05, CR-06, CR-07 e CR-10 |
-| Itens F1–F4 | OK, com uma pendência (F1 do CR-10) e uma observação (F2 do CR-10). Detalhes abaixo |
+| Itens F1–F4 | OK, com uma observação (F2 do CR-10). Detalhes abaixo |
 | Itens G1–G6, Q1–Q5 | OK, menos o G6 (tag e *release* ainda não criadas). Detalhes abaixo |
 | Testes automáticos | OK: **316 testes, 0 falhas, 0 erros** (`mvn test` no PC em 03/12/2026, banco `nexsite_test`); os mesmos testes passaram no GitHub Actions nos PRs #3 a #8 |
 | Roteiro manual | Todos os 16 itens feitos (V1–V3, I1, F1–F4, P1, L1, E1, D1, C1, A1 e T1), sem regressão. Detalhes abaixo |
-| Não conformidades | Nenhuma no código. Pendências de processo: ata da reunião 2, PR do CR-10, segundo auditor e tags |
+| Não conformidades | Nenhuma no código. Pendências de processo: PR do CR-10, segundo auditor e tags |
 | Conclusão | **Ainda não liberada.** Liberar depois das pendências da lista no fim desta seção |
 
 ### Detalhe dos itens
 
 | Item | Resultado | Evidência |
 |---|---|---|
-| F1 | OK para CR-01 a CR-07; **pendente** para o CR-10 | CR-01 a CR-07: reunião 1 na ata (2.5). CR-10: votação da reunião 2 em andamento (3 votos a favor até agora); falta registrar na ata |
+| F1 | OK | CR-01 a CR-07 aprovados na reunião 1 e CR-10 na reunião 2 (ata, 2.5) |
 | F2 | OK, com uma observação | Os diffs dos PRs #3 a #8 batem com a "Mudança proposta" de cada pedido. No CR-10, o jeito de fazer mudou (texto do `<label>` em vez de `aria-label`), porque o rótulo já existia; o desvio está explicado na ficha ("Correção na implementação") e o objetivo aprovado foi mantido |
 | F3 | OK | Checks verdes nos PRs; roteiros indicados nos pedidos feitos (D1 no CR-04 e A1 no CR-05, no PC com dados de teste) |
 | F4 | OK | A01–A09 e P01, P02, P03, P05, P07 e P08 marcados como resolvidos em `docs/ihc`; P04 e P06 continuam abertos (CR-08 e CR-09 adiados) |
@@ -160,7 +160,6 @@ Feita em 03/12/2026 sobre a `main` no commit `998ef73` (merge do PR #8) mais a b
 
 ### Pendências para liberar a `v1.1.0`
 
-1. Registrar a reunião 2 do CCB na ata (fecha o F1 do CR-10).
-2. Abrir, aprovar e fazer o merge do PR do CR-10.
-3. Um membro que não implementou os pedidos confere esta auditoria e coloca o nome em "Auditores".
-4. Criar as tags `v1.0.0` (em `44df13e`) e `v1.1.0` (no merge do CR-10) e a *release* com a lista dos pedidos (fecha o G6).
+1. Abrir, aprovar e fazer o merge do PR do CR-10.
+2. João Victor Gonçalves (não implementou os pedidos) confere esta auditoria e coloca o nome em "Auditores".
+3. Criar as tags `v1.0.0` (em `44df13e`) e `v1.1.0` (no merge do CR-10) e a *release* com a lista dos pedidos (fecha o G6).
