@@ -1,6 +1,6 @@
 // =========================================================
 // Cadastro: troca entre o passo 1 (tipo de perfil) e o passo 2 (formulário)
-// e máscara do CNPJ. O envio para a API fica no script.js.
+// e máscara do CNPJ. O envio para a API fica no entrar.js.
 // =========================================================
 (function () {
     let tipoSelecionado = 'USUARIO';
@@ -46,7 +46,7 @@
     document.getElementById('linkVoltar').addEventListener('click', irParaPasso1);
     document.getElementById('btnTrocarTipo').addEventListener('click', irParaPasso1);
 
-    // O formulário nunca recarrega a página; quem envia os dados é o script.js.
+    // O formulário nunca recarrega a página; quem envia os dados é o entrar.js.
     document.querySelector('[data-step="2"] form').addEventListener('submit', (e) => e.preventDefault());
 
     // Máscara de CNPJ: XX.XXX.XXX/XXXX-00

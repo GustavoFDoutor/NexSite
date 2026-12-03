@@ -54,12 +54,23 @@ frontend/              → site (HTML/CSS/JS puro)
                          termos, privacidade e 404 (página "não encontrada" do site publicado)
   css/base.css         → o que todas as páginas usam: cores, fontes, cabeçalho, botões,
                          barra de busca, cartões de empresa, formulários, mensagens e a mini tela
-                         de confirmação (função confirmar() do script.js, no lugar do confirm() do navegador)
+                         de confirmação (função confirmar() do nucleo.js, no lugar do confirm() do navegador)
   css/<página>.css     → só o que é daquela página (ex.: css/perfil.css)
   img/                 → ícones do site: favicon.svg (o principal), favicon.png (32 px, para
                          navegadores sem SVG) e apple-touch-icon.png (180 px, tela inicial do celular)
   js/config.js         → endereço da API (o único arquivo que muda ao publicar o site)
-  js/script.js         → toda a lógica do site e a conversa com a API
+  js/nucleo.js         → o que todas as páginas usam: conversa com a API, auxiliares, sessão e cabeçalho,
+                         barra do celular, favoritos, cartões de empresa, confirmar() e o início de cada página
+  js/inicio.js         → página inicial (index)
+  js/busca.js          → busca, filtros na URL e tela de filtros do celular (busca e filtros)
+  js/perfil.js         → perfil da empresa, avaliações e denúncias
+  js/campos-empresa.js → campos da empresa, iguais no cadastro e na edição
+  js/entrar.js         → login e cadastro (envio, erros no formulário, "Lembrar de mim")
+  js/seguranca-conta.js → trocar e-mail e senha, inativar a conta (conta, editar-empresa e admin)
+  js/editar-empresa.js → Minha empresa: dados do anúncio, logo e fotos
+  js/desempenho.js     → painel de desempenho da empresa
+  js/conta.js          → Minha conta da pessoa
+  js/admin.js          → área do administrador
   js/cadastro.js       → troca de passos e máscara de CNPJ do cadastro
   _headers             → instruções de segurança que o Cloudflare envia com as páginas (ex.: nenhum
                          outro site pode mostrar o NexSite dentro de uma moldura)
@@ -69,13 +80,15 @@ docs/ARQUITETURA.md    → arquitetura, banco de dados (modelagem com diagrama, 
 scripts/               → backup-banco.ps1 e restaurar-banco.ps1 (cópia do banco com o pg_dump)
 ```
 
+**Ordem dos scripts:** toda página carrega `js/config.js`, depois `js/nucleo.js` e só então o(s) arquivo(s) dela (ex.: `perfil.html` carrega `perfil.js`; `editar-empresa.html` carrega `campos-empresa.js`, `seguranca-conta.js` e `editar-empresa.js`). São `<script>` comuns, sem `import`, para o site funcionar também aberto direto do disco. O início (no fim do `nucleo.js`) só chama as funções `iniciar...` que existem na página. Uma função nova usada por mais de uma página vai para o `nucleo.js`.
+
 Para a visão de arquitetura e infraestrutura (com os diagramas), veja **[docs/ARQUITETURA.md](docs/ARQUITETURA.md)**.
 
 Cada página carrega `css/base.css` e depois o seu próprio CSS, que pode ajustar algo do base (por isso a ordem dos `<link>` importa). Nenhum HTML tem `<style>`, `style="..."` ou `onclick` (a única exceção são as alturas das barrinhas do gráfico ilustrativo da home).
 
 Todas as páginas têm o mesmo ícone e a cor da barra do navegador no celular (`theme-color`). As páginas públicas (início, busca, perfil, cadastro, login, termos e privacidade) têm `<meta name="description">`, o texto que aparece no Google e nas prévias de link; no perfil, o JS troca esse texto pelo começo da descrição da empresa. As páginas pessoais ou de apoio (conta, editar-empresa, filtros e admin) têm `noindex`, para não aparecerem em buscadores. Os títulos seguem o padrão "Página | NexSite".
 
-**Celular** (telas de até 700 px): o site vira um "aplicativo". O cabeçalho fica numa linha só (marca e conta) e aparece uma **barra de navegação fixa no pé da tela**, montada pelo `script.js` (`montarNavegacaoApp`, chamada pelo `renderizarCabecalho`): Início e Buscar, e depois Entrar (sem login), Favoritas e Conta (pessoa), Minha página, Desempenho e Editar (empresa; no computador, Desempenho e Editar viram links no cabeçalho) ou Painel (admin), com a página atual destacada. Os ícones são SVG criados com `createElementNS`. Login, cadastro e filtros não têm a barra (são telas de tela cheia). Na home, categorias, destaques e novidades viram **faixas que correm para o lado** (classe `faixa-lateral`, que no computador não faz nada); na busca, o campo de busca aparece no topo e "Filtrar" e "Ordenar" ficam lado a lado; os cartões ficam compactos e o cartão inteiro abre o perfil. No perfil, os contatos (Site, WhatsApp, Ligar) e o coração ficam numa **barra fixa** logo acima da navegação (só aparece se a empresa tiver site ou telefone), e as fotos correm para o lado. O rodapé da home vira um rodapé simples (marca, "Termos de uso · Privacidade" e "© 2026 NexSite · Goiânia, Brasil"): as colunas de links somem, porque esses destinos já estão no topo, na barra de baixo e na própria home. Os campos usam letra de 16 px, para o iPhone não dar zoom. Acima de 700 px, nada disso aparece e o layout é o de sempre.
+**Celular** (telas de até 700 px): o site vira um "aplicativo". O cabeçalho fica numa linha só (marca e conta) e aparece uma **barra de navegação fixa no pé da tela**, montada pelo `nucleo.js` (`montarNavegacaoApp`, chamada pelo `renderizarCabecalho`): Início e Buscar, e depois Entrar (sem login), Favoritas e Conta (pessoa), Minha página, Desempenho e Editar (empresa; no computador, Desempenho e Editar viram links no cabeçalho) ou Painel (admin), com a página atual destacada. Os ícones são SVG criados com `createElementNS`. Login, cadastro e filtros não têm a barra (são telas de tela cheia). Na home, categorias, destaques e novidades viram **faixas que correm para o lado** (classe `faixa-lateral`, que no computador não faz nada); na busca, o campo de busca aparece no topo e "Filtrar" e "Ordenar" ficam lado a lado; os cartões ficam compactos e o cartão inteiro abre o perfil. No perfil, os contatos (Site, WhatsApp, Ligar) e o coração ficam numa **barra fixa** logo acima da navegação (só aparece se a empresa tiver site ou telefone), e as fotos correm para o lado. O rodapé da home vira um rodapé simples (marca, "Termos de uso · Privacidade" e "© 2026 NexSite · Goiânia, Brasil"): as colunas de links somem, porque esses destinos já estão no topo, na barra de baixo e na própria home. Os campos usam letra de 16 px, para o iPhone não dar zoom. Acima de 700 px, nada disso aparece e o layout é o de sempre.
 
 **Termos de uso e Política de privacidade** (`termos.html` e `privacidade.html`): descrevem o que o sistema faz de verdade (dados guardados, o que é público, moderação, planos, terceiros como Google Fonts e IBGE) e o contato `nexsiteofc@gmail.com`. Os links ficam no rodapé de todas as páginas públicas e no texto de aceite do cadastro (abrem em outra aba, para não perder o formulário). Se o sistema mudar o que guarda ou mostra, atualize as duas páginas e a data "Atualizado em". Antes de ir ao ar de verdade, vale a revisão de um advogado.
 
@@ -145,7 +158,7 @@ A API sobe em `http://localhost:8080`. Se aparecer `Could not resolve placeholde
 ### 3. Front-end
 Abra `frontend/index.html` pelo navegador ou, melhor, sirva **só a pasta `frontend`** (no VS Code: abra a pasta `frontend` e use o Live Server, porta 5500). Nunca sirva a raiz do projeto, senão o `backend/.env` fica acessível pelo navegador.
 
-**Endereço da API** (`frontend/js/config.js`, carregado antes do `script.js` em todas as páginas):
+**Endereço da API** (`frontend/js/config.js`, carregado antes do `nucleo.js` em todas as páginas):
 
 ```js
 window.NEXSITE_CONFIG = { apiUrl: '' };

@@ -28,7 +28,7 @@ import java.util.Map;
 
 /**
  * Todo erro da API sai neste mesmo formato: {"erro": "mensagem"}.
- * É o campo que o script.js lê para mostrar o aviso ao usuário.
+ * É o campo que o front-end (js/nucleo.js) lê para mostrar o aviso ao usuário.
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {

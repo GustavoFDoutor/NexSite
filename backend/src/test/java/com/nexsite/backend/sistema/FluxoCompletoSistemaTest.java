@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * TESTE DE SISTEMA (fim a fim).
  *
  * Sobe o back-end inteiro num servidor de verdade (Tomcat numa porta aleatória, PostgreSQL nexsite_test)
- * e faz pedidos HTTP pela rede, do mesmo jeito que o script.js do front-end faz.
+ * e faz pedidos HTTP pela rede, do mesmo jeito que o front-end (frontend/js) faz.
  * Nada é simulado: passa por controllers, validação, serviços, banco, sessões e limite de tentativas.
  *
  * Roteiro: uma empresa se cadastra e edita o anúncio; uma pessoa se cadastra, busca, abre o perfil,
@@ -57,7 +57,7 @@ class FluxoCompletoSistemaTest extends TesteComBanco {
         api = "http://localhost:" + ambiente.getProperty("local.server.port") + "/api";
     }
 
-    // ---------- cliente HTTP mínimo (o mesmo papel do script.js) ----------
+    // ---------- cliente HTTP mínimo (o mesmo papel do front-end) ----------
 
     private record Resposta(int status, JsonNode corpo, HttpResponse<String> bruta) {
         String texto(String campo) { return corpo.get(campo).asString(); }

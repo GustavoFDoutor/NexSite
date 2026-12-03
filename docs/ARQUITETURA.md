@@ -274,7 +274,7 @@ A API segue a **arquitetura em camadas**. Cada camada só conversa com a de baix
 
 ```mermaid
 flowchart TB
-    N["Navegador: script.js (fetch)"] --> F
+    N["Navegador: js/nucleo.js + js da página (fetch)"] --> F
     subgraph API["API Spring Boot"]
         F["Filtros: log de cada pedido (LogRequisicoes), CORS"] --> C
         C["Controllers (controller/)<br/>rotas HTTP, lê o token do cabeçalho"] --> S
@@ -289,7 +289,7 @@ flowchart TB
 
 | Camada | Pacote | Papel |
 |---|---|---|
-| Apresentação | `frontend/` | Telas em HTML/CSS, `script.js` chama a API e monta a página (sempre com `textContent`) |
+| Apresentação | `frontend/` | Telas em HTML/CSS; `js/nucleo.js` (comum) e um arquivo por página chamam a API e montam a tela (sempre com `textContent`) |
 | Controller | `controller/` | Recebe o pedido HTTP, valida o formato (`@Valid` nos DTOs) e chama o service |
 | Service | `service/` | Regras: quem pode fazer o quê, planos, ranking, limite de tentativas, sessões |
 | Repository | `repository/` | Consultas ao banco |

@@ -38,7 +38,7 @@ header{background:var(--surface);border-bottom:1px solid var(--line);position:st
 .search-bar input{flex:1;min-width:0;border:none;padding:12px 16px;font-size:14.5px;font-family:inherit;outline:none;}
 .search-bar button{background:var(--ink);color:#fff;padding:0 22px;flex-shrink:0;font-weight:600;font-size:14px;}
 
-/* Pessoa logada no cabeçalho (montado pelo script.js) */
+/* Pessoa logada no cabeçalho (montado pelo js/nucleo.js) */
 .user-box{display:flex;align-items:center;gap:12px;min-width:0;}
 .user-name{font-size:14px;font-weight:600;color:var(--ink);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .user-box button.btn-ghost{background:none;}
@@ -132,7 +132,7 @@ a.user-name:hover,a.user-name:focus-visible{color:var(--cobalt);text-decoration:
 }
 .aviso-flutuante.visivel{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
 .aviso-flutuante a{color:var(--beacon);font-weight:600;margin-left:4px;text-decoration:underline;}
-/* Mini tela de confirmação (no lugar do confirm() do navegador): função confirmar() no script.js */
+/* Mini tela de confirmação (no lugar do confirm() do navegador): função confirmar() no js/nucleo.js */
 .confirmacao{
   margin:auto; /* centraliza na tela (o reset "margin:0" do topo tiraria a centralização do <dialog>) */
   border:none;border-radius:16px;padding:26px 26px 22px;width:min(92vw,440px);
