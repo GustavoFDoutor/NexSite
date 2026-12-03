@@ -466,7 +466,7 @@ function criarCartaoDestaque(e) {
     const meta = criar('div', 'co-meta');
     meta.append(criarSeloNota(e), criar('span', 'co-loc', `${e.cidade}, ${e.estado}`), criar('span', 'co-price', formatarFaixaPreco(e.precoMin, e.precoMax)));
     cartao.append(meta);
-    const conhecer = criar('a', 'co-btn', 'Conhecer empresa');
+    const conhecer = criar('a', 'co-btn', 'Ver empresa'); // mesmo nome da busca (CR-05)
     conhecer.href = linkPerfil(e);
     cartao.append(conhecer);
     return cartao;
@@ -479,7 +479,7 @@ function criarCartaoNovo(e) {
     if (ehNovo(e.criadoEm)) cartao.append(criar('span', 'new-badge', 'Novo'));
     cartao.append(criarNomeComLink(e), criar('div', 'co-cat', rotuloCategorias(e)));
     if (e.descricao) cartao.append(criar('p', 'co-desc', e.descricao));
-    const conhecer = criar('a', 'new-link', 'Conhecer empresa →');
+    const conhecer = criar('a', 'new-link', 'Ver empresa →'); // mesmo nome da busca (CR-05)
     conhecer.href = linkPerfil(e);
     cartao.append(conhecer);
     return cartao;
@@ -589,7 +589,7 @@ function ligarNomeAoPerfil(link, usuario) {
         if (link.getAttribute('href') !== '#') return; // já sabemos o id: segue o link normalmente
         evento.preventDefault();
         descobrir().then((id) => window.location.assign('perfil.html?id=' + id))
-            .catch((erro) => alert(erro && erro.message ? erro.message : 'Não foi possível abrir a página da empresa.'));
+            .catch((erro) => mostrarAviso(erro && erro.message ? erro.message : 'Não foi possível abrir a página da empresa.')); // aviso do site, não alert() (CR-05)
     });
 }
 

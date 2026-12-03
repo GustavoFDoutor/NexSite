@@ -26,13 +26,13 @@ O site foi inspecionado tela por tela contra as **10 heurísticas de usabilidade
 | Código | Heurística | Problema | Onde | Gravidade | Correção sugerida |
 |---|---|---|---|---|---|
 | P01 | H1, H2 | A "Taxa de contato" passa de 100% (no teste: "300%, 3 cliques a cada 1 visita"), porque cada pessoa conta uma visita por dia, mas cada clique conta separado. A empresa pode achar que o número está errado. | Desempenho | 2 | Contar pessoas que clicaram (uma por dia), ou trocar o texto para "cliques por visita" sem porcentagem **Resolvido (CR-04)** |
-| P02 | H3 | As abas da Administração não acompanham os botões Voltar e Avançar do navegador: o endereço muda (`#denuncias`), mas voltar não troca a aba. | Administração | 1 | Trocar de aba também quando o endereço mudar (evento `hashchange`) |
-| P03 | H4 | O mesmo botão tem dois nomes: "Conhecer empresa" no início e "Ver empresa" na busca. | Início, Busca | 1 | Usar um nome só nas duas páginas |
+| P02 | H3 | As abas da Administração não acompanham os botões Voltar e Avançar do navegador: o endereço muda (`#denuncias`), mas voltar não troca a aba. | Administração | 1 | Trocar de aba também quando o endereço mudar (evento `hashchange`) **Resolvido (CR-05)** |
+| P03 | H4 | O mesmo botão tem dois nomes: "Conhecer empresa" no início e "Ver empresa" na busca. | Início, Busca | 1 | Usar um nome só nas duas páginas **Resolvido (CR-05)** |
 | P04 | H6 | No celular, os filtros ficam em outra tela; ao voltar para a lista, não há resumo de quais filtros estão ativos além do número de resultados. | Busca (celular) | 1 | Mostrar os filtros ativos como etiquetas removíveis acima da lista |
 | P05 | H8 | Textos em âmbar escuro sobre fundo claro (nota "★ 4,5", etiqueta do tipo, "Novo", "Patrocinado") têm contraste baixo (cerca de 2,4:1) e ficam apagados. | Cartões, Perfil, Início | 3 | Escurecer o âmbar dos textos (veja a [auditoria de acessibilidade](5-acessibilidade.md), A01) **Resolvido (CR-01)** |
 | P06 | H10 | Não há uma página de ajuda ou perguntas frequentes (por exemplo: como funcionam os planos, o que é a categoria principal, como a nota é calculada). | Todo o site | 1 | Página "Ajuda" curta, com link no rodapé |
 | P07 | H4 | Os filtros de estado, cidade e preço e a caixa de busca do topo não têm rótulo para leitores de tela, só o texto de exemplo. | Busca, Filtros, cabeçalho | 3 | Rótulos associados aos campos (veja A02) **Resolvido (CR-02)** |
-| P08 | H4 | Resta um `alert()` do navegador, fora do padrão visual do site, quando falha a abertura do perfil da própria empresa pelo cabeçalho. | Cabeçalho (empresa) | 1 | Usar o aviso do próprio site (`mostrarAviso`) |
+| P08 | H4 | Resta um `alert()` do navegador, fora do padrão visual do site, quando falha a abertura do perfil da própria empresa pelo cabeçalho. | Cabeçalho (empresa) | 1 | Usar o aviso do próprio site (`mostrarAviso`) **Resolvido (CR-05)** |
 
 ## 4.3 Resumo
 

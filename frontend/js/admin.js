@@ -89,7 +89,9 @@ function iniciarAdmin() {
         conta: () => mostrarSegurancaConta(() => pedirLogin('Sua sessão expirou. Entre novamente.'))
     };
 
-    function abrir(nome) {
+    // novaEntrada = true quando a pessoa clica numa aba: o endereço ganha uma entrada no histórico,
+    // para Voltar e Avançar do navegador trocarem de aba (CR-05)
+    function abrir(nome, novaEntrada) {
         if (!carregadores[nome]) nome = 'resumo';
         abas.forEach((b) => {
             const ativa = b.dataset.aba === nome;
@@ -101,9 +103,18 @@ function iniciarAdmin() {
             carregadas.add(nome);
             carregadores[nome]();
         }
-        if (window.location.hash !== '#' + nome) history.replaceState(null, '', '#' + nome);
+        if (window.location.hash !== '#' + nome) {
+            if (novaEntrada) history.pushState(null, '', '#' + nome);
+            else history.replaceState(null, '', '#' + nome);
+        }
     }
-    abas.forEach((b) => b.addEventListener('click', () => abrir(b.dataset.aba)));
+    abas.forEach((b) => b.addEventListener('click', () => abrir(b.dataset.aba, true)));
+    // Voltar/Avançar: abre a aba do endereço. O que não é aba (ex.: #conteudo, do link
+    // "Pular para o conteúdo") é ignorado, para não trocar de aba sem a pessoa pedir.
+    window.addEventListener('popstate', () => {
+        const nome = window.location.hash.slice(1);
+        if (carregadores[nome]) abrir(nome);
+    });
 
     // Depois de uma mudança: o resumo é refeito e as outras abas recarregam quando forem abertas de novo
     function algoMudou(abaAtual) {
