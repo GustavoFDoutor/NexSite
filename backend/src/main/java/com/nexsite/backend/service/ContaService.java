@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class ContaService {
 
     static final String SENHA_ATUAL_INCORRETA = "A senha atual está incorreta.";
-    static final String MSG_EMAIL_DO_ADMIN = "O e-mail do administrador não pode ser trocado por aqui. Ele é definido em ADMIN_EMAIL, no .env do servidor.";
+    static final String MSG_EMAIL_DO_ADMIN = "O e-mail do administrador não pode ser trocado.";
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;

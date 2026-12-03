@@ -400,7 +400,7 @@ class ApiControllersTest extends TesteComBanco {
 
         Resposta email = trocar("email", token, "{\"senhaAtual\":\"senha-forte-123\",\"novoEmail\":\"outro@teste.com\"}");
         assertThat(email.status()).isEqualTo(403);
-        assertThat(email.erro()).contains("ADMIN_EMAIL");
+        assertThat(email.erro()).isEqualTo("O e-mail do administrador não pode ser trocado.");
         assertThat(usuarios.findById(admin.getId()).orElseThrow().getEmail()).isEqualTo("admin@teste.com");
 
         Resposta senha = trocar("senha", token, "{\"senhaAtual\":\"senha-forte-123\",\"novaSenha\":\"outra-senha-456\"}");
