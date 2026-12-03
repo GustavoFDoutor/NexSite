@@ -25,7 +25,7 @@ O site foi inspecionado tela por tela contra as **10 heurísticas de usabilidade
 
 | Código | Heurística | Problema | Onde | Gravidade | Correção sugerida |
 |---|---|---|---|---|---|
-| P01 | H1, H2 | A "Taxa de contato" passa de 100% (no teste: "300%, 3 cliques a cada 1 visita"), porque cada pessoa conta uma visita por dia, mas cada clique conta separado. A empresa pode achar que o número está errado. | Desempenho | 2 | Contar pessoas que clicaram (uma por dia), ou trocar o texto para "cliques por visita" sem porcentagem |
+| P01 | H1, H2 | A "Taxa de contato" passa de 100% (no teste: "300%, 3 cliques a cada 1 visita"), porque cada pessoa conta uma visita por dia, mas cada clique conta separado. A empresa pode achar que o número está errado. | Desempenho | 2 | Contar pessoas que clicaram (uma por dia), ou trocar o texto para "cliques por visita" sem porcentagem **Resolvido (CR-04)** |
 | P02 | H3 | As abas da Administração não acompanham os botões Voltar e Avançar do navegador: o endereço muda (`#denuncias`), mas voltar não troca a aba. | Administração | 1 | Trocar de aba também quando o endereço mudar (evento `hashchange`) |
 | P03 | H4 | O mesmo botão tem dois nomes: "Conhecer empresa" no início e "Ver empresa" na busca. | Início, Busca | 1 | Usar um nome só nas duas páginas |
 | P04 | H6 | No celular, os filtros ficam em outra tela; ao voltar para a lista, não há resumo de quais filtros estão ativos além do número de resultados. | Busca (celular) | 1 | Mostrar os filtros ativos como etiquetas removíveis acima da lista |
