@@ -1,0 +1,60 @@
+# Testes de regressão automáticos (pedido de mudança CR-06, docs/mcs).
+#
+# A cada envio de commits ao GitHub (qualquer branch), roda todos os testes da API (mvn test):
+# unitários, integração e sistema. O resultado aparece como check no pull request.
+#
+# O banco é um PostgreSQL temporário, criado só para este teste e apagado no fim.
+# Ele aceita conexão sem senha (POSTGRES_HOST_AUTH_METHOD=trust) e só é acessível de dentro
+# desta máquina de teste, por isso nenhuma senha fica neste arquivo.
+name: Testes de regressão
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  testes:
+    name: mvn test (API + PostgreSQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: nexsite_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Java 21 (o mesmo do Dockerfile do Render)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Rodar os testes
+        working-directory: backend
+        env:
+          DB_TEST_URL: jdbc:postgresql://localhost:5432/nexsite_test
+          DB_USER: postgres
+          DB_PASSWORD: ""
+        run: mvn -B test
+
+      - name: Guardar o relatório dos testes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-testes
+          path: backend/target/surefire-reports/
+          retention-days: 30
