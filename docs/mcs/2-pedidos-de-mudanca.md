@@ -50,15 +50,16 @@ Cada pedido responde, antes de ir ao CCB:
 
 | CR | Título | Tipo | Origem | Prioridade | Tamanho | Decisão do CCB | Situação |
 |---|---|---|---|---|---|---|---|
-| [CR-01](#cr-01-contraste-das-cores) | Contraste das cores (âmbar, texto de exemplo, borda dos campos) | Corretiva | A01/P05, A05, A06 | Alta | P | Aprovado em 03/12/2026 (4 a 0) | Implementado (branch `cr/01-contraste`) |
-| [CR-02](#cr-02-rótulos-e-foco-nos-campos-de-busca-e-filtro) | Rótulos e foco nos campos de busca e filtro | Corretiva | A02/P07, A07 | Alta | M | Aprovado em 03/12/2026 (4 a 0) | Implementado (branch `cr/02-rotulos`) |
-| [CR-03](#cr-03-estrutura-das-páginas-h1-main-e-pular-para-o-conteúdo) | Estrutura das páginas: `h1`, `main` e "Pular para o conteúdo" | Corretiva | A03, A04, A08 | Média | M | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
+| [CR-01](#cr-01-contraste-das-cores) | Contraste das cores (âmbar, texto de exemplo, borda dos campos) | Corretiva | A01/P05, A05, A06 | Alta | P | Aprovado em 03/12/2026 (4 a 0) | Concluído (PR #4) |
+| [CR-02](#cr-02-rótulos-e-foco-nos-campos-de-busca-e-filtro) | Rótulos e foco nos campos de busca e filtro | Corretiva | A02/P07, A07 | Alta | M | Aprovado em 03/12/2026 (4 a 0) | Concluído (PR #5) |
+| [CR-03](#cr-03-estrutura-das-páginas-h1-main-e-pular-para-o-conteúdo) | Estrutura das páginas: `h1`, `main` e "Pular para o conteúdo" | Corretiva | A03, A04, A08 | Média | M | Aprovado em 03/12/2026 (4 a 0) | Implementado (branch `cr/03-estrutura`) |
 | [CR-04](#cr-04-taxa-de-contato-acima-de-100) | Taxa de contato acima de 100% | Corretiva | P01 | Média | P ou M | Aprovado em 03/12/2026 (4 a 0), opção A | Aprovado |
 | [CR-05](#cr-05-consistência-e-navegação-do-admin) | Consistência: abas do admin com Voltar, aviso no lugar do `alert()`, nome único do botão | Corretiva | P02, P03, P08 | Baixa | P | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
 | [CR-06](#cr-06-testes-de-regressão-automáticos-nos-pull-requests) | Testes de regressão automáticos nos pull requests | Preventiva | Processo de MCS | Alta | M | Aprovado em 03/12/2026 (4 a 0) | Concluído (PR #3) |
 | [CR-07](#cr-07-prévias-do-site-por-branch-no-cloudflare) | Prévias do site por branch no Cloudflare | Adaptativa | Falha do check no PR #1 | Alta (Emergencial) | P | Confirmado em 03/12/2026 (4 a 0) | Concluído (PR #1) |
 | [CR-08](#cr-08-filtros-ativos-visíveis-no-celular) | Filtros ativos visíveis no celular | Perfectiva | P04 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
-| [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
+| [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
+| [CR-10](#cr-10-rótulos-nas-buscas-da-administração) | Rótulos nas buscas da Administração | Corretiva | Encontrado ao implementar o CR-02 | Baixa | P | *pendente* | Registrado |
 
 As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 a 0)`. A reunião está registrada na ata (2.5).
 
@@ -134,7 +135,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Descrição | (P02) As abas da Administração não acompanham Voltar e Avançar do navegador. (P03) O mesmo botão se chama "Conhecer empresa" no início e "Ver empresa" na busca. (P08) Resta um `alert()` do navegador quando falha a abertura do perfil da própria empresa pelo cabeçalho. |
 | Mudança proposta | Trocar de aba também no evento `hashchange` e usar `pushState` ao clicar numa aba; usar "Ver empresa" nas duas páginas; trocar o `alert()` pelo aviso do site (`mostrarAviso`). |
 | ICs afetados | IC-03: `js/admin.js` (troca de aba, linhas 104 e 575), `js/nucleo.js` (textos dos cartões, linhas 469 e 482; `alert`, linha 592) |
-| Risco | Baixo |
+| Risco | Baixo. Atenção: desde o CR-03, o link "Pular para o conteúdo" usa o endereço `#conteudo`; a troca de aba pelo endereço precisa ignorar o que não for nome de aba |
 | Testes de regressão | Roteiro manual A1 (abas do admin com Voltar/Avançar), I1 (início) e F1 (busca) |
 | Documentação | `docs/ihc/4-heuristicas-nielsen.md` e `docs/ihc/2-tarefas-e-dialogo.md` (P08) |
 | Decisão do CCB | **Aprovado** em 03/12/2026 (4 a 0) |
@@ -197,6 +198,21 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Testes de regressão | Roteiro manual V1 (rodapé de todas as páginas públicas) |
 | Documentação | README (lista de páginas), `docs/ihc/4-heuristicas-nielsen.md` (P06) |
 | Decisão do CCB | **Adiado** em 03/12/2026 (4 a 0) para a próxima versão |
+
+### CR-10: Rótulos nas buscas da Administração
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Gustavo Fernandes (ao implementar o CR-02) |
+| Tipo · Prioridade · Tamanho | Corretiva · Baixa · P (menos de 1 h) |
+| Descrição | As duas caixas de busca da Administração ("Nome, e-mail ou CNPJ" e "Nome ou e-mail") não têm rótulo acessível, só o texto de exemplo. É o mesmo problema do A02, mas esses campos não estavam no CR-02 aprovado, então não foram alterados nele. |
+| Mudança proposta | `aria-label` nos dois campos ("Buscar empresas por nome, e-mail ou CNPJ" e "Buscar pessoas por nome ou e-mail"). |
+| ICs afetados | IC-01: `admin.html` (campos `qEmpresas` e `qPessoas`) |
+| Risco | Baixo. Os `id` não mudam |
+| Testes de regressão | Roteiro manual A1 (Administração) |
+| Documentação | `docs/ihc/5-acessibilidade.md` |
+| Decisão do CCB | *pendente (próxima reunião)* |
 
 ## 2.5 Ata das reuniões do CCB
 
