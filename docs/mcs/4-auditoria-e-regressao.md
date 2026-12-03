@@ -114,7 +114,7 @@ Feita em 03/12/2026 sobre a `main` no commit `998ef73` (merge do PR #8) mais a b
 | Itens F1–F4 | OK, com uma pendência (F1 do CR-10) e uma observação (F2 do CR-10). Detalhes abaixo |
 | Itens G1–G6, Q1–Q5 | OK, menos o G6 (tag e *release* ainda não criadas). Detalhes abaixo |
 | Testes automáticos | OK: **316 testes, 0 falhas, 0 erros** (`mvn test` no PC em 03/12/2026, banco `nexsite_test`); os mesmos testes passaram no GitHub Actions nos PRs #3 a #8 |
-| Roteiro manual | V1, V3, I1, F1, F2, D1, A1 e T1 feitos, sem regressão. F4, L1, P1, E1 e C1 não foram refeitos nesta auditoria. Detalhes abaixo |
+| Roteiro manual | Todos os 16 itens feitos (V1–V3, I1, F1–F4, P1, L1, E1, D1, C1, A1 e T1), sem regressão. Detalhes abaixo |
 | Não conformidades | Nenhuma no código. Pendências de processo: ata da reunião 2, PR do CR-10, segundo auditor e tags |
 | Conclusão | **Ainda não liberada.** Liberar depois das pendências da lista no fim desta seção |
 
@@ -143,6 +143,7 @@ Feita em 03/12/2026 sobre a `main` no commit `998ef73` (merge do PR #8) mais a b
 | Item | Resultado |
 |---|---|
 | V1 | OK. As 13 páginas abrem no site no ar; sem erro no console (só o 404 esperado da página "não encontrada") |
+| V2 | OK (site no ar, 375 px). Início, perfil, filtros e busca sem rolagem para o lado; barra inferior fixa no início e no perfil |
 | V3 | OK. Contrastes medidos no CR-01 (5,3:1 no texto âmbar, 4,9:1 no texto de exemplo, 3,2:1 nas bordas) |
 | I1 | OK. Início com `main`, `h1` e "Pular para o conteúdo"; cartão da busca leva ao perfil certo (`perfil?id=3`, título igual ao nome da empresa) |
 | F1 | OK. Busca "a": "10 empresas encontradas", botões só com "Ver empresa" |
@@ -150,12 +151,16 @@ Feita em 03/12/2026 sobre a `main` no commit `998ef73` (merge do PR #8) mais a b
 | D1 | OK no CR-04 (PC, empresa de teste): "Cliques por visita" com 7 e 30 dias |
 | A1 | OK no CR-05 (PC, admin de teste): abas com Voltar e Avançar |
 | T1 | OK. Primeiro Tab na busca foca "Pular para o conteúdo", visível |
-| F4, L1, P1, E1, C1 | Não refeitos nesta auditoria. Nenhum pedido da versão mexeu nesses fluxos além do CSS do CR-01; refazer no PC com dados de teste antes da tag |
+| F3 | OK (site no ar, 375 px). Filtros → estado GO → "Ver 1 empresa" → busca com `?estado=GO` e "1 empresa encontrada" |
+| F4 | OK (PC, dados de teste). Busca com `estado=GO`: 2 empresas; "Limpar filtros" tirou o estado e voltou às 3 empresas |
+| L1 | OK (PC, dados de teste). Senha errada: "E-mail ou senha incorretos."; pessoa e empresa vão para o início, admin vai para o painel (`admin.html#resumo`); "Sair" apaga a sessão nos três |
+| P1 | OK (PC, dados de teste). Favoritar marca "♥ Favorita"; avaliação de 3 para 5 estrelas atualiza a média para 5,0; excluir pede confirmação ("Excluir a sua avaliação?") e depois mostra "Ainda não há avaliações" |
+| E1 | OK (PC, dados de teste). Descrição editada e salva ("Alterações salvas!"), conferida na API; o CNPJ aparece bloqueado |
+| C1 | OK (PC, dados de teste). Minha conta lista as 2 favoritas e a avaliação que sobrou; trocar senha mostra "Senha alterada" e a senha antiga deixa de entrar |
 
 ### Pendências para liberar a `v1.1.0`
 
 1. Registrar a reunião 2 do CCB na ata (fecha o F1 do CR-10).
 2. Abrir, aprovar e fazer o merge do PR do CR-10.
 3. Um membro que não implementou os pedidos confere esta auditoria e coloca o nome em "Auditores".
-4. Refazer F4, L1, P1, E1 e C1 no PC com dados de teste.
-5. Criar as tags `v1.0.0` (em `44df13e`) e `v1.1.0` (no merge do CR-10) e a *release* com a lista dos pedidos (fecha o G6).
+4. Criar as tags `v1.0.0` (em `44df13e`) e `v1.1.0` (no merge do CR-10) e a *release* com a lista dos pedidos (fecha o G6).
