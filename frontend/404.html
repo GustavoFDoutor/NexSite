@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Página mostrada pelo Cloudflare quando o endereço não existe (ver wrangler.jsonc).
+     O <base> faz os links e arquivos abaixo partirem da raiz do site, mesmo em endereços como /a/b/c. -->
+<base href="/">
+<title>Página não encontrada | NexSite</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3A8F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/nao-encontrada.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>NexSite</a>
+    <form class="search-bar" action="busca.html">
+      <input type="text" name="q" placeholder="Buscar empresas...">
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-ghost">Entrar</a>
+      <a href="cadastro.html" class="btn btn-primary">Criar conta</a>
+    </div>
+  </div>
+</header>
+
+<main class="nao-encontrada">
+  <p class="ne-codigo">Erro 404</p>
+  <h1>Página não encontrada</h1>
+  <p class="ne-texto">O endereço pode estar digitado errado ou a página não existe mais.</p>
+  <div class="ne-acoes">
+    <a href="index.html" class="btn btn-primary">Ir para o início</a>
+    <a href="busca.html" class="btn ne-secundario">Buscar empresas</a>
+  </div>
+</main>
+
+<footer class="rodape-simples">
+  <span>© 2026 NexSite</span>
+  <a href="termos.html">Termos de uso</a>
+  <a href="privacidade.html">Privacidade</a>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

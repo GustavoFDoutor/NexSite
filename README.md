@@ -51,7 +51,7 @@ Plataforma onde empresas se anunciam e pessoas descobrem negócios que ainda nã
 ```
 frontend/              → site (HTML/CSS/JS puro)
   *.html               → index, busca, filtros, perfil, cadastro, login, editar-empresa, desempenho, conta, admin,
-                         termos e privacidade
+                         termos, privacidade e 404 (página "não encontrada" do site publicado)
   css/base.css         → o que todas as páginas usam: cores, fontes, cabeçalho, botões,
                          barra de busca, cartões de empresa, formulários e mensagens
   css/<página>.css     → só o que é daquela página (ex.: css/perfil.css)
@@ -117,7 +117,7 @@ A API sobe em `http://localhost:8080`. Se aparecer `Could not resolve placeholde
 - **Front:** preencha `apiUrl` em `frontend/js/config.js` com o endereço da API publicada, terminando em `/api`. Com site e API em endereços diferentes, o automático não funciona. Se o site for `https`, a API também precisa ser, senão o navegador bloqueia as chamadas.
 - **Publique só a pasta `frontend`** como site.
 
-##### Passo a passo usado no NexSite (Neon + Render + Cloudflare Pages)
+##### Passo a passo usado no NexSite (Neon + Render + Cloudflare)
 1. **Banco no [Neon](https://neon.tech)**: crie um projeto na região *AWS US East (N. Virginia)*. Em "Connect", desligue o *connection pooling* (o Hibernate funciona melhor com a conexão direta). O Neon mostra um endereço assim: `postgresql://USUARIO:SENHA@HOST/BANCO?sslmode=require`. Ele vira três variáveis:
    - `DB_URL=jdbc:postgresql://HOST/BANCO?sslmode=require`
    - `DB_USER=USUARIO`
@@ -127,11 +127,11 @@ A API sobe em `http://localhost:8080`. Se aparecer `Could not resolve placeholde
    - `DDL_AUTO=update` no primeiro início (cria as tabelas); depois troque para `validate`
    - `FORWARD_HEADERS=native`
    - `ADMIN_EMAIL` e `ADMIN_SENHA` (senha forte; depois do primeiro início ela pode ser trocada no painel, e o valor da variável não sobrescreve a troca)
-   - `CORS_ORIGENS=https://SEU-SITE.pages.dev` (o endereço do passo 3)
+   - `CORS_ORIGENS=https://nexsite.SEU-USUARIO.workers.dev` (o endereço do passo 3)
    - *Health Check Path*: `/api/empresas/resumo`
 
-   No plano grátis a API "dorme" depois de uns 15 minutos sem uso, e a primeira visita seguinte espera cerca de 1 minuto.
-3. **Site no [Cloudflare Pages](https://pages.cloudflare.com)**: *Workers & Pages → Create → Pages → Connect to Git*, escolha o repositório, *Framework preset* `None`, *Build command* vazio, *Build output directory* `frontend`.
+   No plano grátis a API "dorme" depois de uns 15 minutos sem uso, e a primeira visita seguinte espera cerca de 1 minuto. Nessa espera o site publicado mostra o aviso "O servidor está ligando…", e se a API não responder, o visitante vê uma mensagem simples, sem o endereço da API (no PC, a mensagem continua técnica, para ajudar a achar o problema).
+3. **Site no [Cloudflare](https://dash.cloudflare.com)** (Workers com arquivos estáticos): *Workers & Pages → Create → Import a repository*, escolha o repositório, *Deploy command* `npx wrangler deploy`. O `wrangler.jsonc` (na raiz do projeto) diz para publicar só a pasta `frontend` e mostrar a `frontend/404.html` em endereços que não existem. O site fica em `https://nexsite.SEU-USUARIO.workers.dev`, e os endereços aparecem sem o `.html` (`/perfil?id=1`).
 4. Em `frontend/js/config.js`, coloque o endereço da API em `API_PUBLICADA` (no NexSite, `https://nexsite-api.onrender.com/api`) e envie para o GitHub: o Cloudflare publica de novo sozinho. O arquivo escolhe sozinho: aberto no PC ou na rede de casa, o site usa a API do próprio PC (os testes não vão para o banco de verdade); publicado, usa a do Render. O Render também publica de novo a cada envio que mude o `backend`.
 
 ### 3. Front-end

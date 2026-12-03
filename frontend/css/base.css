@@ -132,6 +132,10 @@ a.user-name:hover,a.user-name:focus-visible{color:var(--cobalt);text-decoration:
 }
 .aviso-flutuante.visivel{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
 .aviso-flutuante a{color:var(--beacon);font-weight:600;margin-left:4px;text-decoration:underline;}
+/* "O servidor está ligando…": no topo, para não cobrir os outros avisos (que ficam embaixo) */
+.aviso-flutuante.aviso-servidor,
+body.tem-nav-app .aviso-flutuante.aviso-servidor{top:84px;bottom:auto;transform:translate(-50%,-20px);text-align:center;}
+.aviso-flutuante.aviso-servidor.visivel{transform:translate(-50%,0);}
 
 /* ===== Telas menores ===== */
 @media (max-width:900px){

@@ -4,5 +4,6 @@
 {
   "name": "nexsite",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./frontend" }
+  // Endereço que não existe: mostra a página frontend/404.html (com o código 404 de verdade)
+  "assets": { "directory": "./frontend", "not_found_handling": "404-page" }
 }

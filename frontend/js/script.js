@@ -63,14 +63,56 @@ class ErroApi extends Error {
     }
 }
 
-const MSG_SEM_CONEXAO = `Não foi possível conectar à API em ${API_URL}. Verifique se o back-end está rodando.`;
+const SITE_PUBLICADO = Boolean(window.NEXSITE_CONFIG && window.NEXSITE_CONFIG.publicado === true);
+
+// No site publicado o visitante não precisa saber o endereço da API; no PC, a mensagem técnica ajuda a achar o problema
+const MSG_SEM_CONEXAO = SITE_PUBLICADO
+    ? 'Não foi possível falar com o servidor agora. Confira sua internet e tente de novo em instantes.'
+    : `Não foi possível conectar à API em ${API_URL}. Verifique se o back-end está rodando.`;
 
 function mensagemDoErro(erro) {
     return erro instanceof ErroApi ? erro.message : MSG_SEM_CONEXAO;
 }
 
+// No plano grátis do Render, a API "dorme" sem uso e leva até 1 minuto para ligar de novo.
+// Se uma chamada à API demora, aparece um aviso no topo; ele some quando todas as chamadas terminam.
+const ESPERA_ANTES_DO_AVISO_MS = 4000;
+let _chamadasPendentes = 0;
+let _temporizadorAvisoServidor = null;
+
+function avisoServidor(mostrar) {
+    let aviso = document.getElementById('aviso-servidor');
+    if (!aviso && !mostrar) return;
+    if (!aviso) {
+        aviso = criar('div', 'aviso-flutuante aviso-servidor',
+            'O servidor está ligando (ele descansa quando fica um tempo sem uso). Isso pode levar até 1 minuto…');
+        aviso.id = 'aviso-servidor';
+        aviso.setAttribute('role', 'status');
+        aviso.setAttribute('aria-live', 'polite');
+        document.body.append(aviso);
+    }
+    aviso.classList.toggle('visivel', mostrar);
+}
+
+async function fetchApi(url, opcoes) {
+    if (!SITE_PUBLICADO || !String(url).startsWith(API_URL)) return fetch(url, opcoes);
+    _chamadasPendentes++;
+    if (_chamadasPendentes === 1) {
+        _temporizadorAvisoServidor = setTimeout(() => avisoServidor(true), ESPERA_ANTES_DO_AVISO_MS);
+    }
+    try {
+        return await fetch(url, opcoes);
+    } finally {
+        _chamadasPendentes--;
+        if (_chamadasPendentes === 0) {
+            clearTimeout(_temporizadorAvisoServidor);
+            avisoServidor(false);
+        }
+    }
+}
+
 async function getJson(url) {
-    const resposta = await fetch(url);
+    const resposta = await fetchApi(url);
     if (!resposta.ok) {
         let mensagem = 'Não foi possível concluir a consulta.';
         try {
@@ -2366,7 +2408,7 @@ async function chamarApiAutenticada(caminho, { method = 'GET', corpo } = {}) {
         opcoes.body = JSON.stringify(corpo);
     }
 
-    const resposta = await fetch(`${API_URL}${caminho}`, opcoes);
+    const resposta = await fetchApi(`${API_URL}${caminho}`, opcoes);
     if (resposta.status === 204) return null;
     if (!resposta.ok) {
         let mensagem = 'Não foi possível concluir a ação.';
@@ -3662,7 +3704,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const destravar = travarBotao(botao, 'Criando conta…', caixaErro);
             try {
-                const resposta = await fetch(`${API_URL}/auth/cadastro`, {
+                const resposta = await fetchApi(`${API_URL}/auth/cadastro`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(dados)
@@ -3717,7 +3759,7 @@ function destinoDepoisDoLogin(usuario) {
 
 // POST /auth/login. Devolve os dados do usuário (com o token) ou lança ErroApi com a mensagem do servidor
 async function entrarNaApi(email, senha) {
-    const resposta = await fetch(`${API_URL}/auth/login`, {
+    const resposta = await fetchApi(`${API_URL}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email, senha: senha })

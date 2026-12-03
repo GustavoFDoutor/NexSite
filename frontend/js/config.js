@@ -26,6 +26,8 @@
         || /^172\.(1[6-9]|2\d|3[01])\./.test(host);
 
     window.NEXSITE_CONFIG = {
-        apiUrl: noPcOuNaRede ? '' : API_PUBLICADA
+        apiUrl: noPcOuNaRede ? '' : API_PUBLICADA,
+        // Site publicado: mensagens de erro para o visitante (sem detalhes técnicos) e aviso de "servidor iniciando"
+        publicado: !noPcOuNaRede
     };
 })();
