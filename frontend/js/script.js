@@ -2243,7 +2243,7 @@ function renderizarCabecalho() {
             [['desempenho.html', 'Desempenho'], ['editar-empresa.html', 'Editar']].forEach(([href, texto]) => {
                 const atalho = criar('a', 'btn btn-ghost user-atalho', texto);
                 atalho.href = href;
-                if (location.pathname.endsWith('/' + href)) atalho.setAttribute('aria-current', 'page');
+                if (paginaAtual() === href) atalho.setAttribute('aria-current', 'page');
                 caixa.append(atalho);
             });
         }
@@ -2292,9 +2292,16 @@ function criarIcone(caminhos) {
     return svg;
 }
 
+// Nome do arquivo da página atual, sempre com ".html" (ex.: "busca.html").
+// Publicado, o Cloudflare usa endereços sem ".html" (/busca em vez de /busca.html); no PC, com. Os dois dão o mesmo nome.
+function paginaAtual() {
+    const nome = location.pathname.split('/').pop() || 'index.html';
+    return /\.[a-z0-9]+$/i.test(nome) ? nome : nome + '.html';
+}
+
 function montarNavegacaoApp(usuario) {
     document.querySelectorAll('.nav-app').forEach((antiga) => antiga.remove());
-    const pagina = location.pathname.split('/').pop() || 'index.html';
+    const pagina = paginaAtual();
     const params = new URLSearchParams(location.search);
     const naBusca = pagina === 'busca.html';
     const soFavoritas = params.get('favoritas') === 'true';

@@ -1,0 +1,8 @@
+// Publicação do site no Cloudflare (Workers com arquivos estáticos).
+// O site é só a pasta "frontend" (HTML, CSS e JS): não há código rodando no Cloudflare.
+// Comando de publicação no painel do Cloudflare: npx wrangler deploy
+{
+  "name": "nexsite",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./frontend" }
+}
