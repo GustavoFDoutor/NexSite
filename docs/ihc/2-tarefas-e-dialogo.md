@@ -175,4 +175,4 @@ stateDiagram-v2
 - **Linguagem:** português simples, sem termos técnicos ("Chamar no WhatsApp", "Faixa de preço", "No NexSite desde").
 - **Tom:** direto e cordial ("Avaliação salva! Obrigado por ajudar outras pessoas.").
 - **Iniciativa:** o usuário conduz; o sistema só interrompe para confirmar ações que apagam, suspendem ou mudam o plano.
-- **Sem janelas do navegador:** os avisos e confirmações são do próprio site, com o mesmo visual, no lugar de `alert()` e `confirm()`. Resta um `alert()` num caso raro (falha ao abrir o perfil da própria empresa pelo cabeçalho), registrado como problema P08 na [avaliação heurística](4-heuristicas-nielsen.md).
+- **Sem janelas do navegador:** os avisos e confirmações são do próprio site, com o mesmo visual, no lugar de `alert()` e `confirm()`. O último `alert()`, num caso raro (falha ao abrir o perfil da própria empresa pelo cabeçalho), registrado como problema P08 na [avaliação heurística](4-heuristicas-nielsen.md), foi trocado pelo aviso do site no pedido de mudança CR-05.
