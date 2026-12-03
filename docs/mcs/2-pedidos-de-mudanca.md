@@ -59,7 +59,7 @@ Cada pedido responde, antes de ir ao CCB:
 | [CR-07](#cr-07-prévias-do-site-por-branch-no-cloudflare) | Prévias do site por branch no Cloudflare | Adaptativa | Falha do check no PR #1 | Alta (Emergencial) | P | Confirmado em 03/12/2026 (4 a 0) | Concluído (PR #1) |
 | [CR-08](#cr-08-filtros-ativos-visíveis-no-celular) | Filtros ativos visíveis no celular | Perfectiva | P04 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
 | [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
-| [CR-10](#cr-10-rótulos-nas-buscas-da-administração) | Rótulos nas buscas da Administração | Corretiva | Encontrado ao implementar o CR-02 | Baixa | P | *pendente* | Registrado |
+| [CR-10](#cr-10-rótulos-nas-buscas-da-administração) | Rótulos nas buscas da Administração | Corretiva | Encontrado ao implementar o CR-02 | Baixa | P | *pendente* | Implementado (branch `cr/10-rotulos-admin`) |
 
 As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 a 0)`. A reunião está registrada na ata (2.5).
 
@@ -207,11 +207,12 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Solicitante | Gustavo Fernandes (ao implementar o CR-02) |
 | Tipo · Prioridade · Tamanho | Corretiva · Baixa · P (menos de 1 h) |
 | Descrição | As duas caixas de busca da Administração ("Nome, e-mail ou CNPJ" e "Nome ou e-mail") não têm rótulo acessível, só o texto de exemplo. É o mesmo problema do A02, mas esses campos não estavam no CR-02 aprovado, então não foram alterados nele. |
+| Correção na implementação | Ao implementar, a análise mostrou que o diagnóstico estava errado: os dois campos **já tinham** rótulo escondido (`<label class="sr-only">`) desde a primeira versão, só que genérico ("Buscar empresa" e "Buscar pessoa"). Pôr `aria-label`, como proposto, substituiria esse rótulo e deixaria dois nomes no campo. Por isso a mudança feita foi **trocar o texto dos dois `<label>`** pelos textos aprovados, sem `aria-label`. O objetivo aprovado (o leitor de tela dizer o que cada busca aceita) foi mantido; só mudou o jeito de fazer. Registrado na auditoria como A09 em `docs/ihc/5-acessibilidade.md`. |
 | Mudança proposta | `aria-label` nos dois campos ("Buscar empresas por nome, e-mail ou CNPJ" e "Buscar pessoas por nome ou e-mail"). |
 | ICs afetados | IC-01: `admin.html` (campos `qEmpresas` e `qPessoas`) |
 | Risco | Baixo. Os `id` não mudam |
 | Testes de regressão | Roteiro manual A1 (Administração) |
-| Documentação | `docs/ihc/5-acessibilidade.md` |
+| Documentação | `docs/ihc/5-acessibilidade.md` (A09) |
 | Decisão do CCB | *pendente (próxima reunião)* |
 
 ## 2.5 Ata das reuniões do CCB
