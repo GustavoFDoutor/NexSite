@@ -188,6 +188,8 @@ mvn test "-Dtest=**/sistema/**"                       # só o de sistema
 
 O teste de sistema (`sistema/FluxoCompletoSistemaTest`) é um roteiro só, mostrado no relatório em 17 etapas com nome: do site vazio e do cadastro da empresa até a busca, favoritos, avaliações, ranking, logout, troca de senha, inativação, plano Patrocinado, denúncias tratadas pelo admin e bloqueio de login. As etapas rodam em ordem; se uma falha, as seguintes aparecem como puladas. O resultado de cada classe fica em `backend/target/surefire-reports`.
 
+**No GitHub, os testes rodam sozinhos** (`.github/workflows/testes.yml`): a cada envio de commits, em qualquer branch, o GitHub Actions sobe um PostgreSQL temporário, cria o `nexsite_test` e roda `mvn test`. O resultado aparece como o check "Testes de regressão" no pull request, e o relatório fica guardado por 30 dias na aba *Actions* (arquivo `relatorio-testes`). O banco temporário aceita conexão sem senha e só existe durante o teste, então nenhuma senha vai para o repositório.
+
 ## API (resumo)
 
 | Método e rota | Descrição |
