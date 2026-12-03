@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Segoe Print, Comic Sans MS, cursive" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Esboço de baixa fidelidade: página inicial</title>
+  <rect x="0" y="0" width="800" height="560" fill="#fffdf6" stroke="none"/>
+  <path d="M14 16 L786 12 L789 548 L11 551 Z"/>
+  <!-- cabeçalho -->
+  <circle cx="44" cy="44" r="12"/>
+  <text x="64" y="51" fill="#222" stroke="none" font-size="20">NexSite</text>
+  <text x="370" y="50" fill="#222" stroke="none" font-size="13">Categorias  Explorar  Empresas</text>
+  <path d="M622 30 L682 31 L681 58 L623 57 Z"/><text x="634" y="50" fill="#222" stroke="none" font-size="13">Entrar</text>
+  <path d="M692 30 L780 29 L781 58 L691 58 Z" fill="#ddd"/><text x="700" y="50" fill="#222" stroke="none" font-size="13">Criar conta</text>
+  <path d="M16 78 L784 80"/>
+  <!-- chamada principal -->
+  <text x="40" y="130" fill="#222" stroke="none" font-size="28">Encontre empresas</text>
+  <text x="40" y="166" fill="#222" stroke="none" font-size="28">que combinam com você</text>
+  <path d="M40 186 Q200 180 380 188" stroke-dasharray="6 6"/>
+  <path d="M40 200 Q180 196 330 203" stroke-dasharray="6 6"/>
+  <path d="M40 230 L330 228 L331 268 L41 270 Z"/><text x="52" y="255" fill="#888" stroke="none" font-size="14">o que você procura?</text>
+  <path d="M336 228 L410 229 L409 268 L337 269 Z" fill="#ccc"/><text x="346" y="254" fill="#222" stroke="none" font-size="14">Buscar</text>
+  <!-- cartões flutuantes -->
+  <path d="M520 110 L700 104 L703 160 L522 164 Z"/><text x="536" y="140" fill="#222" stroke="none" font-size="13">empresa + cidade</text>
+  <path d="M560 190 L740 186 L742 242 L561 246 Z"/><text x="576" y="222" fill="#222" stroke="none" font-size="13">empresa + cidade</text>
+  <path d="M500 270 L680 268 L682 322 L501 326 Z"/><text x="516" y="300" fill="#222" stroke="none" font-size="13">empresa + cidade</text>
+  <!-- categorias -->
+  <text x="40" y="372" fill="#222" stroke="none" font-size="18">Explore por categoria</text>
+  <g>
+    <path d="M40 390 L150 388 L152 470 L41 472 Z"/><circle cx="96" cy="420" r="14"/><text x="62" y="458" fill="#222" stroke="none" font-size="12">Tecnologia</text>
+    <path d="M166 390 L276 391 L275 471 L167 470 Z"/><circle cx="221" cy="420" r="14"/><text x="190" y="458" fill="#222" stroke="none" font-size="12">Marketing</text>
+    <path d="M292 389 L402 390 L403 470 L291 472 Z"/><circle cx="347" cy="420" r="14"/><text x="318" y="458" fill="#222" stroke="none" font-size="12">Educação</text>
+    <path d="M418 390 L528 389 L527 471 L419 470 Z"/><circle cx="473" cy="420" r="14"/><text x="436" y="458" fill="#222" stroke="none" font-size="12">Alimentação</text>
+    <path d="M544 390 L654 391 L655 470 L543 471 Z"/><text x="590" y="436" fill="#222" stroke="none" font-size="22">…</text>
+  </g>
+  <!-- anotações -->
+  <path d="M420 250 Q470 290 500 330" stroke="#c0392b"/>
+  <text x="510" y="360" fill="#c0392b" stroke="none" font-size="12">busca é o centro da página</text>
+  <text x="440" y="510" fill="#c0392b" stroke="none" font-size="12">cada categoria mostra quantas empresas tem</text>
+  <path d="M600 494 Q590 480 600 474" stroke="#c0392b"/>
+</svg>

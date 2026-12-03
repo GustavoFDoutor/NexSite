@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" font-family="Segoe UI, Arial, sans-serif">
+  <title>Wireframe de média fidelidade: editar minha empresa</title>
+  <rect width="1000" height="680" fill="#f2f2f2"/>
+  <rect width="1000" height="64" fill="#fff"/><line x1="0" y1="64" x2="1000" y2="64" stroke="#d6d6d6"/>
+  <circle cx="40" cy="32" r="11" fill="#9a9a9a"/><text x="58" y="38" font-size="18" font-weight="700" fill="#333">NexSite</text>
+  <g font-size="13" fill="#444"><text x="700" y="37">Minha empresa</text><text x="810" y="37">Desempenho</text><text x="900" y="37" font-weight="700">Editar</text><text x="955" y="37">Sair</text></g>
+  <text x="200" y="100" font-size="13" fill="#555">← Voltar</text>
+  <text x="200" y="138" font-size="28" font-weight="700" fill="#333">Editar minha empresa</text>
+  <rect x="200" y="152" width="560" height="10" rx="3" fill="#ddd"/>
+  <rect x="200" y="178" width="600" height="490" rx="12" fill="#fff" stroke="#ccc"/>
+  <g font-size="12" font-weight="600" fill="#444"><text x="224" y="208">Nome da empresa</text><text x="520" y="208">CNPJ</text><text x="224" y="302">Categorias (escolha de 1 a 3)</text><text x="224" y="418">Tipo da empresa</text><text x="420" y="418">Estado</text><text x="610" y="418">Cidade</text><text x="224" y="490">Preço mínimo</text><text x="420" y="490">Preço máximo</text></g>
+  <rect x="224" y="218" width="280" height="36" rx="6" fill="#fff" stroke="#bbb"/><text x="236" y="241" font-size="13" fill="#444">Padaria Pão Quente</text>
+  <rect x="520" y="218" width="256" height="36" rx="6" fill="#eee" stroke="#ccc"/><text x="532" y="241" font-size="13" fill="#888">11.222.333/0001-81</text>
+  <text x="520" y="272" font-size="11" fill="#888">O CNPJ não pode ser alterado aqui.</text>
+  <text x="224" y="286" font-size="11" font-weight="700" fill="#777">DADOS DO ANÚNCIO</text>
+  <g fill="#fff" stroke="#bbb"><rect x="224" y="312" width="96" height="28" rx="14"/><rect x="328" y="312" width="96" height="28" rx="14"/><rect x="432" y="312" width="70" height="28" rx="14"/><rect x="668" y="312" width="70" height="28" rx="14"/></g>
+  <rect x="510" y="312" width="150" height="28" rx="14" fill="#555"/>
+  <g font-size="12" fill="#555"><text x="238" y="331">Tecnologia</text><text x="342" y="331">Marketing</text><text x="446" y="331">Design</text><text x="684" y="331">Saúde</text></g>
+  <text x="522" y="331" font-size="12" fill="#fff">Alimentação (principal)</text>
+  <text x="224" y="362" font-size="11" fill="#888">Escolha até 3. A primeira que você marcar é a principal e aparece em destaque no cartão.</text>
+  <g fill="#fff" stroke="#bbb"><rect x="224" y="428" width="180" height="36" rx="6"/><rect x="420" y="428" width="176" height="36" rx="6"/><rect x="610" y="428" width="166" height="36" rx="6"/><rect x="224" y="500" width="180" height="36" rx="6"/><rect x="420" y="500" width="176" height="36" rx="6"/></g>
+  <g font-size="13" fill="#444"><text x="236" y="451">Loja ▾</text><text x="432" y="451">Goiás ▾</text><text x="622" y="451">Goiânia ▾</text><text x="236" y="523">5,00</text><text x="432" y="523">80,50</text></g>
+  <rect x="224" y="560" width="552" height="54" rx="6" fill="#fff" stroke="#bbb"/><text x="236" y="582" font-size="12" fill="#999">Descrição</text>
+  <rect x="224" y="626" width="160" height="34" rx="8" fill="#444"/><text x="242" y="648" font-size="13" fill="#fff">Salvar alterações</text>
+  <text x="400" y="648" font-size="12" fill="#2e7d32">Alterações salvas! Ver como ficou no perfil público</text>
+</svg>

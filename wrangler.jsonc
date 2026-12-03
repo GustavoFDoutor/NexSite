@@ -5,5 +5,8 @@
   "name": "nexsite",
   "compatibility_date": "2026-12-01",
   // Endereço que não existe: mostra a página frontend/404.html (com o código 404 de verdade)
-  "assets": { "directory": "./frontend", "not_found_handling": "404-page" }
+  "assets": { "directory": "./frontend", "not_found_handling": "404-page" },
+  // Cada branch enviada ao GitHub ganha uma prévia do site (endereço próprio), sem mexer no site oficial.
+  // Comando das prévias no painel do Cloudflare: npx wrangler preview
+  "previews": {}
 }

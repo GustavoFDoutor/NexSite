@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" font-family="Segoe UI, Arial, sans-serif">
+  <title>Wireframe de média fidelidade: perfil da empresa</title>
+  <rect width="1000" height="680" fill="#f2f2f2"/>
+  <rect width="1000" height="64" fill="#fff"/><line x1="0" y1="64" x2="1000" y2="64" stroke="#d6d6d6"/>
+  <circle cx="40" cy="32" r="11" fill="#9a9a9a"/><text x="58" y="38" font-size="18" font-weight="700" fill="#333">NexSite</text>
+  <rect x="180" y="14" width="400" height="36" rx="8" fill="#fff" stroke="#bbb"/><text x="194" y="37" font-size="13" fill="#999">Buscar empresas...</text>
+  <rect x="580" y="14" width="72" height="36" rx="8" fill="#444"/><text x="594" y="37" font-size="13" fill="#fff">Buscar</text>
+  <text x="830" y="37" font-size="13" fill="#333">Marina</text><text x="910" y="37" font-size="13" fill="#555">Sair</text>
+  <text x="40" y="96" font-size="13" fill="#555">← Voltar</text>
+  <!-- topo -->
+  <rect x="40" y="110" width="920" height="150" rx="12" fill="#fff" stroke="#ccc"/>
+  <rect x="64" y="134" width="96" height="96" rx="14" fill="#9a9a9a"/>
+  <text x="184" y="164" font-size="26" font-weight="700" fill="#333">Nome da empresa</text>
+  <g fill="#e6e6e6"><rect x="184" y="178" width="92" height="24" rx="12"/><rect x="284" y="178" width="92" height="24" rx="12"/><rect x="384" y="178" width="56" height="24" rx="12"/></g>
+  <g font-size="11" fill="#555"><text x="198" y="194">Categoria 1</text><text x="298" y="194">Categoria 2</text><text x="396" y="194">Tipo</text></g>
+  <text x="184" y="224" font-size="13" fill="#666">📍 Cidade, UF</text>
+  <text x="184" y="246" font-size="13" fill="#555">★★★★☆  4,5 · 2 avaliações</text>
+  <rect x="820" y="134" width="116" height="34" rx="8" fill="#fff" stroke="#bbb"/><text x="840" y="156" font-size="13" fill="#444">♡ Favoritar</text>
+  <!-- principal -->
+  <rect x="40" y="276" width="600" height="110" rx="12" fill="#fff" stroke="#ccc"/>
+  <text x="62" y="302" font-size="11" font-weight="700" fill="#777">SOBRE A EMPRESA</text>
+  <rect x="62" y="318" width="540" height="10" rx="3" fill="#ddd"/><rect x="62" y="336" width="460" height="10" rx="3" fill="#ddd"/><rect x="62" y="354" width="300" height="10" rx="3" fill="#ddd"/>
+  <rect x="40" y="400" width="600" height="270" rx="12" fill="#fff" stroke="#ccc"/>
+  <text x="62" y="426" font-size="11" font-weight="700" fill="#777">AVALIAÇÕES</text>
+  <text x="62" y="464" font-size="28" fill="#bbb">★ ★ ★ ★ ★</text><text x="250" y="460" font-size="12" fill="#777">Toque nas estrelas para dar a sua nota</text>
+  <rect x="62" y="478" width="556" height="80" rx="8" fill="#fff" stroke="#bbb"/><text x="76" y="500" font-size="12" fill="#999">Conte como foi a sua experiência (opcional)</text>
+  <text x="572" y="552" font-size="11" fill="#999">0/1000</text>
+  <rect x="62" y="570" width="150" height="34" rx="8" fill="#444"/><text x="80" y="592" font-size="13" fill="#fff">Enviar avaliação</text>
+  <rect x="62" y="620" width="556" height="40" rx="8" fill="#f6f6f6"/><text x="76" y="645" font-size="12" fill="#666">Ana S. · ★★★★★ · “Comentário de outra pessoa”</text>
+  <!-- lateral -->
+  <rect x="656" y="276" width="304" height="300" rx="12" fill="#fff" stroke="#ccc"/>
+  <text x="678" y="302" font-size="11" font-weight="700" fill="#777">FAIXA DE PREÇO</text>
+  <text x="678" y="338" font-size="24" font-weight="700" fill="#333">R$ 5 – R$ 80,50</text>
+  <rect x="678" y="356" width="260" height="38" rx="8" fill="#444"/><text x="752" y="380" font-size="13" fill="#fff">Visitar o site</text>
+  <rect x="678" y="402" width="260" height="38" rx="8" fill="#666"/><text x="740" y="426" font-size="13" fill="#fff">Chamar no WhatsApp</text>
+  <rect x="678" y="448" width="260" height="38" rx="8" fill="#fff" stroke="#999"/><text x="740" y="472" font-size="13" fill="#444">Ligar · (00) 0000-0000</text>
+  <text x="678" y="512" font-size="11" fill="#888">Preço e contatos foram informados pela</text><text x="678" y="526" font-size="11" fill="#888">própria empresa. Confirme antes de fechar negócio.</text>
+  <text x="678" y="556" font-size="12" fill="#555" text-decoration="underline">Denunciar empresa</text>
+</svg>

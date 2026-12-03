@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Segoe Print, Comic Sans MS, cursive" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Esboço de baixa fidelidade: busca com filtros</title>
+  <rect x="0" y="0" width="800" height="560" fill="#fffdf6" stroke="none"/>
+  <path d="M14 16 L786 12 L789 548 L11 551 Z"/>
+  <circle cx="44" cy="44" r="12"/><text x="64" y="51" fill="#222" stroke="none" font-size="20">NexSite</text>
+  <path d="M180 30 L560 29 L561 59 L181 60 Z"/><text x="192" y="50" fill="#888" stroke="none" font-size="13">buscar empresas…</text>
+  <path d="M16 78 L784 80"/>
+  <!-- filtros -->
+  <path d="M30 96 L220 94 L222 530 L31 532 Z"/>
+  <text x="46" y="124" fill="#222" stroke="none" font-size="16">Filtros</text>
+  <text x="46" y="156" fill="#222" stroke="none" font-size="12">CATEGORIA</text>
+  <rect x="46" y="166" width="12" height="12"/><text x="66" y="177" fill="#222" stroke="none" font-size="12">Tecnologia</text>
+  <rect x="46" y="186" width="12" height="12"/><text x="66" y="197" fill="#222" stroke="none" font-size="12">Marketing</text>
+  <rect x="46" y="206" width="12" height="12"/><text x="66" y="217" fill="#222" stroke="none" font-size="12">…</text>
+  <text x="46" y="250" fill="#222" stroke="none" font-size="12">AVALIAÇÃO</text>
+  <text x="46" y="272" fill="#222" stroke="none" font-size="12">★4+  ★3+  ★2+</text>
+  <text x="46" y="306" fill="#222" stroke="none" font-size="12">ESTADO / CIDADE</text>
+  <path d="M46 316 L204 315 L205 340 L47 341 Z"/><text x="54" y="333" fill="#888" stroke="none" font-size="11">estado ▾</text>
+  <path d="M46 348 L204 347 L205 372 L47 373 Z"/><text x="54" y="365" fill="#888" stroke="none" font-size="11">cidade ▾</text>
+  <text x="46" y="406" fill="#222" stroke="none" font-size="12">PREÇO</text>
+  <path d="M46 416 L120 415 L121 440 L47 441 Z"/><path d="M130 416 L204 415 L205 440 L131 441 Z"/>
+  <text x="54" y="433" fill="#888" stroke="none" font-size="11">mín</text><text x="138" y="433" fill="#888" stroke="none" font-size="11">máx</text>
+  <!-- resultados -->
+  <text x="240" y="118" fill="#222" stroke="none" font-size="14">15 empresas encontradas</text>
+  <path d="M630 100 L770 99 L771 126 L631 127 Z"/><text x="640" y="118" fill="#222" stroke="none" font-size="12">ordenar ▾</text>
+  <g>
+    <path d="M240 140 L770 138 L772 232 L241 234 Z"/>
+    <path d="M256 156 L316 156 L316 216 L256 216 Z"/><path d="M256 156 L316 216 M316 156 L256 216"/>
+    <text x="330" y="172" fill="#222" stroke="none" font-size="15">Nome da empresa</text>
+    <text x="330" y="194" fill="#555" stroke="none" font-size="12">categoria · tipo</text>
+    <text x="330" y="218" fill="#555" stroke="none" font-size="12">★ nota   📍 cidade   R$ min – máx</text>
+    <path d="M660 156 L756 155 L757 182 L661 183 Z" fill="#ccc"/><text x="672" y="174" fill="#222" stroke="none" font-size="12">Ver empresa</text>
+    <path d="M736 196 L756 196 L756 216 L736 216 Z"/><text x="740" y="211" fill="#222" stroke="none" font-size="12">♡</text>
+  </g>
+  <g>
+    <path d="M240 250 L770 249 L771 343 L240 345 Z"/>
+    <path d="M256 266 L316 266 L316 326 L256 326 Z"/><path d="M256 266 L316 326 M316 266 L256 326"/>
+    <text x="330" y="282" fill="#222" stroke="none" font-size="15">Nome da empresa</text>
+    <text x="330" y="304" fill="#555" stroke="none" font-size="12">categoria · tipo</text>
+    <text x="330" y="328" fill="#555" stroke="none" font-size="12">★ nota   📍 cidade   R$ min – máx</text>
+  </g>
+  <path d="M240 360 L770 359 L771 453 L240 455 Z" stroke-dasharray="8 6"/>
+  <text x="430" y="500" fill="#222" stroke="none" font-size="14">←  1  2  →</text>
+  <text x="560" y="420" fill="#c0392b" stroke="none" font-size="12">cartão já mostra nota,</text>
+  <text x="560" y="436" fill="#c0392b" stroke="none" font-size="12">cidade e preço</text>
+</svg>
