@@ -61,6 +61,12 @@
                 <artifactId>spring-security-crypto</artifactId>
             </dependency>
 
+            <!-- Actuator: endereço de saúde /actuator/health (a API está no ar e fala com o banco?), usado pelo Render -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-actuator</artifactId>
+            </dependency>
+
             <!-- Testes (Geralmente já vem por padrão) -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>

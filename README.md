@@ -64,7 +64,12 @@ frontend/              → site (HTML/CSS/JS puro)
   _headers             → instruções de segurança que o Cloudflare envia com as páginas (ex.: nenhum
                          outro site pode mostrar o NexSite dentro de uma moldura)
 backend/               → API (Spring Boot + PostgreSQL) e os testes (backend/src/test)
+docs/ARQUITETURA.md    → arquitetura, banco de dados (modelagem com diagrama, backup, segurança) e
+                         infraestrutura (camadas, protocolos, provisionamento, orquestração, observabilidade)
+scripts/               → backup-banco.ps1 e restaurar-banco.ps1 (cópia do banco com o pg_dump)
 ```
+
+Para a visão de arquitetura e infraestrutura (com os diagramas), veja **[docs/ARQUITETURA.md](docs/ARQUITETURA.md)**.
 
 Cada página carrega `css/base.css` e depois o seu próprio CSS, que pode ajustar algo do base (por isso a ordem dos `<link>` importa). Nenhum HTML tem `<style>`, `style="..."` ou `onclick` (a única exceção são as alturas das barrinhas do gráfico ilustrativo da home).
 
@@ -131,7 +136,7 @@ A API sobe em `http://localhost:8080`. Se aparecer `Could not resolve placeholde
    - `FORWARD_HEADERS=native`
    - `ADMIN_EMAIL` e `ADMIN_SENHA` (senha forte; depois do primeiro início ela pode ser trocada no painel, e o valor da variável não sobrescreve a troca)
    - `CORS_ORIGENS=https://nexsite.SEU-USUARIO.workers.dev` (o endereço do passo 3)
-   - *Health Check Path*: `/api/empresas/resumo`
+   - *Health Check Path*: `/actuator/health` (responde `{"status":"UP"}` só quando a API está no ar e consegue falar com o banco; nenhum outro endpoint do Actuator fica aberto)
 
    No plano grátis a API "dorme" depois de uns 15 minutos sem uso, e a primeira visita seguinte espera cerca de 1 minuto. Nessa espera o site publicado mostra o aviso "O servidor está ligando…", e se a API não responder, o visitante vê uma mensagem simples, sem o endereço da API (no PC, a mensagem continua técnica, para ajudar a achar o problema).
 3. **Site no [Cloudflare](https://dash.cloudflare.com)** (Workers com arquivos estáticos): *Workers & Pages → Create → Import a repository*, escolha o repositório, *Deploy command* `npx wrangler deploy`. O `wrangler.jsonc` (na raiz do projeto) diz para publicar só a pasta `frontend` e mostrar a `frontend/404.html` em endereços que não existem. O `frontend/_headers` acrescenta proteções às páginas (bloqueio de moldura e outras duas). O site fica em `https://nexsite.SEU-USUARIO.workers.dev`, e os endereços aparecem sem o `.html` (`/perfil?id=1`).
@@ -204,6 +209,19 @@ As rotas `/api/admin/**` respondem 401 sem login e 403 para quem não é adminis
 O envio de imagem é `multipart/form-data` com o arquivo no campo `arquivo`. Acima de 2 MB a API responde 413 (`spring.servlet.multipart.max-file-size=2MB`, pedido inteiro até 3 MB); tipo errado ou arquivo que não abre dá 400. A imagem volta com `X-Content-Type-Options: nosniff`, uma CSP que não deixa rodar nada e cache de 1 hora (trocar o logo gera outro id, então a imagem nova aparece na hora).
 
 Rotas que mudam algo ou mostram dados da conta exigem `Authorization: Bearer <token>`. Todo erro, inclusive os inesperados, volta no formato `{"erro": "mensagem"}`; o detalhe técnico fica só no log do servidor.
+
+**Saúde e logs:** `GET /actuator/health` responde `{"status":"UP"}` (ou 503 se o banco cair), sem detalhes; é o que o Render usa no Health Check. Cada pedido à API gera uma linha no log, como `GET /api/empresas 200 35ms` (`config/LogRequisicoes`), sem o que vem depois do `?`, sem o corpo e sem o token; acima de 2 segundos, a linha sai como aviso, com "(lento)".
+
+## Backup do banco
+Na pasta do projeto (o `pg_dump` vem com o PostgreSQL; a senha vem do `backend\.env`, de variável de ambiente, ou é perguntada sem aparecer na tela):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\backup-banco.ps1
+powershell -ExecutionPolicy Bypass -File scripts\backup-banco.ps1 -Url "jdbc:postgresql://HOST/neondb?sslmode=require" -Usuario USUARIO
+powershell -ExecutionPolicy Bypass -File scripts\restaurar-banco.ps1 -Arquivo backups\ARQUIVO.dump -Destino nexsite_restaurado
+```
+
+O primeiro faz o backup do banco do PC; o segundo, do banco publicado (Neon: `HOST` e `USUARIO` ficam em *Connect* no painel). Os arquivos vão para `backups/` (fora do Git, porque têm dados das contas), e ficam os 10 mais novos. O terceiro confere um backup: restaura num banco novo do PC e mostra quantas linhas tem cada tabela. Ele não restaura no banco publicado (para isso há o *Restore* do Neon), recusa o `nexsite_test` e pede confirmação antes de sobrescrever o `nexsite_db`. Detalhes em [docs/ARQUITETURA.md](docs/ARQUITETURA.md#16-backup-e-restauração).
 
 ## Ainda não existe
 - Verificação de e-mail no cadastro e consulta real do CNPJ na Receita

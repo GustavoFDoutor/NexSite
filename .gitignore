@@ -18,3 +18,7 @@ backend/HELP.md
 .DS_Store
 Thumbs.db
 *.log
+
+# Backups do banco (scripts/backup-banco.ps1): têm dados das contas, nunca vão para o GitHub
+backups/
+*.dump
