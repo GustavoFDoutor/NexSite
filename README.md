@@ -132,7 +132,7 @@ A API sobe em `http://localhost:8080`. Se aparecer `Could not resolve placeholde
 
    No plano grátis a API "dorme" depois de uns 15 minutos sem uso, e a primeira visita seguinte espera cerca de 1 minuto.
 3. **Site no [Cloudflare Pages](https://pages.cloudflare.com)**: *Workers & Pages → Create → Pages → Connect to Git*, escolha o repositório, *Framework preset* `None`, *Build command* vazio, *Build output directory* `frontend`.
-4. Em `frontend/js/config.js`, coloque `apiUrl: 'https://SUA-API.onrender.com/api'` e envie para o GitHub: o Cloudflare publica de novo sozinho. O Render também publica de novo a cada envio que mude o `backend`.
+4. Em `frontend/js/config.js`, coloque o endereço da API em `API_PUBLICADA` (no NexSite, `https://nexsite-api.onrender.com/api`) e envie para o GitHub: o Cloudflare publica de novo sozinho. O arquivo escolhe sozinho: aberto no PC ou na rede de casa, o site usa a API do próprio PC (os testes não vão para o banco de verdade); publicado, usa a do Render. O Render também publica de novo a cada envio que mude o `backend`.
 
 ### 3. Front-end
 Abra `frontend/index.html` pelo navegador ou, melhor, sirva **só a pasta `frontend`** (no VS Code: abra a pasta `frontend` e use o Live Server, porta 5500). Nunca sirva a raiz do projeto, senão o `backend/.env` fica acessível pelo navegador.
