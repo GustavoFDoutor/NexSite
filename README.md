@@ -160,7 +160,15 @@ cd backend
 mvn test
 ```
 
-São três camadas: unitários (regras, sem banco), integração (Spring + PostgreSQL) e sistema (o back-end inteiro respondendo pedidos HTTP de verdade, num fluxo completo de uso).
+São três camadas: unitários (regras, sem banco), integração (Spring + PostgreSQL) e sistema (o back-end inteiro respondendo pedidos HTTP de verdade, num fluxo completo de uso). Cada camada também roda sozinha (dentro de `backend`):
+
+```bash
+mvn test "-Dtest=!**/integracao/**, !**/sistema/**"   # só os unitários (pastas util, service, repository...)
+mvn test "-Dtest=**/integracao/**"                    # só os de integração
+mvn test "-Dtest=**/sistema/**"                       # só o de sistema
+```
+
+O teste de sistema (`sistema/FluxoCompletoSistemaTest`) é um roteiro só, mostrado no relatório em 17 etapas com nome: do site vazio e do cadastro da empresa até a busca, favoritos, avaliações, ranking, logout, troca de senha, inativação, plano Patrocinado, denúncias tratadas pelo admin e bloqueio de login. As etapas rodam em ordem; se uma falha, as seguintes aparecem como puladas. O resultado de cada classe fica em `backend/target/surefire-reports`.
 
 ## API (resumo)
 
