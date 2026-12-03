@@ -7,7 +7,7 @@ Este plano diz **o que** do NexSite fica sob controle de configuração, **como*
 | Papel | Quem | Responsabilidade |
 |---|---|---|
 | Comitê de Controle de Mudanças (CCB) | Filipi Vieira Giaconete, João Victor Gonçalves, Gustavo Fernandes e Samuel da Silva | Avaliar, aprovar, rejeitar ou adiar cada pedido de mudança (veja a [parte 2](2-pedidos-de-mudanca.md)) |
-| Gerente de configuração | *(a definir pelo grupo)* | Manter este plano, criar as tags de versão, conferir as auditorias |
+| Gerente de configuração | Gustavo Fernandes (escolhido na reunião 1 do CCB, 03/12/2026) | Manter este plano, criar as tags de versão, conferir as auditorias |
 | Solicitante | Qualquer membro, professor ou usuário | Abrir o pedido de mudança com o modelo do GitHub |
 | Implementador | Membro designado pelo CCB | Criar a branch, fazer a mudança e abrir o pull request |
 | Revisor | Outro membro (nunca o autor) | Revisar e aprovar o pull request |

@@ -50,17 +50,17 @@ Cada pedido responde, antes de ir ao CCB:
 
 | CR | Título | Tipo | Origem | Prioridade | Tamanho | Decisão do CCB | Situação |
 |---|---|---|---|---|---|---|---|
-| [CR-01](#cr-01-contraste-das-cores) | Contraste das cores (âmbar, texto de exemplo, borda dos campos) | Corretiva | A01/P05, A05, A06 | Alta | P | *pendente* | Registrado |
-| [CR-02](#cr-02-rótulos-e-foco-nos-campos-de-busca-e-filtro) | Rótulos e foco nos campos de busca e filtro | Corretiva | A02/P07, A07 | Alta | M | *pendente* | Registrado |
-| [CR-03](#cr-03-estrutura-das-páginas-h1-main-e-pular-para-o-conteúdo) | Estrutura das páginas: `h1`, `main` e "Pular para o conteúdo" | Corretiva | A03, A04, A08 | Média | M | *pendente* | Registrado |
-| [CR-04](#cr-04-taxa-de-contato-acima-de-100) | Taxa de contato acima de 100% | Corretiva | P01 | Média | P ou M | *pendente* | Registrado |
-| [CR-05](#cr-05-consistência-e-navegação-do-admin) | Consistência: abas do admin com Voltar, aviso no lugar do `alert()`, nome único do botão | Corretiva | P02, P03, P08 | Baixa | P | *pendente* | Registrado |
-| [CR-06](#cr-06-testes-de-regressão-automáticos-nos-pull-requests) | Testes de regressão automáticos nos pull requests | Preventiva | Processo de MCS | Alta | M | *pendente* | Registrado |
-| [CR-07](#cr-07-prévias-do-site-por-branch-no-cloudflare) | Prévias do site por branch no Cloudflare | Adaptativa | Falha do check no PR #1 | Alta (Emergencial) | P | *pendente (confirmar)* | Implementado |
-| [CR-08](#cr-08-filtros-ativos-visíveis-no-celular) | Filtros ativos visíveis no celular | Perfectiva | P04 | Baixa | M | *pendente* | Registrado |
-| [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | *pendente* | Registrado |
+| [CR-01](#cr-01-contraste-das-cores) | Contraste das cores (âmbar, texto de exemplo, borda dos campos) | Corretiva | A01/P05, A05, A06 | Alta | P | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
+| [CR-02](#cr-02-rótulos-e-foco-nos-campos-de-busca-e-filtro) | Rótulos e foco nos campos de busca e filtro | Corretiva | A02/P07, A07 | Alta | M | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
+| [CR-03](#cr-03-estrutura-das-páginas-h1-main-e-pular-para-o-conteúdo) | Estrutura das páginas: `h1`, `main` e "Pular para o conteúdo" | Corretiva | A03, A04, A08 | Média | M | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
+| [CR-04](#cr-04-taxa-de-contato-acima-de-100) | Taxa de contato acima de 100% | Corretiva | P01 | Média | P ou M | Aprovado em 03/12/2026 (4 a 0), opção A | Aprovado |
+| [CR-05](#cr-05-consistência-e-navegação-do-admin) | Consistência: abas do admin com Voltar, aviso no lugar do `alert()`, nome único do botão | Corretiva | P02, P03, P08 | Baixa | P | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
+| [CR-06](#cr-06-testes-de-regressão-automáticos-nos-pull-requests) | Testes de regressão automáticos nos pull requests | Preventiva | Processo de MCS | Alta | M | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
+| [CR-07](#cr-07-prévias-do-site-por-branch-no-cloudflare) | Prévias do site por branch no Cloudflare | Adaptativa | Falha do check no PR #1 | Alta (Emergencial) | P | Confirmado em 03/12/2026 (4 a 0) | Implementado |
+| [CR-08](#cr-08-filtros-ativos-visíveis-no-celular) | Filtros ativos visíveis no celular | Perfectiva | P04 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
+| [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | Aprovado em 03/12/2026 (4 a 0) | Aprovado |
 
-As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 votos a 0)`.
+As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 a 0)`. A reunião está registrada na ata (2.5).
 
 ---
 
@@ -77,7 +77,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depo
 | Risco | Baixo. Só cores; a identidade visual continua a mesma, com um âmbar mais escuro |
 | Testes de regressão | Roteiro manual da parte 4 (itens V1–V3: telas no computador e no celular); recalcular os contrastes |
 | Documentação | `docs/ihc/5-acessibilidade.md` (tabela de contraste passa a "Atende"); `docs/ihc/3-prototipos.md` (tabela de identidade visual) |
-| Decisão do CCB | *pendente* |
+| Decisão do CCB | **Aprovado** em 03/12/2026 (4 a 0) |
 
 ### CR-02: Rótulos e foco nos campos de busca e filtro
 
@@ -92,7 +92,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depo
 | Risco | Baixo. Os scripts procuram os campos pelo `id`, que fica igual |
 | Testes de regressão | Roteiro manual F1–F4 (busca, filtros na URL, filtros no celular) e T1 (teclado) |
 | Documentação | `docs/ihc/5-acessibilidade.md` e `docs/ihc/4-heuristicas-nielsen.md` (A02, A07, P07 resolvidos) |
-| Decisão do CCB | *pendente* |
+| Decisão do CCB | **Aprovado** em 03/12/2026 (4 a 0) |
 
 ### CR-03: Estrutura das páginas: `h1`, `main` e "Pular para o conteúdo"
 
@@ -107,7 +107,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depo
 | Risco | Médio. Regras de CSS que dependem da estrutura (ex.: filhos diretos do `body`) podem mudar o layout; conferir todas as telas |
 | Testes de regressão | Roteiro manual V1–V3 (todas as telas, computador e celular) e T1 (teclado) |
 | Documentação | `docs/ihc/5-acessibilidade.md` (A03, A04, A08) |
-| Decisão do CCB | *pendente* |
+| Decisão do CCB | **Aprovado** em 03/12/2026 (4 a 0) |
 
 ### CR-04: Taxa de contato acima de 100%
 
@@ -122,7 +122,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depo
 | Risco | A: baixo. B: médio, muda a regra de contagem e os números já mostrados às empresas |
 | Testes de regressão | `mvn test` (em especial `DesempenhoTest` e o teste de sistema); roteiro manual D1 (painel Desempenho) |
 | Documentação | `docs/ihc/4-heuristicas-nielsen.md` (P01); README, se mudar a regra de contagem |
-| Decisão do CCB | *pendente* (aprovar e escolher A ou B) |
+| Decisão do CCB | **Aprovado** em 03/12/2026 (4 a 0), com a **opção A** (trocar o texto para "cliques por visita") |
 
 ### CR-05: Consistência e navegação do admin
 
@@ -137,7 +137,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depo
 | Risco | Baixo |
 | Testes de regressão | Roteiro manual A1 (abas do admin com Voltar/Avançar), I1 (início) e F1 (busca) |
 | Documentação | `docs/ihc/4-heuristicas-nielsen.md` e `docs/ihc/2-tarefas-e-dialogo.md` (P08) |
-| Decisão do CCB | *pendente* |
+| Decisão do CCB | **Aprovado** em 03/12/2026 (4 a 0) |
 
 ### CR-06: Testes de regressão automáticos nos pull requests
 
@@ -152,7 +152,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depo
 | Risco | Baixo para o sistema (não muda código); um teste instável passaria a bloquear merges |
 | Testes de regressão | O próprio fluxo rodando verde no pull request que o cria |
 | Documentação | README (seção Testes) e parte 4 deste documento |
-| Decisão do CCB | *pendente* |
+| Decisão do CCB | **Aprovado** em 03/12/2026 (4 a 0) |
 
 ### CR-07: Prévias do site por branch no Cloudflare
 
@@ -166,7 +166,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depo
 | ICs afetados | IC-11: `wrangler.jsonc` |
 | Risco | Baixo. Verificado: o check passou no commit `99eb36a` (branch `docs/ihc`) |
 | Implementação | Commit `99eb36a` em `docs/ihc` (PR #1) e a mesma mudança, copiada, no commit `4503876` em `docs/mcs` |
-| Decisão do CCB | *pendente: confirmar na próxima reunião (pedido emergencial)* |
+| Decisão do CCB | **Confirmado** em 03/12/2026 (4 a 0) |
 
 ### CR-08: Filtros ativos visíveis no celular
 
@@ -181,7 +181,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depo
 | Risco | Baixo |
 | Testes de regressão | Roteiro manual F1–F4 |
 | Documentação | `docs/ihc/4-heuristicas-nielsen.md` (P04) |
-| Decisão do CCB | *pendente* |
+| Decisão do CCB | **Adiado** em 03/12/2026 (4 a 0) para a próxima versão |
 
 ### CR-09: Página de Ajuda
 
@@ -196,12 +196,12 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depo
 | Risco | Baixo. O texto precisa descrever o comportamento real (ex.: o ranking pesa a quantidade de avaliações) |
 | Testes de regressão | Roteiro manual V1 (rodapé de todas as páginas públicas) |
 | Documentação | README (lista de páginas), `docs/ihc/4-heuristicas-nielsen.md` (P06) |
-| Decisão do CCB | *pendente* |
+| Decisão do CCB | **Adiado** em 03/12/2026 (4 a 0) para a próxima versão |
 
 ## 2.5 Ata das reuniões do CCB
 
-Preenchida pelo grupo a cada reunião.
+Uma linha por reunião. A reunião pode ser presencial, por chamada ou por mensagem no grupo; nos dois últimos casos, o print da conversa fica em [`evidencias/`](evidencias/) (com nomes, telefones e fotos cobertos, porque o repositório é público).
 
-| Data | Presentes | Pedidos avaliados | Decisões |
-|---|---|---|---|
-| *DD/MM/AAAA* | | | |
+| Nº | Data | Formato | Presentes | Pedidos avaliados | Decisões |
+|---|---|---|---|---|---|
+| 1 | 03/12/2026, 14:58 às 15:09 | Votação por mensagem no grupo do WhatsApp ([print](evidencias/ccb-1-votacao.jpg)) | Os 4 membros (quórum atingido) | CR-01 a CR-09 e a escolha do gerente de configuração | Unanimidade (4 a 0), como proposto: CR-01, CR-02, CR-03, CR-05 e CR-06 aprovados; CR-04 aprovado com a opção A; CR-07 (emergencial) confirmado; CR-08 e CR-09 adiados para a próxima versão; Gustavo Fernandes escolhido como gerente de configuração |
