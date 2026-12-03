@@ -1,0 +1,207 @@
+# 2. Pedidos de mudança (Change Requests) e o CCB
+
+Toda mudança no NexSite depois da linha de base `v1.0.0` começa como um **pedido de mudança** (CR), é avaliada pelo **Comitê de Controle de Mudanças (CCB)** e só então é implementada, revisada e liberada.
+
+## 2.1 Fluxo de um pedido
+
+```mermaid
+flowchart TD
+    A["Registrado<br/>(issue com o modelo 'Pedido de mudança')"] --> B["Classificação e avaliação de impacto<br/>(gerente de configuração + implementador)"]
+    B --> C{"Reunião do CCB"}
+    C -- Rejeitado --> R["Rejeitado<br/>(motivo registrado, issue fechada)"]
+    C -- Adiado --> D["Adiado<br/>(volta na próxima reunião)"]
+    D --> C
+    C -- Aprovado --> E["Em implementação<br/>(branch cr/NN-assunto)"]
+    E --> F["Em revisão<br/>(pull request + checks automáticos)"]
+    F -- Pedidos de ajuste --> E
+    F -- "1 aprovação + checks verdes" --> G["Concluído<br/>(merge na main, site publicado)"]
+    G --> H["Auditado e liberado<br/>(checklist da parte 4 + tag de versão)"]
+```
+
+**Regras do CCB:**
+
+- Membros: os quatro integrantes do grupo. **Quórum:** 3 membros. **Decisão:** maioria simples; em empate, o pedido é adiado.
+- Quem pediu ou vai implementar pode votar, mas o revisor do pull request precisa ser outra pessoa.
+- Cada decisão é registrada na tabela 2.4 (data, decisão, votos) e como comentário na issue do pedido.
+- Pedido **Emergencial** (site oficial quebrado) pode ser implementado antes da reunião e é confirmado na reunião seguinte (plano, item 1.6).
+
+## 2.2 Classificação
+
+| Campo | Valores |
+|---|---|
+| **Tipo** | **Corretiva** (corrige um defeito) · **Adaptativa** (ajusta a uma mudança de ambiente, ferramenta ou plataforma) · **Perfectiva** (melhora algo que já funciona) · **Preventiva** (evita problemas futuros) |
+| **Origem** | Avaliação heurística (P01–P08), auditoria de acessibilidade (A01–A08), falha encontrada em uso, pedido de usuário ou do professor |
+| **Prioridade** | **Alta** (afeta muitas pessoas ou a acessibilidade básica; entra na próxima versão) · **Média** (afeta uma tarefa; entra assim que possível) · **Baixa** (cosmético ou melhoria; quando houver tempo) |
+| **Urgência** | **Normal** (espera a reunião do CCB) · **Emergencial** (site oficial quebrado) |
+| **Tamanho** | **P** (até 2 h) · **M** (até 1 dia) · **G** (mais de 1 dia) |
+
+## 2.3 Avaliação de impacto
+
+Cada pedido responde, antes de ir ao CCB:
+
+1. **ICs afetados**: quais itens da [tabela de ICs](1-plano-de-configuracao.md#12-itens-de-configuração-ics) e quais arquivos.
+2. **Esforço estimado** em horas.
+3. **Risco**: o que pode quebrar e quem sente.
+4. **Testes de regressão**: quais testes automáticos e quais itens do roteiro manual (parte 4) precisam passar.
+5. **Documentação a atualizar**.
+6. **Regras do projeto tocadas** (ex.: dados da API sempre com `textContent`; fórmula do ranking igual em Java e SQL).
+
+## 2.4 Registro dos pedidos
+
+| CR | Título | Tipo | Origem | Prioridade | Tamanho | Decisão do CCB | Situação |
+|---|---|---|---|---|---|---|---|
+| [CR-01](#cr-01-contraste-das-cores) | Contraste das cores (âmbar, texto de exemplo, borda dos campos) | Corretiva | A01/P05, A05, A06 | Alta | P | *pendente* | Registrado |
+| [CR-02](#cr-02-rótulos-e-foco-nos-campos-de-busca-e-filtro) | Rótulos e foco nos campos de busca e filtro | Corretiva | A02/P07, A07 | Alta | M | *pendente* | Registrado |
+| [CR-03](#cr-03-estrutura-das-páginas-h1-main-e-pular-para-o-conteúdo) | Estrutura das páginas: `h1`, `main` e "Pular para o conteúdo" | Corretiva | A03, A04, A08 | Média | M | *pendente* | Registrado |
+| [CR-04](#cr-04-taxa-de-contato-acima-de-100) | Taxa de contato acima de 100% | Corretiva | P01 | Média | P ou M | *pendente* | Registrado |
+| [CR-05](#cr-05-consistência-e-navegação-do-admin) | Consistência: abas do admin com Voltar, aviso no lugar do `alert()`, nome único do botão | Corretiva | P02, P03, P08 | Baixa | P | *pendente* | Registrado |
+| [CR-06](#cr-06-testes-de-regressão-automáticos-nos-pull-requests) | Testes de regressão automáticos nos pull requests | Preventiva | Processo de MCS | Alta | M | *pendente* | Registrado |
+| [CR-07](#cr-07-prévias-do-site-por-branch-no-cloudflare) | Prévias do site por branch no Cloudflare | Adaptativa | Falha do check no PR #1 | Alta (Emergencial) | P | *pendente (confirmar)* | Implementado |
+| [CR-08](#cr-08-filtros-ativos-visíveis-no-celular) | Filtros ativos visíveis no celular | Perfectiva | P04 | Baixa | M | *pendente* | Registrado |
+| [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | *pendente* | Registrado |
+
+As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 votos a 0)`.
+
+---
+
+### CR-01: Contraste das cores
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Equipe (avaliação de IHC) |
+| Tipo · Prioridade · Tamanho | Corretiva · Alta · P (cerca de 2 h) |
+| Descrição | Textos em âmbar `#D98F1F` (nota "★ 4,5", tipo, "Novo", "Patrocinado") têm contraste de 2,4 a 2,7:1; o texto de exemplo dos campos `#9498A3` tem 2,9:1; a borda dos campos `#DEE1E8` tem 1,3:1. A WCAG pede 4,5:1 para texto e 3:1 para bordas. |
+| Mudança proposta | Âmbar dos textos para `#8A5A00` (5,3:1); texto de exemplo para `#6B7080` (4,9:1); borda dos campos para `#8A8F9C` (3,2:1). O âmbar das estrelas (ícone) não muda. |
+| ICs afetados | IC-02: `frontend/css/base.css` (âmbar e borda), `frontend/css/index.css` e `frontend/css/login.css` (texto de exemplo) |
+| Risco | Baixo. Só cores; a identidade visual continua a mesma, com um âmbar mais escuro |
+| Testes de regressão | Roteiro manual da parte 4 (itens V1–V3: telas no computador e no celular); recalcular os contrastes |
+| Documentação | `docs/ihc/5-acessibilidade.md` (tabela de contraste passa a "Atende"); `docs/ihc/3-prototipos.md` (tabela de identidade visual) |
+| Decisão do CCB | *pendente* |
+
+### CR-02: Rótulos e foco nos campos de busca e filtro
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Equipe (avaliação de IHC) |
+| Tipo · Prioridade · Tamanho | Corretiva · Alta · M (cerca de 4 h) |
+| Descrição | Estado, cidade, preço mínimo e máximo (Busca e Filtros) e a caixa de busca do topo (`name="q"`) não têm rótulo: o leitor de tela só lê o texto de exemplo, que some ao digitar. A caixa de busca também tira o contorno de foco (`outline: none`) e não põe outro. |
+| Mudança proposta | `<label>` ligado a cada filtro (pode ficar visível ou só para leitor de tela) e `aria-label="Buscar empresas"` na busca do topo; contorno na barra de busca com `:focus-within`. Os `id` e `name` dos campos não mudam. |
+| ICs afetados | IC-01: `busca.html`, `filtros.html` e as 10 páginas com a busca do topo; IC-02: `css/base.css` |
+| Risco | Baixo. Os scripts procuram os campos pelo `id`, que fica igual |
+| Testes de regressão | Roteiro manual F1–F4 (busca, filtros na URL, filtros no celular) e T1 (teclado) |
+| Documentação | `docs/ihc/5-acessibilidade.md` e `docs/ihc/4-heuristicas-nielsen.md` (A02, A07, P07 resolvidos) |
+| Decisão do CCB | *pendente* |
+
+### CR-03: Estrutura das páginas: `h1`, `main` e "Pular para o conteúdo"
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Equipe (avaliação de IHC) |
+| Tipo · Prioridade · Tamanho | Corretiva · Média · M (cerca de 4 h) |
+| Descrição | Busca e Entrar não têm título `h1`; Início, Criar conta, Entrar e Filtros não marcam a região principal com `<main>`; não existe link para pular o cabeçalho. |
+| Mudança proposta | `h1` em `busca.html` e `login.html` (visualmente igual ao título atual); `<main id="conteudo">` nas 4 páginas; link "Pular para o conteúdo" escondido, que aparece ao receber foco, no começo de todas as páginas. |
+| ICs afetados | IC-01: as 13 páginas (link) e `index.html`, `cadastro.html`, `login.html`, `filtros.html`, `busca.html`; IC-02: `css/base.css` |
+| Risco | Médio. Regras de CSS que dependem da estrutura (ex.: filhos diretos do `body`) podem mudar o layout; conferir todas as telas |
+| Testes de regressão | Roteiro manual V1–V3 (todas as telas, computador e celular) e T1 (teclado) |
+| Documentação | `docs/ihc/5-acessibilidade.md` (A03, A04, A08) |
+| Decisão do CCB | *pendente* |
+
+### CR-04: Taxa de contato acima de 100%
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Equipe (avaliação de IHC) |
+| Tipo · Prioridade · Tamanho | Corretiva · Média · P (opção A) ou M (opção B) |
+| Descrição | No painel Desempenho, a "Taxa de contato" pode passar de 100% (no teste: "300%, 3 cliques a cada 1 visita"): cada pessoa conta uma visita por dia, mas cada clique conta separado. A empresa pode achar que o número está errado. |
+| Mudança proposta | **Opção A (só o site):** trocar a porcentagem por "cliques por visita" (ex.: "3 cliques por visita"). **Opção B (API + site):** contar pessoas que clicaram (uma por dia), como já acontece com as visitas, e manter a porcentagem. O CCB escolhe a opção. |
+| ICs afetados | A: IC-03 `js/desempenho.js` (linhas 73–77). B: além disso, IC-06 `service/MetricaService.java`, `repository/MetricaEmpresaRepository.java`, `dto/DesempenhoDTO.java`, e IC-09 `DesempenhoTest.java` |
+| Risco | A: baixo. B: médio, muda a regra de contagem e os números já mostrados às empresas |
+| Testes de regressão | `mvn test` (em especial `DesempenhoTest` e o teste de sistema); roteiro manual D1 (painel Desempenho) |
+| Documentação | `docs/ihc/4-heuristicas-nielsen.md` (P01); README, se mudar a regra de contagem |
+| Decisão do CCB | *pendente* (aprovar e escolher A ou B) |
+
+### CR-05: Consistência e navegação do admin
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Equipe (avaliação de IHC) |
+| Tipo · Prioridade · Tamanho | Corretiva · Baixa · P (cerca de 2 h) |
+| Descrição | (P02) As abas da Administração não acompanham Voltar e Avançar do navegador. (P03) O mesmo botão se chama "Conhecer empresa" no início e "Ver empresa" na busca. (P08) Resta um `alert()` do navegador quando falha a abertura do perfil da própria empresa pelo cabeçalho. |
+| Mudança proposta | Trocar de aba também no evento `hashchange` e usar `pushState` ao clicar numa aba; usar "Ver empresa" nas duas páginas; trocar o `alert()` pelo aviso do site (`mostrarAviso`). |
+| ICs afetados | IC-03: `js/admin.js` (troca de aba, linhas 104 e 575), `js/nucleo.js` (textos dos cartões, linhas 469 e 482; `alert`, linha 592) |
+| Risco | Baixo |
+| Testes de regressão | Roteiro manual A1 (abas do admin com Voltar/Avançar), I1 (início) e F1 (busca) |
+| Documentação | `docs/ihc/4-heuristicas-nielsen.md` e `docs/ihc/2-tarefas-e-dialogo.md` (P08) |
+| Decisão do CCB | *pendente* |
+
+### CR-06: Testes de regressão automáticos nos pull requests
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Equipe (processo de MCS) |
+| Tipo · Prioridade · Tamanho | Preventiva · Alta · M (cerca de 4 h) |
+| Descrição | Hoje os testes da API (`mvn test`) só rodam no computador de quem lembra de rodar. Um pull request pode quebrar a API sem ninguém ver antes do merge. |
+| Mudança proposta | Fluxo do GitHub Actions que, a cada pull request e a cada merge na `main`, sobe um PostgreSQL temporário, cria o banco `nexsite_test` e roda `mvn test`. Nenhuma senha no arquivo: o banco temporário aceita conexão sem senha e só existe durante o teste. Depois, a regra "Proteger main" passa a exigir esse check verde. |
+| ICs afetados | Novo arquivo em IC-16 (`.github/workflows/testes.yml`); IC-13 (README, seção Testes); configuração da regra "Proteger main" no GitHub |
+| Risco | Baixo para o sistema (não muda código); um teste instável passaria a bloquear merges |
+| Testes de regressão | O próprio fluxo rodando verde no pull request que o cria |
+| Documentação | README (seção Testes) e parte 4 deste documento |
+| Decisão do CCB | *pendente* |
+
+### CR-07: Prévias do site por branch no Cloudflare
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Gustavo Fernandes |
+| Tipo · Prioridade · Urgência · Tamanho | Adaptativa · Alta · **Emergencial** · P (menos de 1 h) |
+| Descrição | O check "Workers Builds: nexsite" falhou no PR #1. O log do Cloudflare mostrou que, para branches que não são a `main`, ele roda `npx wrangler preview`, que exige um bloco `previews` no `wrangler.jsonc`. Sem a correção, todo pull request apareceria com falha. |
+| Mudança feita | Bloco `"previews": {}` no `wrangler.jsonc`. Cada branch ganha uma prévia do site num endereço próprio; o site oficial (`main`, `npx wrangler deploy`) não muda. |
+| ICs afetados | IC-11: `wrangler.jsonc` |
+| Risco | Baixo. Verificado: o check passou no commit `99eb36a` (branch `docs/ihc`) |
+| Implementação | Commit `99eb36a` em `docs/ihc` (PR #1) e o mesmo commit em `docs/mcs` |
+| Decisão do CCB | *pendente: confirmar na próxima reunião (pedido emergencial)* |
+
+### CR-08: Filtros ativos visíveis no celular
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Equipe (avaliação de IHC) |
+| Tipo · Prioridade · Tamanho | Perfectiva · Baixa · M (cerca de 4 h) |
+| Descrição | No celular, os filtros ficam em outra tela; ao voltar para a lista, não há resumo de quais filtros estão ativos além do número de resultados. |
+| Mudança proposta | Etiquetas removíveis acima da lista ("Goiás ×", "Até R$ 100 ×"), montadas a partir dos filtros da URL. Textos inseridos com `textContent`. |
+| ICs afetados | IC-03 `js/busca.js`; IC-02 `css/busca.css`; IC-01 `busca.html` |
+| Risco | Baixo |
+| Testes de regressão | Roteiro manual F1–F4 |
+| Documentação | `docs/ihc/4-heuristicas-nielsen.md` (P04) |
+| Decisão do CCB | *pendente* |
+
+### CR-09: Página de Ajuda
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Equipe (avaliação de IHC) |
+| Tipo · Prioridade · Tamanho | Perfectiva · Baixa · M (cerca de 4 h) |
+| Descrição | Não há página de ajuda ou perguntas frequentes (como funcionam os planos, o que é a categoria principal, como a nota e o ranking são calculados). |
+| Mudança proposta | Página `ajuda.html` curta, no mesmo padrão de `termos.html`, com link no rodapé das páginas públicas. |
+| ICs afetados | IC-01 (nova página e rodapés), IC-02 (`css/legal.css` reaproveitado) |
+| Risco | Baixo. O texto precisa descrever o comportamento real (ex.: o ranking pesa a quantidade de avaliações) |
+| Testes de regressão | Roteiro manual V1 (rodapé de todas as páginas públicas) |
+| Documentação | README (lista de páginas), `docs/ihc/4-heuristicas-nielsen.md` (P06) |
+| Decisão do CCB | *pendente* |
+
+## 2.5 Ata das reuniões do CCB
+
+Preenchida pelo grupo a cada reunião.
+
+| Data | Presentes | Pedidos avaliados | Decisões |
+|---|---|---|---|
+| *DD/MM/AAAA* | | | |

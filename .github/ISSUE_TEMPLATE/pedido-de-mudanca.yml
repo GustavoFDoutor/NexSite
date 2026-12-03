@@ -1,0 +1,72 @@
+name: Pedido de mudança
+description: Registrar um pedido de mudança (Change Request) para avaliação do CCB
+title: "CR-NN: "
+labels: ["pedido de mudança"]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição
+      description: O que está errado ou o que falta, e onde aparece
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Mudança proposta
+      description: O que deve ser feito
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options:
+        - Corretiva (corrige um defeito)
+        - Adaptativa (ambiente, ferramenta ou plataforma mudou)
+        - Perfectiva (melhora algo que já funciona)
+        - Preventiva (evita problemas futuros)
+    validations:
+      required: true
+  - type: input
+    id: origem
+    attributes:
+      label: Origem
+      description: "Ex.: avaliação heurística P01, acessibilidade A02, falha em uso, pedido do professor"
+    validations:
+      required: true
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade
+      options:
+        - Alta
+        - Média
+        - Baixa
+    validations:
+      required: true
+  - type: dropdown
+    id: urgencia
+    attributes:
+      label: Urgência
+      options:
+        - Normal (espera a reunião do CCB)
+        - Emergencial (site oficial quebrado)
+    validations:
+      required: true
+  - type: textarea
+    id: impacto
+    attributes:
+      label: Avaliação de impacto
+      description: Itens de configuração e arquivos afetados, esforço estimado, risco, testes de regressão e documentação a atualizar
+      value: |
+        - ICs afetados:
+        - Esforço estimado:
+        - Risco:
+        - Testes de regressão:
+        - Documentação:
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "A decisão do CCB (aprovado, rejeitado ou adiado, com data e votos) é registrada como comentário nesta issue e na tabela de docs/mcs/2-pedidos-de-mudanca.md."
