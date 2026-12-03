@@ -31,7 +31,7 @@ O site foi inspecionado tela por tela contra as **10 heurísticas de usabilidade
 | P04 | H6 | No celular, os filtros ficam em outra tela; ao voltar para a lista, não há resumo de quais filtros estão ativos além do número de resultados. | Busca (celular) | 1 | Mostrar os filtros ativos como etiquetas removíveis acima da lista |
 | P05 | H8 | Textos em âmbar escuro sobre fundo claro (nota "★ 4,5", etiqueta do tipo, "Novo", "Patrocinado") têm contraste baixo (cerca de 2,4:1) e ficam apagados. | Cartões, Perfil, Início | 3 | Escurecer o âmbar dos textos (veja a [auditoria de acessibilidade](5-acessibilidade.md), A01) **Resolvido (CR-01)** |
 | P06 | H10 | Não há uma página de ajuda ou perguntas frequentes (por exemplo: como funcionam os planos, o que é a categoria principal, como a nota é calculada). | Todo o site | 1 | Página "Ajuda" curta, com link no rodapé |
-| P07 | H4 | Os filtros de estado, cidade e preço e a caixa de busca do topo não têm rótulo para leitores de tela, só o texto de exemplo. | Busca, Filtros, cabeçalho | 3 | Rótulos associados aos campos (veja A02) |
+| P07 | H4 | Os filtros de estado, cidade e preço e a caixa de busca do topo não têm rótulo para leitores de tela, só o texto de exemplo. | Busca, Filtros, cabeçalho | 3 | Rótulos associados aos campos (veja A02) **Resolvido (CR-02)** |
 | P08 | H4 | Resta um `alert()` do navegador, fora do padrão visual do site, quando falha a abertura do perfil da própria empresa pelo cabeçalho. | Cabeçalho (empresa) | 1 | Usar o aviso do próprio site (`mostrarAviso`) |
 
 ## 4.3 Resumo

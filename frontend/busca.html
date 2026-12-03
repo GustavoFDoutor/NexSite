@@ -19,8 +19,8 @@
 <header>
   <div class="header-inner">
     <a href="index.html" class="logo"><span class="logo-mark"></span>NexSite</a>
-      <form class="search-bar" action="busca.html">
-        <input type="text" name="q" placeholder="Buscar empresas...">
+      <form class="search-bar" action="busca.html" role="search">
+        <input type="text" name="q" aria-label="Buscar empresas" placeholder="Buscar empresas...">
         <button type="submit">Buscar</button>
       </form>
     <div class="header-actions">
@@ -59,17 +59,17 @@
 
     <div class="filter-group">
       <h4>Localização</h4>
-      <select id="filtroEstado"><option value="">Todos os estados</option></select>
-      <select id="filtroCidade" disabled><option value="">Todas as cidades</option></select>
-      <input type="text" id="filtroCidadeTexto" placeholder="Digite a cidade" maxlength="100" hidden>
+      <select id="filtroEstado" aria-label="Estado"><option value="">Todos os estados</option></select>
+      <select id="filtroCidade" aria-label="Cidade" disabled><option value="">Todas as cidades</option></select>
+      <input type="text" id="filtroCidadeTexto" aria-label="Cidade" placeholder="Digite a cidade" maxlength="100" hidden>
     </div>
 
     <div class="filter-group">
       <h4>Faixa de preço</h4>
       <div class="price-row">
-        <input type="number" id="filtroPrecoMin" min="0" step="0.01" placeholder="R$ mín." inputmode="decimal">
+        <input type="number" id="filtroPrecoMin" aria-label="Preço mínimo, em reais" min="0" step="0.01" placeholder="R$ mín." inputmode="decimal">
         <span>—</span>
-        <input type="number" id="filtroPrecoMax" min="0" step="0.01" placeholder="R$ máx." inputmode="decimal">
+        <input type="number" id="filtroPrecoMax" aria-label="Preço máximo, em reais" min="0" step="0.01" placeholder="R$ máx." inputmode="decimal">
       </div>
       <p class="filter-error" id="erroPreco" hidden>O mínimo não pode ser maior que o máximo.</p>
     </div>

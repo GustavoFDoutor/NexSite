@@ -310,3 +310,7 @@ body.tem-nav-app .aviso-flutuante.aviso-servidor{top:84px;bottom:auto;transform:
 .campo-erro,.field input.campo-erro,.field select.campo-erro,.field textarea.campo-erro{border-color:#B42318 !important;}
 .chip-select.campo-erro{outline:1.5px solid #B42318;outline-offset:6px;border-radius:10px;}
 button[aria-busy="true"]{opacity:.75;cursor:progress;}
+
+/* Foco visível na barra de busca (WCAG 2.4.7, CR-02): o campo tira o contorno do navegador,
+   então a barra inteira ganha um contorno quando o campo ou o botão "Buscar" recebe foco */
+.search-bar:focus-within{border-color:var(--cobalt);outline:2px solid var(--cobalt);outline-offset:2px;}
