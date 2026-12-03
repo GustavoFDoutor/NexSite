@@ -1859,7 +1859,11 @@ function iniciarAvaliacoes(empresa) {
 
         if (excluir) {
             excluir.addEventListener('click', async () => {
-                if (!window.confirm('Excluir a sua avaliação desta empresa?')) return;
+                if (!await confirmar({
+                    titulo: 'Excluir a sua avaliação?',
+                    texto: 'A sua nota e o seu comentário sobre esta empresa são apagados. Depois você pode avaliar de novo, se quiser.',
+                    acao: 'Excluir avaliação'
+                })) return;
                 enviar.disabled = true;
                 excluir.disabled = true;
                 try {
@@ -2495,6 +2499,54 @@ function mostrarAviso(mensagem, link) {
 }
 
 /**
+ * Mini tela de confirmação, no lugar do confirm() do navegador. Devolve uma Promise: true se a pessoa clicou
+ * no botão da ação; false se clicou em Cancelar, apertou Esc ou clicou fora da caixa.
+ * O texto pode ter o nome de uma empresa (digitado por outra pessoa): tudo entra com textContent.
+ * perigo: botão da ação em vermelho (apagar, suspender, encerrar...).
+ */
+function confirmar({ titulo, texto, acao, perigo = true }) {
+    return new Promise((resolver) => {
+        const anterior = document.activeElement;
+        const janela = criar('dialog', 'confirmacao');
+        const cabecalho = criar('h2', null, titulo);
+        cabecalho.id = 'confirmacao-titulo';
+        const explicacao = criar('p', null, texto);
+        explicacao.id = 'confirmacao-texto';
+        janela.setAttribute('aria-labelledby', cabecalho.id);
+        janela.setAttribute('aria-describedby', explicacao.id);
+
+        const cancelar = criar('button', 'confirmacao-cancelar', 'Cancelar');
+        cancelar.type = 'button';
+        const ok = criar('button', 'confirmacao-ok' + (perigo ? ' perigo' : ''), acao);
+        ok.type = 'button';
+        const botoes = criar('div', 'confirmacao-botoes');
+        botoes.append(cancelar, ok);
+        janela.append(cabecalho, explicacao, botoes);
+
+        let resposta = false;
+        cancelar.addEventListener('click', () => janela.close());
+        ok.addEventListener('click', () => { resposta = true; janela.close(); });
+        // Clique no fundo escuro, fora da caixa (o clique na borda interna da caixa também tem o <dialog> como alvo)
+        janela.addEventListener('click', (evento) => {
+            if (evento.target !== janela) return;
+            const r = janela.getBoundingClientRect();
+            const dentro = evento.clientX >= r.left && evento.clientX <= r.right && evento.clientY >= r.top && evento.clientY <= r.bottom;
+            if (!dentro) janela.close();
+        });
+        // Esc também fecha (o navegador dispara "close" sem resposta)
+        janela.addEventListener('close', () => {
+            janela.remove();
+            if (anterior && typeof anterior.focus === 'function' && document.contains(anterior)) anterior.focus();
+            resolver(resposta);
+        });
+
+        document.body.append(janela);
+        janela.showModal();
+        cancelar.focus(); // o mais seguro fica escolhido: Enter sem querer não apaga nada
+    });
+}
+
+/**
  * Favorita/desfavorita uma empresa. O coração muda na hora e volta atrás se o servidor recusar.
  * "retorno" é a página para onde o login deve voltar (só os formatos aceitos pelo login).
  * Devolve true se o servidor aceitou a mudança.
@@ -2711,8 +2763,12 @@ async function iniciarFotosEmpresa(aoExpirar) {
             const remover = criar('button', 'fotos-remover', 'Remover');
             remover.type = 'button';
             remover.setAttribute('aria-label', `Remover a foto ${i + 1}`);
-            remover.addEventListener('click', () => {
-                if (!window.confirm('Remover esta foto da galeria?')) return;
+            remover.addEventListener('click', async () => {
+                if (!await confirmar({
+                    titulo: 'Remover esta foto?',
+                    texto: 'A foto sai da galeria do seu anúncio e é apagada.',
+                    acao: 'Remover foto'
+                })) return;
                 executar(() => chamarApiAutenticada(`/empresas/minha/fotos/${encodeURIComponent(id)}`, { method: 'DELETE' }), 'Foto removida.');
             });
             item.append(img, remover);
@@ -2762,8 +2818,12 @@ async function iniciarFotosEmpresa(aoExpirar) {
     btnAdicionar.addEventListener('click', () => arquivoFoto.click());
     arquivoLogo.addEventListener('change', () => enviar(arquivoLogo, '/empresas/minha/logo', 'PUT', 'Logo salvo.'));
     arquivoFoto.addEventListener('change', () => enviar(arquivoFoto, '/empresas/minha/fotos', 'POST', 'Foto adicionada.'));
-    btnRemoverLogo.addEventListener('click', () => {
-        if (!window.confirm('Remover o logo? No lugar dele aparece a inicial do nome.')) return;
+    btnRemoverLogo.addEventListener('click', async () => {
+        if (!await confirmar({
+            titulo: 'Remover o logo?',
+            texto: 'O logo é apagado. No lugar dele aparece a inicial do nome da empresa.',
+            acao: 'Remover logo'
+        })) return;
         executar(() => chamarApiAutenticada('/empresas/minha/logo', { method: 'DELETE' }), 'Logo removido.');
     });
 
@@ -2876,9 +2936,9 @@ function mostrarSegurancaConta(aoExpirar) {
         evento.preventDefault();
         if (!elSenhaInativar.value) { status(statusInativar, 'Informe a senha atual.', true); return; }
         const pergunta = ehEmpresa
-            ? 'Inativar a conta? O anúncio da sua empresa sai do site até você entrar de novo.'
-            : 'Inativar a conta? Você poderá voltar entrando de novo com seu e-mail e senha.';
-        if (!window.confirm(pergunta)) return;
+            ? 'O anúncio da sua empresa sai do site até você entrar de novo.'
+            : 'Você poderá voltar entrando de novo com seu e-mail e senha.';
+        if (!await confirmar({ titulo: 'Inativar a conta?', texto: pergunta, acao: 'Inativar conta' })) return;
 
         const r = await enviar(formInativar, statusInativar, '/conta/inativar', { senhaAtual: elSenhaInativar.value });
         if (!r) return;
@@ -3235,7 +3295,11 @@ function iniciarAdmin() {
     function botaoSuspensao(usuarioId, situacao, nome, mostrar, aba, aoMudar) {
         const suspensa = situacao === 'SUSPENSA';
         const b = botao(suspensa ? 'Reativar conta' : 'Suspender conta', suspensa ? 'primario' : 'perigo', async () => {
-            if (!suspensa && !window.confirm(`Suspender a conta de "${nome}"? Ela sai do site e não consegue entrar até você reativar.`)) return;
+            if (!suspensa && !await confirmar({
+                titulo: 'Suspender a conta?',
+                texto: `A conta de "${nome}" sai do site e não consegue entrar até você reativar.`,
+                acao: 'Suspender'
+            })) return;
             b.disabled = true;
             mostrar('Salvando…');
             try {
@@ -3301,7 +3365,11 @@ function iniciarAdmin() {
     // Encerra o grátis na hora (o prazo vira "agora"): o anúncio sai do site até a empresa escolher um plano
     function botaoEncerrarGratis(e, item, mostrar) {
         const b = botao('Encerrar grátis agora', 'perigo', async () => {
-            if (!window.confirm(`Encerrar agora o período grátis de "${e.nome}"? O anúncio sai do site na hora, até a empresa escolher um plano.`)) return;
+            if (!await confirmar({
+                titulo: 'Encerrar o período grátis?',
+                texto: `O anúncio de "${e.nome}" sai do site na hora, até a empresa escolher um plano.`,
+                acao: 'Encerrar grátis'
+            })) return;
             b.disabled = true;
             mostrar('Encerrando…');
             try {
@@ -3340,8 +3408,13 @@ function iniciarAdmin() {
             img.src = urlFoto(imagem.id);
             link.append(img);
             const remover = botao('Remover', 'perigo', async () => {
-                const qual = imagem.logo ? 'o logo' : 'esta foto';
-                if (!window.confirm(`Remover ${qual} de "${e.nome}"? A imagem é apagada e não dá para desfazer.`)) return;
+                if (!await confirmar({
+                    titulo: imagem.logo ? 'Remover o logo?' : 'Remover esta foto?',
+                    texto: imagem.logo
+                        ? `O logo de "${e.nome}" é apagado e não dá para desfazer.`
+                        : `A foto de "${e.nome}" é apagada e não dá para desfazer.`,
+                    acao: imagem.logo ? 'Remover logo' : 'Remover foto'
+                })) return;
                 remover.disabled = true;
                 mostrar('Removendo…');
                 try {

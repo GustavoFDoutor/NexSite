@@ -132,6 +132,31 @@ a.user-name:hover,a.user-name:focus-visible{color:var(--cobalt);text-decoration:
 }
 .aviso-flutuante.visivel{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
 .aviso-flutuante a{color:var(--beacon);font-weight:600;margin-left:4px;text-decoration:underline;}
+/* Mini tela de confirmação (no lugar do confirm() do navegador): função confirmar() no script.js */
+.confirmacao{
+  margin:auto; /* centraliza na tela (o reset "margin:0" do topo tiraria a centralização do <dialog>) */
+  border:none;border-radius:16px;padding:26px 26px 22px;width:min(92vw,440px);
+  background:var(--surface);color:var(--ink);box-shadow:0 30px 60px -20px rgba(20,22,31,.45);
+}
+.confirmacao::backdrop{background:rgba(20,22,31,.45);}
+.confirmacao[open]{animation:confirmacao-entra .16s ease-out;}
+@keyframes confirmacao-entra{from{opacity:0;transform:translateY(8px) scale(.98);}to{opacity:1;transform:none;}}
+.confirmacao h2{font-family:'Fraunces',serif;font-weight:500;font-size:21px;line-height:1.25;margin-bottom:10px;}
+.confirmacao p{color:var(--muted);font-size:14.5px;line-height:1.55;margin-bottom:22px;}
+.confirmacao-botoes{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;}
+.confirmacao-botoes button{padding:10px 18px;border-radius:9px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;}
+.confirmacao-cancelar{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);}
+.confirmacao-cancelar:hover{background:var(--paper);}
+.confirmacao-ok{background:var(--cobalt);color:#fff;border:1.5px solid var(--cobalt);}
+.confirmacao-ok:hover{background:var(--cobalt-dark);border-color:var(--cobalt-dark);}
+.confirmacao-ok.perigo{background:#B42318;border-color:#B42318;}
+.confirmacao-ok.perigo:hover{background:#912018;border-color:#912018;}
+.confirmacao-botoes button:focus-visible{outline:3px solid var(--beacon);outline-offset:2px;}
+@media (max-width:480px){
+  .confirmacao{padding:22px 20px 18px;}
+  .confirmacao-botoes button{flex:1;}
+}
+
 /* "O servidor está ligando…": no topo, para não cobrir os outros avisos (que ficam embaixo) */
 .aviso-flutuante.aviso-servidor,
 body.tem-nav-app .aviso-flutuante.aviso-servidor{top:84px;bottom:auto;transform:translate(-50%,-20px);text-align:center;}

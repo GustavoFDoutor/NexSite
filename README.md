@@ -53,7 +53,8 @@ frontend/              → site (HTML/CSS/JS puro)
   *.html               → index, busca, filtros, perfil, cadastro, login, editar-empresa, desempenho, conta, admin,
                          termos, privacidade e 404 (página "não encontrada" do site publicado)
   css/base.css         → o que todas as páginas usam: cores, fontes, cabeçalho, botões,
-                         barra de busca, cartões de empresa, formulários e mensagens
+                         barra de busca, cartões de empresa, formulários, mensagens e a mini tela
+                         de confirmação (função confirmar() do script.js, no lugar do confirm() do navegador)
   css/<página>.css     → só o que é daquela página (ex.: css/perfil.css)
   img/                 → ícones do site: favicon.svg (o principal), favicon.png (32 px, para
                          navegadores sem SVG) e apple-touch-icon.png (180 px, tela inicial do celular)
