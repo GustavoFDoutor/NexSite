@@ -100,3 +100,65 @@ Feita em 03/12/2026 sobre o commit `44df13e` da `main`, antes do processo de ped
 | Roteiro manual | OK | Fluxos de pessoa, empresa e admin verificados depois da divisão do `script.js` (commit `44df13e`), sem regressão |
 | Problemas conhecidos | 16 códigos (14 problemas, porque P05 = A01 e P07 = A02) | P01–P08 e A01–A08 de `docs/ihc`, registrados como pedidos CR-01 a CR-05, CR-08 e CR-09 |
 | **Conclusão** | **Linha de base aprovada para receber a tag `v1.0.0`** | |
+
+## 4.7 Auditoria da versão `v1.1.0` (antes da liberação)
+
+Feita em 03/12/2026 sobre a `main` no commit `998ef73` (merge do PR #8) mais a branch `cr/10-rotulos-admin` (commit `a5f398a`), que ainda vai entrar por pull request. Segue o modelo da seção 4.5.
+
+| Campo | Valor |
+|---|---|
+| Versão auditada | `v1.1.0` (candidata: `main` em `998ef73` + CR-10 em `a5f398a`) |
+| Data | 03/12/2026 |
+| Auditores | Gustavo Fernandes (gerente de configuração) e João Victor Gonçalves, que não implementou os pedidos (4.1). Conferência dele em 03/12/2026, às 20:35 ([print](evidencias/auditoria-v1.1.0-conferencia.jpg)) |
+| Pedidos incluídos | CR-01, CR-02, CR-03, CR-04, CR-05, CR-06, CR-07 e CR-10 |
+| Itens F1–F4 | OK, com uma observação (F2 do CR-10). Detalhes abaixo |
+| Itens G1–G6, Q1–Q5 | OK, menos o G6 (tag e *release* ainda não criadas). Detalhes abaixo |
+| Testes automáticos | OK: **316 testes, 0 falhas, 0 erros** (`mvn test` no PC em 03/12/2026, banco `nexsite_test`); os mesmos testes passaram no GitHub Actions nos PRs #3 a #8 |
+| Roteiro manual | Todos os 16 itens feitos (V1–V3, I1, F1–F4, P1, L1, E1, D1, C1, A1 e T1), sem regressão. Detalhes abaixo |
+| Não conformidades | Nenhuma no código. Pendências de processo: PR do CR-10 e tags |
+| Conclusão | **Ainda não liberada.** Liberar depois das pendências da lista no fim desta seção |
+
+### Detalhe dos itens
+
+| Item | Resultado | Evidência |
+|---|---|---|
+| F1 | OK | CR-01 a CR-07 aprovados na reunião 1 e CR-10 na reunião 2 (ata, 2.5) |
+| F2 | OK, com uma observação | Os diffs dos PRs #3 a #8 batem com a "Mudança proposta" de cada pedido. No CR-10, o jeito de fazer mudou (texto do `<label>` em vez de `aria-label`), porque o rótulo já existia; o desvio está explicado na ficha ("Correção na implementação") e o objetivo aprovado foi mantido |
+| F3 | OK | Checks verdes nos PRs; roteiros indicados nos pedidos feitos (D1 no CR-04 e A1 no CR-05, no PC com dados de teste) |
+| F4 | OK | A01–A09 e P01, P02, P03, P05, P07 e P08 marcados como resolvidos em `docs/ihc`; P04 e P06 continuam abertos (CR-08 e CR-09 adiados) |
+| G1 | OK | `git log --first-parent 44df13e..main`: 8 entradas, todas merges de pull request (#1 a #8) |
+| G2 | OK | PRs #3 a #8 têm o pedido no título. O #1 (documentação de IHC) levou a correção emergencial registrada depois como CR-07 (1.6); o #2 é só documentação de MCS |
+| G3 | OK | Todos os 8 PRs aprovados por um membro que não é o autor (`filipivg` ou `SkilledJohn`) |
+| G4 | OK | Cloudflare verde nos 8 PRs; "mvn test (API + PostgreSQL)" verde nos PRs #3 a #8 (o check foi criado pelo CR-06, no #3, e é obrigatório desde então) |
+| G5 | OK | Cada PR mudou os arquivos da coluna "Documentação" do seu pedido |
+| G6 | **Pendente** | Tags `v1.0.0` e `v1.1.0` e a *release* são criadas depois desta auditoria |
+| Q1 | OK | `git ls-files` sem `.env`, `.dump` ou `backups/` |
+| Q2 | OK | `.gitignore` continua cobrindo `.env`, `*.env`, `backups/`, `*.dump` e `backend/target/` |
+| Q3 | OK | `innerHTML`/`outerHTML`/`insertAdjacentHTML` só em comentários (1 por arquivo, 11 arquivos), nenhum em código |
+| Q4 | OK | `RankingParidadeTest` passou (2 casos) |
+| Q5 | OK | Só a exceção documentada (`index.html`, linhas 123 a 125) |
+
+### Roteiro manual
+
+| Item | Resultado |
+|---|---|
+| V1 | OK. As 13 páginas abrem no site no ar; sem erro no console (só o 404 esperado da página "não encontrada") |
+| V2 | OK (site no ar, 375 px). Início, perfil, filtros e busca sem rolagem para o lado; barra inferior fixa no início e no perfil |
+| V3 | OK. Contrastes medidos no CR-01 (5,3:1 no texto âmbar, 4,9:1 no texto de exemplo, 3,2:1 nas bordas) |
+| I1 | OK. Início com `main`, `h1` e "Pular para o conteúdo"; cartão da busca leva ao perfil certo (`perfil?id=3`, título igual ao nome da empresa) |
+| F1 | OK. Busca "a": "10 empresas encontradas", botões só com "Ver empresa" |
+| F2 | OK. `?ordem=melhores&estado=GO`: ordem e estado aplicados, explicação do ranking visível, e continuam iguais depois de recarregar |
+| D1 | OK no CR-04 (PC, empresa de teste): "Cliques por visita" com 7 e 30 dias |
+| A1 | OK no CR-05 (PC, admin de teste): abas com Voltar e Avançar |
+| T1 | OK. Primeiro Tab na busca foca "Pular para o conteúdo", visível |
+| F3 | OK (site no ar, 375 px). Filtros → estado GO → "Ver 1 empresa" → busca com `?estado=GO` e "1 empresa encontrada" |
+| F4 | OK (PC, dados de teste). Busca com `estado=GO`: 2 empresas; "Limpar filtros" tirou o estado e voltou às 3 empresas |
+| L1 | OK (PC, dados de teste). Senha errada: "E-mail ou senha incorretos."; pessoa e empresa vão para o início, admin vai para o painel (`admin.html#resumo`); "Sair" apaga a sessão nos três |
+| P1 | OK (PC, dados de teste). Favoritar marca "♥ Favorita"; avaliação de 3 para 5 estrelas atualiza a média para 5,0; excluir pede confirmação ("Excluir a sua avaliação?") e depois mostra "Ainda não há avaliações" |
+| E1 | OK (PC, dados de teste). Descrição editada e salva ("Alterações salvas!"), conferida na API; o CNPJ aparece bloqueado |
+| C1 | OK (PC, dados de teste). Minha conta lista as 2 favoritas e a avaliação que sobrou; trocar senha mostra "Senha alterada" e a senha antiga deixa de entrar |
+
+### Pendências para liberar a `v1.1.0`
+
+1. Abrir, aprovar e fazer o merge do PR do CR-10.
+2. Criar as tags `v1.0.0` (em `44df13e`) e `v1.1.0` (no merge do CR-10) e a *release* com a lista dos pedidos (fecha o G6).
