@@ -109,13 +109,13 @@ Feita em 03/12/2026 sobre a `main` no commit `998ef73` (merge do PR #8) mais a b
 |---|---|
 | Versão auditada | `v1.1.0` (candidata: `main` em `998ef73` + CR-10 em `a5f398a`) |
 | Data | 03/12/2026 |
-| Auditores | Gustavo Fernandes (gerente de configuração); *João Victor Gonçalves (conferência pendente)* |
+| Auditores | Gustavo Fernandes (gerente de configuração) e João Victor Gonçalves, que não implementou os pedidos (4.1). Conferência dele em 03/12/2026, às 20:35 ([print](evidencias/auditoria-v1.1.0-conferencia.jpg)) |
 | Pedidos incluídos | CR-01, CR-02, CR-03, CR-04, CR-05, CR-06, CR-07 e CR-10 |
 | Itens F1–F4 | OK, com uma observação (F2 do CR-10). Detalhes abaixo |
 | Itens G1–G6, Q1–Q5 | OK, menos o G6 (tag e *release* ainda não criadas). Detalhes abaixo |
 | Testes automáticos | OK: **316 testes, 0 falhas, 0 erros** (`mvn test` no PC em 03/12/2026, banco `nexsite_test`); os mesmos testes passaram no GitHub Actions nos PRs #3 a #8 |
 | Roteiro manual | Todos os 16 itens feitos (V1–V3, I1, F1–F4, P1, L1, E1, D1, C1, A1 e T1), sem regressão. Detalhes abaixo |
-| Não conformidades | Nenhuma no código. Pendências de processo: PR do CR-10, segundo auditor e tags |
+| Não conformidades | Nenhuma no código. Pendências de processo: PR do CR-10 e tags |
 | Conclusão | **Ainda não liberada.** Liberar depois das pendências da lista no fim desta seção |
 
 ### Detalhe dos itens
@@ -161,5 +161,4 @@ Feita em 03/12/2026 sobre a `main` no commit `998ef73` (merge do PR #8) mais a b
 ### Pendências para liberar a `v1.1.0`
 
 1. Abrir, aprovar e fazer o merge do PR do CR-10.
-2. João Victor Gonçalves (não implementou os pedidos) confere esta auditoria e coloca o nome em "Auditores".
-3. Criar as tags `v1.0.0` (em `44df13e`) e `v1.1.0` (no merge do CR-10) e a *release* com a lista dos pedidos (fecha o G6).
+2. Criar as tags `v1.0.0` (em `44df13e`) e `v1.1.0` (no merge do CR-10) e a *release* com a lista dos pedidos (fecha o G6).
