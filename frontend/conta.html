@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha conta | NexSite</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3A8F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/conta.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>NexSite</a>
+    <form class="search-bar" action="busca.html">
+      <input type="text" name="q" placeholder="Buscar empresas...">
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-ghost">Entrar</a>
+      <a href="cadastro.html" class="btn btn-primary">Criar conta</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <a href="index.html" class="voltar">← Voltar</a>
+  <h1>Minha conta</h1>
+  <p class="sub">Seus dados, as empresas que você favoritou e as avaliações que você fez.</p>
+
+  <div id="contaEstado"></div>
+
+  <div id="contaConteudo" hidden>
+    <section class="card bloco" aria-labelledby="tituloDados">
+      <h2 id="tituloDados">Meus dados</h2>
+      <dl class="dados">
+        <div><dt>Nome</dt><dd id="contaNome"></dd></div>
+        <div><dt>E-mail</dt><dd id="contaEmail"></dd></div>
+      </dl>
+    </section>
+
+    <section class="card bloco" aria-labelledby="tituloFavoritas">
+      <div class="bloco-topo">
+        <h2 id="tituloFavoritas">Minhas favoritas</h2>
+        <a href="busca.html?favoritas=true" class="ver-todas" id="verTodasFavoritas" hidden>Ver todas →</a>
+      </div>
+      <div id="contaFavoritas" class="co-grid"></div>
+    </section>
+
+    <section class="card bloco" aria-labelledby="tituloAvaliacoes">
+      <h2 id="tituloAvaliacoes">Minhas avaliações</h2>
+      <ul id="contaAvaliacoes" class="minhas-avaliacoes"></ul>
+      <button type="button" class="btn-mais" id="btnMaisAvaliacoes" hidden>Mostrar mais</button>
+    </section>
+
+    <section class="card bloco seguranca" id="segurancaConta" data-para="USUARIO" hidden aria-labelledby="tituloSeguranca">
+      <h2 id="tituloSeguranca">Segurança da conta</h2>
+      <p class="seg-sub">Para mudar o e-mail ou a senha de login, confirme a sua senha atual.</p>
+      <div class="seg-grid">
+        <form id="formTrocaEmail" novalidate>
+          <h3>Trocar e-mail</h3>
+          <p class="hint">E-mail atual: <b id="segEmailAtual"></b></p>
+          <div class="field">
+            <label for="segNovoEmail">Novo e-mail</label>
+            <input type="email" id="segNovoEmail" maxlength="254" autocomplete="email" autocapitalize="none">
+          </div>
+          <div class="field">
+            <label for="segSenhaEmail">Senha atual</label>
+            <input type="password" id="segSenhaEmail" maxlength="72" autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn-seg">Salvar e-mail</button>
+          <p class="seg-status" id="segStatusEmail" role="status" aria-live="polite"></p>
+        </form>
+        <form id="formTrocaSenha" novalidate>
+          <h3>Trocar senha</h3>
+          <div class="field">
+            <label for="segSenhaAtual">Senha atual</label>
+            <input type="password" id="segSenhaAtual" maxlength="72" autocomplete="current-password">
+          </div>
+          <div class="field">
+            <label for="segNovaSenha">Nova senha <span class="rotulo-dica">(8 a 72 caracteres)</span></label>
+            <input type="password" id="segNovaSenha" maxlength="72" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label for="segConfirmarSenha">Confirmar nova senha</label>
+            <input type="password" id="segConfirmarSenha" maxlength="72" autocomplete="new-password">
+          </div>
+          <p class="hint">Os outros aparelhos e navegadores em que você entrou vão precisar entrar de novo.</p>
+          <button type="submit" class="btn-seg">Salvar senha</button>
+          <p class="seg-status" id="segStatusSenha" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <form id="formInativar" class="seg-inativar" novalidate>
+        <h3>Inativar conta</h3>
+        <p class="hint" id="segTextoInativar"></p>
+        <div class="field">
+          <label for="segSenhaInativar">Senha atual</label>
+          <input type="password" id="segSenhaInativar" maxlength="72" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-perigo">Inativar conta</button>
+        <p class="seg-status" id="segStatusInativar" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

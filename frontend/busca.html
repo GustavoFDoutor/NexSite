@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buscar empresas | NexSite</title>
+<meta name="description" content="Busque empresas por nome, categoria, cidade, preço e nota. Veja avaliações e encontre quem você procura no NexSite.">
+<meta name="theme-color" content="#1F3A8F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/busca.css">
+</head>
+<body class="pg-busca">
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>NexSite</a>
+      <form class="search-bar" action="busca.html">
+        <input type="text" name="q" placeholder="Buscar empresas...">
+        <button type="submit">Buscar</button>
+      </form>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-ghost">Entrar</a>
+      <a href="cadastro.html" class="btn btn-primary">Criar conta</a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="filters">
+    <h3>Filtros</h3>
+
+    <div class="filter-group">
+      <h4>Favoritas</h4>
+      <label class="check-row"><input type="checkbox" id="filtroFavoritas"> Só as minhas favoritas</label>
+      <p class="filtro-dica" id="dicaFavoritas" hidden></p>
+    </div>
+
+    <div class="filter-group">
+      <h4>Categoria</h4>
+      <div id="filtroCategorias"></div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Tipo</h4>
+      <div id="filtroTipos"></div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Avaliação</h4>
+      <div id="filtroNota"></div>
+      <p class="filtro-dica" id="dicaNota" hidden>Empresas ainda sem avaliações ficam de fora.</p>
+    </div>
+
+    <div class="filter-group">
+      <h4>Localização</h4>
+      <select id="filtroEstado"><option value="">Todos os estados</option></select>
+      <select id="filtroCidade" disabled><option value="">Todas as cidades</option></select>
+      <input type="text" id="filtroCidadeTexto" placeholder="Digite a cidade" maxlength="100" hidden>
+    </div>
+
+    <div class="filter-group">
+      <h4>Faixa de preço</h4>
+      <div class="price-row">
+        <input type="number" id="filtroPrecoMin" min="0" step="0.01" placeholder="R$ mín." inputmode="decimal">
+        <span>—</span>
+        <input type="number" id="filtroPrecoMax" min="0" step="0.01" placeholder="R$ máx." inputmode="decimal">
+      </div>
+      <p class="filter-error" id="erroPreco" hidden>O mínimo não pode ser maior que o máximo.</p>
+    </div>
+
+    <button class="clear-filters" id="limparFiltros" type="button">Limpar filtros</button>
+  </aside>
+
+  <main>
+    <div class="results-head">
+      <button class="mobile-filter-btn" id="btnFiltrarMobile" type="button">⚙ Filtrar</button>
+      <p class="results-count" id="contagemResultados">Carregando…</p>
+      <div class="sort-row">
+        Ordenar por
+        <select id="ordenar" aria-label="Ordenar por">
+          <option value="recentes">Mais recentes</option>
+          <option value="melhores">Mais bem avaliadas</option>
+          <option value="nome">Nome (A–Z)</option>
+          <option value="preco">Menor preço</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="ordem-nota" id="notaOrdem" hidden>Ordenadas pela nota média, levando em conta também a quantidade de avaliações. Empresas ainda sem avaliações aparecem por último.</p>
+
+    <div class="co-list" id="listaEmpresas"></div>
+
+    <div class="pagination" id="paginacao"></div>
+  </main>
+
+</div>
+
+<footer class="rodape-simples"><span>© 2026 NexSite</span><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a></footer>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

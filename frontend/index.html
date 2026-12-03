@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexSite — Descubra empresas que você ainda não conhecia</title>
+<meta name="description" content="Encontre empresas, lojas e prestadores de serviço perto de você, compare preços e veja avaliações de quem já foi cliente.">
+<meta name="theme-color" content="#1F3A8F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>NexSite</a>
+    <nav>
+      <a href="#categorias">Categorias</a>
+      <a href="busca.html">Explorar</a>
+      <a href="#para-empresas">Para empresas</a>
+    </nav>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-ghost">Entrar</a>
+      <a href="cadastro.html" class="btn btn-primary">Criar conta</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Encontre empresas e sites que combinam com você.</h1>
+      <p>Explore empresas por categoria, localização e serviços. Compare opções e descubra novos negócios que o Google não te mostra em primeiro lugar.</p>
+      <form class="search-bar" action="busca.html">
+        <input type="text" name="q" placeholder="Agência de marketing, restaurante, desenvolvedor…">
+        <button type="submit">Buscar</button>
+      </form>
+      <p class="search-hint" id="resumoHome"></p>
+    </div>
+    <div class="hero-visual">
+      <div class="beacon-ring"></div>
+      <a class="index-card card-a" href="busca.html" hidden><div class="co-name"></div><div class="co-cat"></div></a>
+      <a class="index-card card-b" href="busca.html" hidden><div class="co-name"></div><div class="co-cat"></div></a>
+      <a class="index-card card-c" href="busca.html" hidden><div class="co-name"></div><div class="co-cat"></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="categorias">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Explore por categoria</h2>
+      <a href="busca.html" class="see-all">Ver todas as empresas →</a>
+    </div>
+    <div class="cat-grid faixa-lateral">
+      <a class="cat-tile" href="busca.html?categorias=TECNOLOGIA" data-categoria="TECNOLOGIA"><div class="cat-icon">💻</div><div class="cat-name">Tecnologia</div><div class="cat-count"></div></a>
+      <a class="cat-tile" href="busca.html?categorias=MARKETING" data-categoria="MARKETING"><div class="cat-icon">📣</div><div class="cat-name">Marketing</div><div class="cat-count"></div></a>
+      <a class="cat-tile" href="busca.html?categorias=DESIGN" data-categoria="DESIGN"><div class="cat-icon">🎨</div><div class="cat-name">Design</div><div class="cat-count"></div></a>
+      <a class="cat-tile" href="busca.html?categorias=EDUCACAO" data-categoria="EDUCACAO"><div class="cat-icon">📚</div><div class="cat-name">Educação</div><div class="cat-count"></div></a>
+      <a class="cat-tile" href="busca.html?categorias=ALIMENTACAO" data-categoria="ALIMENTACAO"><div class="cat-icon">🍽️</div><div class="cat-name">Alimentação</div><div class="cat-count"></div></a>
+      <a class="cat-tile" href="busca.html?categorias=SAUDE" data-categoria="SAUDE"><div class="cat-icon">🩺</div><div class="cat-name">Saúde</div><div class="cat-count"></div></a>
+      <a class="cat-tile" href="busca.html?categorias=SERVICOS" data-categoria="SERVICOS"><div class="cat-icon">🔧</div><div class="cat-name">Serviços</div><div class="cat-count"></div></a>
+      <a class="cat-tile" href="busca.html?categorias=ECOMMERCE" data-categoria="ECOMMERCE"><div class="cat-icon">🛒</div><div class="cat-name">E-commerce</div><div class="cat-count"></div></a>
+      <a class="cat-tile" href="busca.html?categorias=ENTRETENIMENTO" data-categoria="ENTRETENIMENTO"><div class="cat-icon">🎬</div><div class="cat-name">Entretenimento</div><div class="cat-count"></div></a>
+      <a class="cat-tile" href="busca.html?categorias=OUTROS" data-categoria="OUTROS"><div class="cat-icon">✦</div><div class="cat-name">Outros</div><div class="cat-count"></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="featured" id="destaque" hidden>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Empresas em destaque</h2>
+      <a href="busca.html?ordem=melhores" class="see-all">Ver mais →</a>
+    </div>
+    <div class="co-grid faixa-lateral" id="gridDestaques"></div>
+  </div>
+</section>
+
+<section class="new-co" id="novos" hidden>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Descubra novos negócios</h2>
+      <a href="busca.html" class="see-all">Ver todos →</a>
+    </div>
+    <div class="new-grid faixa-lateral" id="gridNovos"></div>
+  </div>
+</section>
+
+<section class="how" id="como-funciona">
+  <div class="how-inner">
+    <div class="section-head"><h2>Como funciona</h2></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Pesquise</h3><p>Digite o que você está procurando.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Filtre</h3><p>Escolha categoria, localização, preço e outros critérios.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Compare</h3><p>Analise as empresas encontradas lado a lado.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Conheça</h3><p>Acesse o perfil e visite o site da empresa.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="for-companies" id="para-empresas">
+  <div>
+    <h2>Tem uma empresa? Coloque seu negócio na frente de novos clientes.</h2>
+    <p>Crie seu perfil, mostre seus serviços, preços e contatos e receba avaliações de quem já conhece o seu trabalho.</p>
+    <a href="cadastro.html" class="btn btn-primary">Divulgar minha empresa</a>
+  </div>
+  <div class="mock-dash" aria-label="Exemplo do painel de desempenho, com números fictícios. O painel real fica em Minha empresa.">
+    <p class="mock-aviso">Exemplo com números fictícios · o painel real fica em "Minha empresa"</p>
+    <div class="mock-row">
+      <div class="mock-stat"><div class="num">12.450</div><div class="label">Visualizações</div></div>
+      <div class="mock-stat"><div class="num">843</div><div class="label">Cliques</div></div>
+      <div class="mock-stat"><div class="num">6,77%</div><div class="label">CTR</div></div>
+    </div>
+    <div class="mock-chart">
+      <div style="height:40%"></div><div style="height:55%"></div><div style="height:35%"></div>
+      <div style="height:70%"></div><div style="height:50%"></div><div style="height:85%"></div>
+      <div style="height:60%"></div><div style="height:95%"></div><div style="height:75%"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="index.html" class="logo footer-logo"><span class="logo-mark"></span>NexSite</a>
+      <p class="footer-sobre">Descubra empresas que você ainda não conhecia.</p>
+    </div>
+    <div><h4>Plataforma</h4><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="login.html">Entrar</a></li><li><a href="cadastro.html">Criar conta</a></li></ul></div>
+    <div><h4>Usuários</h4><ul><li><a href="busca.html">Explorar empresas</a></li><li><a href="#categorias">Categorias</a></li><li><a href="busca.html?ordem=melhores">Empresas em destaque</a></li></ul></div>
+    <div><h4>Empresas</h4><ul><li><a href="cadastro.html">Divulgar empresa</a></li><li><a href="editar-empresa.html">Minha empresa</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 NexSite<span class="footer-direitos">. Todos os direitos reservados.</span></span>
+    <span class="footer-links"><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></span>
+    <span class="footer-cidade">Goiânia, Brasil</span>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

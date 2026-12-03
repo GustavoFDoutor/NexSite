@@ -1,0 +1,20 @@
+# Back-end (Maven)
+backend/target/
+backend/.env
+# qualquer arquivo .env, em qualquer pasta (senhas nunca vão para o GitHub)
+.env
+*.env
+backend/HELP.md
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

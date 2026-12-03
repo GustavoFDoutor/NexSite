@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criar conta | NexSite</title>
+<meta name="description" content="Crie sua conta grátis no NexSite: avalie e salve empresas favoritas, ou anuncie a sua empresa.">
+<meta name="theme-color" content="#1F3A8F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo"><span class="logo-mark"></span>NexSite</a>
+  <div class="step-track">
+    <span class="dot active" id="dot1"></span>
+    <span class="dot" id="dot2"></span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- STEP 1: tipo de perfil -->
+  <div data-step="1" class="active">
+    <div class="head">
+      <h1>Como você pretende usar a plataforma?</h1>
+      <p>Isso nos ajuda a personalizar sua experiência.</p>
+    </div>
+
+    <div class="options">
+      <div class="option-card selected" data-tipo="USUARIO" data-rotulo="Perfil de usuário">
+        <div class="option-icon">🔍</div>
+        <h3>Quero encontrar empresas</h3>
+        <p>Pesquise, compare e descubra negócios que combinam com você.</p>
+        <div class="option-radio"></div>
+      </div>
+      <div class="option-card" data-tipo="EMPRESA" data-rotulo="Perfil empresarial">
+        <div class="option-icon">📈</div>
+        <h3>Quero divulgar minha empresa</h3>
+        <p>Crie um perfil, cadastre seu site e alcance novos clientes.</p>
+        <div class="option-radio"></div>
+      </div>
+    </div>
+
+    <div class="continue-row">
+      <button class="btn-primary" id="btnContinuar">Continuar</button>
+      <p class="footer-note">Já tem uma conta? <a href="login.html">Entrar</a></p>
+    </div>
+  </div>
+
+  <!-- STEP 2: dados da conta -->
+  <div data-step="2">
+    <div class="form-box">
+      <span class="back-link" id="linkVoltar">← Voltar</span>
+      <div class="head head-form">
+        <h1>Crie sua conta</h1>
+        <p>Só mais um passo para começar.</p>
+      </div>
+
+      <div class="selected-type">
+        <span>Cadastrando como <b id="typeLabel" data-tipo="USUARIO">Perfil de usuário</b></span>
+        <button id="btnTrocarTipo">trocar</button>
+      </div>
+
+      <form>
+        <div class="field">
+          <label for="nome" id="nomeLabel">Nome completo</label>
+          <input type="text" id="nome" placeholder="Nome e sobrenome" maxlength="150" autocomplete="name">
+        </div>
+        <div class="field" id="cnpjField" hidden>
+          <label for="cnpj">CNPJ</label>
+          <input type="text" id="cnpj" placeholder="00.000.000/0000-00" maxlength="18" autocapitalize="characters">
+        </div>
+        <div id="empresaFields" hidden>
+          <p class="section-title">Dados do anúncio</p>
+          <div class="field">
+            <label id="rotuloCategorias">Categorias <span class="rotulo-dica">(escolha de 1 a 3)</span></label>
+            <div class="chip-select" id="categoriasEmpresa" role="group" aria-labelledby="rotuloCategorias"></div>
+            <p class="hint" id="dicaCategorias">Escolha até 3. A primeira que você marcar é a principal e aparece em destaque no cartão da empresa.</p>
+          </div>
+          <div class="field">
+            <label for="tipoEmpresa">Tipo da empresa</label>
+            <select id="tipoEmpresa"><option value="">Selecione o tipo</option></select>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="estado">Estado</label>
+              <select id="estado"><option value="">Selecione o estado</option></select>
+            </div>
+            <div class="field">
+              <label for="cidade">Cidade</label>
+              <select id="cidade" disabled><option value="">Selecione a cidade</option></select>
+              <input type="text" id="cidadeTexto" placeholder="Digite a cidade" maxlength="100" hidden>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="precoMin">Preço mínimo (R$)</label>
+              <input type="number" id="precoMin" min="0" step="0.01" placeholder="0,00" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="precoMax">Preço máximo (R$)</label>
+              <input type="number" id="precoMax" min="0" step="0.01" placeholder="0,00" inputmode="decimal">
+            </div>
+          </div>
+          <p class="hint hint-preco">Faixa de preço dos seus produtos ou serviços.</p>
+          <div class="field">
+            <label for="site">Site <span class="rotulo-dica">(opcional)</span></label>
+            <input type="text" id="site" placeholder="https://www.suaempresa.com.br" maxlength="200" inputmode="url" autocapitalize="none" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="telefone">Telefone / WhatsApp <span class="rotulo-dica">(opcional)</span></label>
+            <input type="tel" id="telefone" placeholder="(00) 00000-0000" maxlength="22" inputmode="tel" autocomplete="off"><!-- 22: deixa colar "+55 (62) 99999-9999"; a máscara devolve no máximo 15 -->
+          </div>
+          <div class="field">
+            <label for="descricao">Descrição curta <span class="rotulo-dica">(opcional)</span></label>
+            <textarea id="descricao" rows="3" maxlength="300" placeholder="O que sua empresa oferece?"></textarea>
+          </div>
+          <p class="form-aviso" id="avisoOpcoes" hidden>Não foi possível carregar as categorias. Verifique se o back-end está rodando e recarregue a página.</p>
+          <p class="section-title topo-curto">Dados de acesso</p>
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="voce@email.com" autocomplete="email">
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label for="confirmar">Confirmar senha</label>
+            <input type="password" id="confirmar" placeholder="Repita a senha" autocomplete="new-password">
+          </div>
+        </div>
+        <p class="terms">Ao criar sua conta, você concorda com os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> do NexSite (abrem em outra aba).</p>
+        <p class="form-erro" id="cadastroErro" role="alert" hidden></p>
+        <button type="submit" class="btn-primary">Criar conta</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<footer class="rodape-simples"><span>© 2026 NexSite</span><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a></footer>
+
+<script src="js/config.js"></script>
+<script src="js/cadastro.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

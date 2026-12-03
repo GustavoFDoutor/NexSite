@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filtrar | NexSite</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3A8F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/filtros.css">
+</head>
+<body>
+
+<div class="phone">
+
+  <div class="top-bar">
+    <a class="close" id="btnFechar" href="busca.html" aria-label="Fechar">✕</a>
+    <h1>Filtrar</h1>
+    <button class="reset" id="btnLimpar" type="button">Limpar</button>
+  </div>
+
+  <div class="content">
+
+    <div class="filter-group">
+      <h4>Favoritas</h4>
+      <div class="chip-select" id="chipsFavoritas"></div>
+      <p class="filtro-dica" id="dicaFavoritas" hidden></p>
+    </div>
+
+    <div class="filter-group">
+      <h4>Categoria</h4>
+      <div class="chip-select" id="chipsCategorias"></div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Tipo</h4>
+      <div class="chip-select" id="chipsTipos"></div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Avaliação</h4>
+      <div class="chip-select" id="chipsNota"></div>
+      <p class="filtro-dica" id="dicaNota" hidden>Empresas ainda sem avaliações ficam de fora.</p>
+    </div>
+
+    <div class="filter-group">
+      <h4>Localização</h4>
+      <select id="filtroEstado"><option value="">Todos os estados</option></select>
+      <select id="filtroCidade" disabled><option value="">Todas as cidades</option></select>
+      <input type="text" id="filtroCidadeTexto" placeholder="Digite a cidade" maxlength="100" hidden>
+    </div>
+
+    <div class="filter-group">
+      <h4>Faixa de preço</h4>
+      <div class="price-row">
+        <input type="number" id="filtroPrecoMin" min="0" step="0.01" placeholder="R$ mín." inputmode="decimal">
+        <span>—</span>
+        <input type="number" id="filtroPrecoMax" min="0" step="0.01" placeholder="R$ máx." inputmode="decimal">
+      </div>
+      <p class="filter-error" id="erroPreco" hidden>O mínimo não pode ser maior que o máximo.</p>
+    </div>
+
+    <div class="filter-group">
+      <h4>Ordenar por</h4>
+      <div class="radio-list" id="listaOrdem">
+        <div class="radio-row selected" data-valor="recentes"><span>Mais recentes</span><span class="radio-circle"></span></div>
+        <div class="radio-row" data-valor="melhores"><span>Mais bem avaliadas<small class="radio-dica">Considera a nota e a quantidade de avaliações</small></span><span class="radio-circle"></span></div>
+        <div class="radio-row" data-valor="nome"><span>Nome (A–Z)</span><span class="radio-circle"></span></div>
+        <div class="radio-row" data-valor="preco"><span>Menor preço</span><span class="radio-circle"></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <a class="btn btn-outline" id="btnCancelar" href="busca.html">Cancelar</a>
+    <a class="btn btn-primary" id="btnVer" href="busca.html">Ver empresas</a>
+  </div>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

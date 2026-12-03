@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editar minha empresa | NexSite</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3A8F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/editar-empresa.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>NexSite</a>
+    <form class="search-bar" action="busca.html">
+      <input type="text" name="q" placeholder="Buscar empresas...">
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-ghost">Entrar</a>
+      <a href="cadastro.html" class="btn btn-primary">Criar conta</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <a href="index.html" class="voltar">← Voltar</a>
+  <h1>Editar minha empresa</h1>
+  <p class="sub">Atualize as informações que aparecem no anúncio da sua empresa. As visitas e os contatos ficam em <a href="desempenho.html">Desempenho</a>.</p>
+
+  <div id="editarEstado"></div>
+
+  <form id="formEdicao" class="card" hidden novalidate>
+    <div class="field">
+      <label for="nome">Nome da empresa</label>
+      <input type="text" id="nome" maxlength="150" autocomplete="organization">
+    </div>
+
+    <div class="field">
+      <label for="cnpjAtual">CNPJ</label>
+      <input type="text" id="cnpjAtual" disabled>
+      <p class="hint">O CNPJ identifica a empresa e não pode ser alterado aqui.</p>
+    </div>
+
+    <div id="empresaFields">
+      <p class="section-title">Dados do anúncio</p>
+
+      <div class="field">
+        <label id="rotuloCategorias">Categorias <span class="rotulo-dica">(escolha de 1 a 3)</span></label>
+        <div class="chip-select" id="categoriasEmpresa" role="group" aria-labelledby="rotuloCategorias"></div>
+        <p class="hint" id="dicaCategorias">Escolha até 3. A primeira que você marcar é a principal e aparece em destaque no cartão da empresa.</p>
+      </div>
+
+      <div class="field">
+        <label for="tipoEmpresa">Tipo da empresa</label>
+        <select id="tipoEmpresa"><option value="">Selecione o tipo</option></select>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="estado">Estado</label>
+          <select id="estado"><option value="">Selecione o estado</option></select>
+        </div>
+        <div class="field">
+          <label for="cidade">Cidade</label>
+          <select id="cidade" disabled><option value="">Selecione a cidade</option></select>
+          <input type="text" id="cidadeTexto" placeholder="Digite a cidade" maxlength="100" hidden>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="precoMin">Preço mínimo (R$)</label>
+          <input type="number" id="precoMin" min="0" step="0.01" placeholder="0,00" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="precoMax">Preço máximo (R$)</label>
+          <input type="number" id="precoMax" min="0" step="0.01" placeholder="0,00" inputmode="decimal">
+        </div>
+      </div>
+      <p class="hint hint-preco">Faixa de preço dos seus produtos ou serviços.</p>
+
+      <div class="field">
+        <label for="site">Site <span class="rotulo-dica">(opcional)</span></label>
+        <input type="text" id="site" placeholder="https://www.suaempresa.com.br" maxlength="200" inputmode="url" autocapitalize="none" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="telefone">Telefone / WhatsApp <span class="rotulo-dica">(opcional)</span></label>
+        <input type="tel" id="telefone" placeholder="(00) 00000-0000" maxlength="22" inputmode="tel" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="descricao">Descrição curta <span class="rotulo-dica">(opcional)</span></label>
+        <textarea id="descricao" rows="3" maxlength="300" placeholder="O que sua empresa oferece?"></textarea>
+      </div>
+
+      <p class="form-aviso" id="avisoOpcoes" hidden>Não foi possível carregar as categorias. Verifique se o back-end está rodando e recarregue a página.</p>
+    </div>
+
+    <div class="acoes">
+      <button type="submit" class="btn-salvar" id="btnSalvar">Salvar alterações</button>
+      <a href="perfil.html" class="link-perfil" id="verPerfil">Ver perfil público</a>
+    </div>
+    <p class="status" id="statusEdicao" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="card bloco fotos" id="fotosEmpresa" hidden aria-labelledby="tituloFotos">
+    <h2 id="tituloFotos">Logo e fotos</h2>
+    <p class="hint">Imagens JPEG ou PNG de até 2 MB. O logo aparece nos cartões da busca e no perfil; as fotos formam a galeria do perfil.</p>
+
+    <div class="fotos-logo">
+      <div class="fotos-logo-previa" id="logoPrevia" aria-hidden="true"></div>
+      <div class="fotos-botoes">
+        <button type="button" class="btn-foto" id="btnLogo">Enviar logo</button>
+        <button type="button" class="btn-foto secundario" id="btnRemoverLogo" hidden>Remover logo</button>
+        <input type="file" id="arquivoLogo" accept="image/jpeg,image/png" hidden>
+      </div>
+    </div>
+
+    <div class="fotos-topo">
+      <h3>Galeria</h3>
+      <span class="fotos-contador" id="fotosContador"></span>
+    </div>
+    <ul class="fotos-grade" id="fotosGrade"></ul>
+    <button type="button" class="btn-foto" id="btnAdicionarFoto">Adicionar foto</button>
+    <input type="file" id="arquivoFoto" accept="image/jpeg,image/png" hidden>
+    <p class="seg-status" id="fotosStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card bloco plano" id="planoEmpresa" hidden aria-labelledby="tituloPlano">
+    <h2 id="tituloPlano">Plano do anúncio</h2>
+    <p class="plano-atual" id="planoAtual"></p>
+    <p class="plano-aviso" id="planoAviso" role="alert" hidden></p>
+    <div class="plano-opcoes">
+      <button type="button" class="plano-opcao" data-plano="NORMAL">
+        <b>Normal</b>
+        <span>O anúncio aparece normalmente na busca, na página inicial e no perfil.</span>
+      </button>
+      <button type="button" class="plano-opcao" data-plano="PATROCINADO">
+        <b>Patrocinado</b>
+        <span>Aparece no topo da busca e nos destaques da página inicial, com o selo "Patrocinado".</span>
+      </button>
+    </div>
+    <p class="hint">Ainda não há cobrança: a troca de plano vale na hora.</p>
+    <p class="seg-status" id="planoStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card bloco seguranca" id="segurancaConta" data-para="EMPRESA" hidden aria-labelledby="tituloSeguranca">
+    <h2 id="tituloSeguranca">Segurança da conta</h2>
+    <p class="seg-sub">Para mudar o e-mail ou a senha de login, confirme a sua senha atual.</p>
+    <div class="seg-grid">
+      <form id="formTrocaEmail" novalidate>
+        <h3>Trocar e-mail</h3>
+        <p class="hint">E-mail atual: <b id="segEmailAtual"></b></p>
+        <div class="field">
+          <label for="segNovoEmail">Novo e-mail</label>
+          <input type="email" id="segNovoEmail" maxlength="254" autocomplete="email" autocapitalize="none">
+        </div>
+        <div class="field">
+          <label for="segSenhaEmail">Senha atual</label>
+          <input type="password" id="segSenhaEmail" maxlength="72" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-seg">Salvar e-mail</button>
+        <p class="seg-status" id="segStatusEmail" role="status" aria-live="polite"></p>
+      </form>
+      <form id="formTrocaSenha" novalidate>
+        <h3>Trocar senha</h3>
+        <div class="field">
+          <label for="segSenhaAtual">Senha atual</label>
+          <input type="password" id="segSenhaAtual" maxlength="72" autocomplete="current-password">
+        </div>
+        <div class="field">
+          <label for="segNovaSenha">Nova senha <span class="rotulo-dica">(8 a 72 caracteres)</span></label>
+          <input type="password" id="segNovaSenha" maxlength="72" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="segConfirmarSenha">Confirmar nova senha</label>
+          <input type="password" id="segConfirmarSenha" maxlength="72" autocomplete="new-password">
+        </div>
+        <p class="hint">Os outros aparelhos e navegadores em que você entrou vão precisar entrar de novo.</p>
+        <button type="submit" class="btn-seg">Salvar senha</button>
+        <p class="seg-status" id="segStatusSenha" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <form id="formInativar" class="seg-inativar" novalidate>
+      <h3>Inativar conta</h3>
+      <p class="hint" id="segTextoInativar"></p>
+      <div class="field">
+        <label for="segSenhaInativar">Senha atual</label>
+        <input type="password" id="segSenhaInativar" maxlength="72" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn-perigo">Inativar conta</button>
+      <p class="seg-status" id="segStatusInativar" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

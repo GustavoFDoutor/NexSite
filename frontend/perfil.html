@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empresa | NexSite</title>
+<meta name="description" content="Veja preço, contato, fotos e avaliações desta empresa no NexSite.">
+<meta name="theme-color" content="#1F3A8F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/perfil.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>NexSite</a>
+    <form class="search-bar" action="busca.html">
+      <input type="text" name="q" placeholder="Buscar empresas...">
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-ghost">Entrar</a>
+      <a href="cadastro.html" class="btn btn-primary">Criar conta</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <a href="busca.html" class="voltar" id="btnVoltar">← Voltar</a>
+
+  <div id="perfilConteudo">
+    <div class="state-msg"><b>Carregando…</b></div>
+  </div>
+
+  <section class="card avaliacoes" id="avaliacoes" hidden></section>
+
+  <section class="similares" id="similares" hidden>
+    <h2 class="titulo" id="tituloSimilares"></h2>
+    <div class="co-grid faixa-lateral" id="gridSimilares"></div>
+  </section>
+</main>
+
+<footer class="rodape-simples"><span>© 2026 NexSite</span><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a></footer>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

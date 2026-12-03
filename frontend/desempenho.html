@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desempenho | NexSite</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3A8F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/desempenho.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>NexSite</a>
+    <form class="search-bar" action="busca.html">
+      <input type="text" name="q" placeholder="Buscar empresas...">
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-ghost">Entrar</a>
+      <a href="cadastro.html" class="btn btn-primary">Criar conta</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <a href="index.html" class="voltar">← Voltar</a>
+  <h1>Desempenho</h1>
+  <p class="sub">Quantas pessoas viram o perfil da sua empresa e entraram em contato. Para mudar o anúncio, vá em <a href="editar-empresa.html">Editar minha empresa</a>.</p>
+
+  <div id="desempenhoEstado"></div>
+
+  <section class="card bloco desempenho" id="desempenhoEmpresa" hidden aria-labelledby="tituloDesempenho">
+    <div class="des-topo">
+      <h2 id="tituloDesempenho">Visitas e contatos</h2>
+      <div class="des-periodo" role="group" aria-label="Período">
+        <button type="button" data-dias="7" aria-pressed="false">7 dias</button>
+        <button type="button" data-dias="30" aria-pressed="true">30 dias</button>
+      </div>
+    </div>
+    <p class="hint" id="desPeriodoTexto"></p>
+    <div class="des-cartoes" id="desCartoes"></div>
+    <p class="des-ctr" id="desCtr"></p>
+    <div class="des-grafico-area">
+      <h3>Visitas por dia</h3>
+      <div class="des-grafico" id="desGrafico" role="img"></div>
+      <div class="des-eixo"><span id="desEixoInicio"></span><span id="desEixoFim"></span></div>
+    </div>
+    <p class="des-vazio" id="desVazio" hidden>Ainda não há visitas neste período. Elas aparecem aqui assim que alguém abrir o perfil da sua empresa.</p>
+    <p class="hint">Cada pessoa conta uma vez por dia. As suas visitas ao próprio perfil não contam.</p>
+    <p class="seg-status" id="desStatus" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

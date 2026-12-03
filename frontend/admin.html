@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Administração | NexSite</title>
+<meta name="theme-color" content="#1F3A8F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>NexSite</a>
+    <form class="search-bar" action="busca.html">
+      <input type="text" name="q" placeholder="Buscar empresas...">
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-ghost">Entrar</a>
+      <a href="cadastro.html" class="btn btn-primary">Criar conta</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Área do administrador</h1>
+  <p class="sub">Números do site, planos das empresas, contas e moderação de avaliações, empresas e fotos. Só as fotos que você remover são apagadas de vez; o resto pode ser desfeito.</p>
+
+  <div id="adminEstado"></div>
+
+  <div id="adminConteudo" hidden>
+    <nav class="adm-abas" role="tablist" aria-label="Seções da administração">
+      <button type="button" role="tab" data-aba="resumo">Resumo</button>
+      <button type="button" role="tab" data-aba="denuncias">Denúncias <span class="adm-contagem" id="contagemDenuncias" hidden></span></button>
+      <button type="button" role="tab" data-aba="empresas">Empresas</button>
+      <button type="button" role="tab" data-aba="pessoas">Pessoas</button>
+      <button type="button" role="tab" data-aba="avaliacoes">Avaliações</button>
+      <button type="button" role="tab" data-aba="conta">Minha conta</button>
+    </nav>
+
+    <!-- Resumo -->
+    <section class="adm-painel" id="aba-resumo" role="tabpanel" aria-labelledby="tituloResumo" hidden>
+      <h2 id="tituloResumo" class="sr-only">Resumo</h2>
+      <div class="adm-numeros" id="admNumeros"></div>
+    </section>
+
+    <!-- Denúncias -->
+    <section class="adm-painel" id="aba-denuncias" role="tabpanel" aria-labelledby="tituloDenuncias" hidden>
+      <h2 id="tituloDenuncias" class="sr-only">Denúncias</h2>
+      <div class="adm-topo">
+        <h3 class="adm-subtitulo" id="tituloDenunciasEmpresas">Empresas denunciadas</h3>
+        <p class="adm-dica">Por foto, nome, categoria e afins. Você pode <b>remover</b> uma foto ou o logo, <b>suspender</b> a conta ou <b>encerrar</b> as denúncias sem mudar nada. Nome e categoria só a própria empresa edita.</p>
+      </div>
+      <div id="admDenunciasEmpresas" class="adm-lista" aria-labelledby="tituloDenunciasEmpresas"></div>
+      <div class="adm-paginas" id="paginasDenunciasEmpresas"></div>
+
+      <div class="adm-topo adm-topo-segundo">
+        <h3 class="adm-subtitulo" id="tituloDenunciasAvaliacoes">Avaliações denunciadas</h3>
+        <p class="adm-dica">A avaliação continua no site até você decidir. <b>Ocultar</b> tira do perfil e da média; <b>Manter</b> deixa como está. As duas encerram as denúncias.</p>
+      </div>
+      <div id="admDenuncias" class="adm-lista" aria-labelledby="tituloDenunciasAvaliacoes"></div>
+      <div class="adm-paginas" id="paginasDenuncias"></div>
+    </section>
+
+    <!-- Empresas -->
+    <section class="adm-painel" id="aba-empresas" role="tabpanel" aria-labelledby="tituloEmpresas" hidden>
+      <div class="adm-topo">
+        <h2 id="tituloEmpresas">Empresas</h2>
+        <form class="adm-busca" id="buscaEmpresas" role="search">
+          <label for="qEmpresas" class="sr-only">Buscar empresa</label>
+          <input type="search" id="qEmpresas" maxlength="100" placeholder="Nome, e-mail ou CNPJ">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+      <div id="admEmpresas" class="adm-lista"></div>
+      <div class="adm-paginas" id="paginasEmpresas"></div>
+    </section>
+
+    <!-- Pessoas -->
+    <section class="adm-painel" id="aba-pessoas" role="tabpanel" aria-labelledby="tituloPessoas" hidden>
+      <div class="adm-topo">
+        <h2 id="tituloPessoas">Pessoas</h2>
+        <form class="adm-busca" id="buscaPessoas" role="search">
+          <label for="qPessoas" class="sr-only">Buscar pessoa</label>
+          <input type="search" id="qPessoas" maxlength="100" placeholder="Nome ou e-mail">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+      <div id="admPessoas" class="adm-lista"></div>
+      <div class="adm-paginas" id="paginasPessoas"></div>
+    </section>
+
+    <!-- Avaliações -->
+    <section class="adm-painel" id="aba-avaliacoes" role="tabpanel" aria-labelledby="tituloAvaliacoes" hidden>
+      <div class="adm-topo">
+        <h2 id="tituloAvaliacoes">Avaliações mais recentes</h2>
+        <label class="adm-filtro"><input type="checkbox" id="soOcultas"> Mostrar só as ocultas</label>
+      </div>
+      <div id="admAvaliacoes" class="adm-lista"></div>
+      <div class="adm-paginas" id="paginasAvaliacoes"></div>
+    </section>
+
+    <!-- Minha conta (trocar a senha do admin; o e-mail vem do ADMIN_EMAIL, no .env do servidor) -->
+    <section class="adm-painel" id="aba-conta" role="tabpanel" aria-labelledby="tituloSeguranca" hidden>
+      <div class="card seguranca" id="segurancaConta" data-para="ADMIN" hidden>
+        <h2 id="tituloSeguranca">Segurança da conta</h2>
+        <p class="seg-sub">E-mail de login: <b id="segEmailAtual"></b>. Ele é definido em <code>ADMIN_EMAIL</code>, no <code>.env</code> do servidor, e não pode ser trocado por aqui.</p>
+        <div class="seg-grid seg-uma">
+          <form id="formTrocaSenha" novalidate>
+            <h3>Trocar senha</h3>
+            <div class="field">
+              <label for="segSenhaAtual">Senha atual</label>
+              <input type="password" id="segSenhaAtual" maxlength="72" autocomplete="current-password">
+            </div>
+            <div class="field">
+              <label for="segNovaSenha">Nova senha <span class="rotulo-dica">(8 a 72 caracteres)</span></label>
+              <input type="password" id="segNovaSenha" maxlength="72" autocomplete="new-password">
+            </div>
+            <div class="field">
+              <label for="segConfirmarSenha">Confirmar nova senha</label>
+              <input type="password" id="segConfirmarSenha" maxlength="72" autocomplete="new-password">
+            </div>
+            <p class="hint">Os outros aparelhos e navegadores em que você entrou vão precisar entrar de novo.</p>
+            <button type="submit" class="btn-seg">Salvar senha</button>
+            <p class="seg-status" id="segStatusSenha" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

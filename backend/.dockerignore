@@ -1,0 +1,9 @@
+# O que NÃO entra na montagem da imagem (Dockerfile)
+# .env tem a senha do banco do PC: em produção as senhas vêm das variáveis de ambiente do serviço
+.env
+*.env
+target/
+HELP.md
+*.log
+.idea/
+.vscode/

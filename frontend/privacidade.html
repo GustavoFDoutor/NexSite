@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacidade | NexSite</title>
+<meta name="description" content="Quais dados o NexSite guarda, para que usa, o que fica público e como ver, corrigir ou pedir a exclusão dos seus dados.">
+<meta name="theme-color" content="#1F3A8F">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/legal.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>NexSite</a>
+    <form class="search-bar" action="busca.html">
+      <input type="text" name="q" placeholder="Buscar empresas...">
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-ghost">Entrar</a>
+      <a href="cadastro.html" class="btn btn-primary">Criar conta</a>
+    </div>
+  </div>
+</header>
+
+<main class="legal">
+  <article>
+    <h1>Política de privacidade</h1>
+    <p class="legal-data">Atualizado em 2 de dezembro de 2026</p>
+
+    <p class="legal-aviso">O NexSite é um projeto acadêmico em desenvolvimento, feito por Filipi Vieira Giaconete, João Victor Gonçalves, Gustavo Fernandes e Samuel da Silva. Esta política segue a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) e descreve o que o site faz hoje.</p>
+
+    <nav class="legal-indice" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ol>
+        <li><a href="#quem">Quem cuida dos seus dados</a></li>
+        <li><a href="#dados">Dados que guardamos</a></li>
+        <li><a href="#tecnicos">Dados técnicos e de segurança</a></li>
+        <li><a href="#uso">Para que usamos</a></li>
+        <li><a href="#publico">O que fica público</a></li>
+        <li><a href="#navegador">O que fica no seu navegador</a></li>
+        <li><a href="#terceiros">Serviços de terceiros</a></li>
+        <li><a href="#tempo">Por quanto tempo guardamos</a></li>
+        <li><a href="#direitos">Seus direitos</a></li>
+        <li><a href="#seguranca">Segurança</a></li>
+        <li><a href="#mudancas">Mudanças nesta política</a></li>
+      </ol>
+    </nav>
+
+    <section id="quem">
+      <h2>1. Quem cuida dos seus dados</h2>
+      <p>Os responsáveis pelo NexSite são os autores do projeto citados acima. Para qualquer assunto de privacidade, inclusive pedidos sobre os seus dados, escreva para <a href="mailto:nexsiteofc@gmail.com">nexsiteofc@gmail.com</a>.</p>
+    </section>
+
+    <section id="dados">
+      <h2>2. Dados que guardamos</h2>
+      <ul>
+        <li><b>Conta:</b> nome, e-mail e senha. A senha nunca é guardada como você digitou: guardamos só um código (hash BCrypt) do qual não dá para recuperar a senha, nem mesmo nós.</li>
+        <li><b>Empresas:</b> CNPJ, nome, categorias, tipo, estado e cidade, faixa de preço, site, telefone, descrição, plano e as datas do plano.</li>
+        <li><b>Imagens:</b> o logo e as fotos que a empresa envia. Toda imagem é regravada pelo servidor, o que apaga os dados escondidos no arquivo, como a localização GPS de fotos tiradas com o celular.</li>
+        <li><b>Atividade no site:</b> as avaliações que você escreve, as empresas que você salva como favoritas e as denúncias que você faz.</li>
+      </ul>
+    </section>
+
+    <section id="tecnicos">
+      <h2>3. Dados técnicos e de segurança</h2>
+      <ul>
+        <li><b>Sessão:</b> quando você entra, o servidor cria um código de sessão que vale por até 30 dias. No banco guardamos só um hash desse código, junto com a data em que ele foi criado e a data em que vence.</li>
+        <li><b>Tentativas de login:</b> para impedir que alguém tente adivinhar senhas, o servidor conta as tentativas erradas por e-mail e por endereço IP. Essa contagem fica só na memória do servidor, dura 15 minutos e não vai para o banco.</li>
+        <li><b>Desempenho das empresas:</b> quando alguém abre o perfil de uma empresa ou clica em Site, WhatsApp ou Ligar, somamos 1 no número do dia daquela empresa. No banco fica só a contagem (por exemplo, "15 visitas em 02/12"), sem dizer quem visitou. Para cada pessoa contar uma vez por dia, o servidor lembra o endereço IP só na memória, até o fim do dia; ele nunca vai para o banco. A própria empresa e a administração não entram na conta.</li>
+        <li><b>Registros da moderação:</b> quando a administração oculta uma avaliação, remove uma foto, suspende uma conta ou encerra denúncias, o servidor registra o que foi feito e quem fez.</li>
+      </ul>
+    </section>
+
+    <section id="uso">
+      <h2>4. Para que usamos</h2>
+      <ul>
+        <li>Criar e manter a sua conta, e deixar você entrar com segurança.</li>
+        <li>Mostrar os anúncios, a busca, as notas e o ranking das empresas.</li>
+        <li>Analisar denúncias e manter o site livre de abusos.</li>
+      </ul>
+      <p>Não vendemos seus dados, não usamos para publicidade e não enviamos e-mails de marketing.</p>
+    </section>
+
+    <section id="publico">
+      <h2>5. O que fica público</h2>
+      <ul>
+        <li><b>Empresas:</b> tudo o que está no anúncio (nome, categorias, local, preços, site, telefone, descrição, logo e fotos) aparece para qualquer pessoa. O CNPJ e o e-mail de login não aparecem no perfil.</li>
+        <li><b>Pessoas:</b> as suas avaliações aparecem no perfil da empresa com o seu nome. O seu e-mail e as suas favoritas não são públicos.</li>
+        <li><b>Denúncias:</b> só a administração vê quem denunciou. A empresa ou a pessoa denunciada não fica sabendo.</li>
+      </ul>
+    </section>
+
+    <section id="navegador">
+      <h2>6. O que fica no seu navegador</h2>
+      <p>O NexSite não usa cookies de rastreamento nem de publicidade. Para manter você logado, o navegador guarda o seu código de sessão, o seu nome e o tipo da conta: no armazenamento local, se você marcar "Lembrar de mim", ou só até fechar a aba, se não marcar. Ao clicar em "Sair", esses dados são apagados do navegador e a sessão é encerrada no servidor.</p>
+    </section>
+
+    <section id="terceiros">
+      <h2>7. Serviços de terceiros</h2>
+      <ul>
+        <li><b>Google Fonts:</b> as fontes do site são carregadas dos servidores do Google, que recebem o endereço IP de quem abre as páginas. Veja a <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">política de privacidade do Google</a>.</li>
+        <li><b>IBGE:</b> a lista de estados e cidades do cadastro e dos filtros vem da API pública do IBGE. O seu navegador faz essa consulta direto ao IBGE, sem enviar dados da sua conta.</li>
+      </ul>
+    </section>
+
+    <section id="tempo">
+      <h2>8. Por quanto tempo guardamos</h2>
+      <ul>
+        <li>Os dados da conta ficam guardados enquanto a conta existir, inclusive se ela for inativada, para que você possa voltar quando quiser.</li>
+        <li>Fotos removidas pela empresa ou pela moderação são apagadas na hora. Uma avaliação apagada pelo autor também.</li>
+        <li>Se você pedir a exclusão (veja abaixo), apagamos os seus dados, a não ser os que a lei nos obrigue a guardar.</li>
+      </ul>
+    </section>
+
+    <section id="direitos">
+      <h2>9. Seus direitos</h2>
+      <p>Pela LGPD, você pode, a qualquer momento:</p>
+      <ul>
+        <li><b>Ver e corrigir os seus dados:</b> em "Minha conta" (pessoas) ou "Minha empresa" (empresas), onde também dá para trocar o e-mail e a senha.</li>
+        <li><b>Inativar a conta:</b> no mesmo lugar, confirmando a sua senha. Nada é apagado e você pode voltar entrando de novo.</li>
+        <li><b>Pedir a exclusão definitiva, uma cópia dos seus dados ou informações sobre como eles são usados:</b> o site ainda não faz isso sozinho. Escreva para <a href="mailto:nexsiteofc@gmail.com">nexsiteofc@gmail.com</a> a partir do e-mail da sua conta, e respondemos em até 15 dias.</li>
+      </ul>
+    </section>
+
+    <section id="seguranca">
+      <h2>10. Segurança</h2>
+      <p>Senhas e códigos de sessão são guardados só como hash. O login tem limite de tentativas, trocar a senha encerra as sessões dos outros aparelhos e o acesso à administração é restrito. Nenhum sistema é totalmente imune a falhas: se descobrirmos um incidente que afete os seus dados, avisaremos você.</p>
+    </section>
+
+    <section id="mudancas">
+      <h2>11. Mudanças nesta política</h2>
+      <p>Esta política pode mudar. A data no topo da página mostra a última atualização. Se a mudança for importante, avisaremos no site. Veja também os <a href="termos.html">Termos de uso</a>.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="rodape-simples">
+  <span>© 2026 NexSite</span>
+  <a href="termos.html">Termos de uso</a>
+  <a href="privacidade.html" aria-current="page">Privacidade</a>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
