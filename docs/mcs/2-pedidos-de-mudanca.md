@@ -165,7 +165,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas pelo grupo depo
 | Mudança feita | Bloco `"previews": {}` no `wrangler.jsonc`. Cada branch ganha uma prévia do site num endereço próprio; o site oficial (`main`, `npx wrangler deploy`) não muda. |
 | ICs afetados | IC-11: `wrangler.jsonc` |
 | Risco | Baixo. Verificado: o check passou no commit `99eb36a` (branch `docs/ihc`) |
-| Implementação | Commit `99eb36a` em `docs/ihc` (PR #1) e o mesmo commit em `docs/mcs` |
+| Implementação | Commit `99eb36a` em `docs/ihc` (PR #1) e a mesma mudança, copiada, no commit `4503876` em `docs/mcs` |
 | Decisão do CCB | *pendente: confirmar na próxima reunião (pedido emergencial)* |
 
 ### CR-08: Filtros ativos visíveis no celular
