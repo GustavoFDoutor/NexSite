@@ -60,6 +60,8 @@ frontend/              → site (HTML/CSS/JS puro)
   js/config.js         → endereço da API (o único arquivo que muda ao publicar o site)
   js/script.js         → toda a lógica do site e a conversa com a API
   js/cadastro.js       → troca de passos e máscara de CNPJ do cadastro
+  _headers             → instruções de segurança que o Cloudflare envia com as páginas (ex.: nenhum
+                         outro site pode mostrar o NexSite dentro de uma moldura)
 backend/               → API (Spring Boot + PostgreSQL) e os testes (backend/src/test)
 ```
 
@@ -131,7 +133,7 @@ A API sobe em `http://localhost:8080`. Se aparecer `Could not resolve placeholde
    - *Health Check Path*: `/api/empresas/resumo`
 
    No plano grátis a API "dorme" depois de uns 15 minutos sem uso, e a primeira visita seguinte espera cerca de 1 minuto. Nessa espera o site publicado mostra o aviso "O servidor está ligando…", e se a API não responder, o visitante vê uma mensagem simples, sem o endereço da API (no PC, a mensagem continua técnica, para ajudar a achar o problema).
-3. **Site no [Cloudflare](https://dash.cloudflare.com)** (Workers com arquivos estáticos): *Workers & Pages → Create → Import a repository*, escolha o repositório, *Deploy command* `npx wrangler deploy`. O `wrangler.jsonc` (na raiz do projeto) diz para publicar só a pasta `frontend` e mostrar a `frontend/404.html` em endereços que não existem. O site fica em `https://nexsite.SEU-USUARIO.workers.dev`, e os endereços aparecem sem o `.html` (`/perfil?id=1`).
+3. **Site no [Cloudflare](https://dash.cloudflare.com)** (Workers com arquivos estáticos): *Workers & Pages → Create → Import a repository*, escolha o repositório, *Deploy command* `npx wrangler deploy`. O `wrangler.jsonc` (na raiz do projeto) diz para publicar só a pasta `frontend` e mostrar a `frontend/404.html` em endereços que não existem. O `frontend/_headers` acrescenta proteções às páginas (bloqueio de moldura e outras duas). O site fica em `https://nexsite.SEU-USUARIO.workers.dev`, e os endereços aparecem sem o `.html` (`/perfil?id=1`).
 4. Em `frontend/js/config.js`, coloque o endereço da API em `API_PUBLICADA` (no NexSite, `https://nexsite-api.onrender.com/api`) e envie para o GitHub: o Cloudflare publica de novo sozinho. O arquivo escolhe sozinho: aberto no PC ou na rede de casa, o site usa a API do próprio PC (os testes não vão para o banco de verdade); publicado, usa a do Render. O Render também publica de novo a cada envio que mude o `backend`.
 
 ### 3. Front-end

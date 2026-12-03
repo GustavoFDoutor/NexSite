@@ -1,0 +1,13 @@
+# Instruções de segurança que o Cloudflare envia junto com cada página do site publicado.
+# O servidor local do PC não lê este arquivo; ele só vale no Cloudflare.
+#
+# X-Frame-Options e frame-ancestors: nenhum outro site pode mostrar o NexSite dentro de uma
+#   moldura (iframe). Evita o golpe do clique escondido.
+# X-Content-Type-Options: o navegador não "adivinha" o tipo de um arquivo (o que não é código nunca roda como código).
+# Referrer-Policy: ao clicar num link para fora (site da empresa, WhatsApp), o outro site só sabe
+#   que a pessoa veio do NexSite, não a página exata.
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
