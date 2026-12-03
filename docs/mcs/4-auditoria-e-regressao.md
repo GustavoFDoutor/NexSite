@@ -112,11 +112,11 @@ Feita em 03/12/2026 sobre a `main` no commit `998ef73` (merge do PR #8) mais a b
 | Auditores | Gustavo Fernandes (gerente de configuração) e João Victor Gonçalves, que não implementou os pedidos (4.1). Conferência dele em 03/12/2026, às 20:35 ([print](evidencias/auditoria-v1.1.0-conferencia.jpg)) |
 | Pedidos incluídos | CR-01, CR-02, CR-03, CR-04, CR-05, CR-06, CR-07 e CR-10 |
 | Itens F1–F4 | OK, com uma observação (F2 do CR-10). Detalhes abaixo |
-| Itens G1–G6, Q1–Q5 | OK, menos o G6 (tag e *release* ainda não criadas). Detalhes abaixo |
+| Itens G1–G6, Q1–Q5 | OK. O G6 fecha com a criação das tags (veja "Fechamento"). Detalhes abaixo |
 | Testes automáticos | OK: **316 testes, 0 falhas, 0 erros** (`mvn test` no PC em 03/12/2026, banco `nexsite_test`); os mesmos testes passaram no GitHub Actions nos PRs #3 a #8 |
 | Roteiro manual | Todos os 16 itens feitos (V1–V3, I1, F1–F4, P1, L1, E1, D1, C1, A1 e T1), sem regressão. Detalhes abaixo |
-| Não conformidades | Nenhuma no código. Pendências de processo: PR do CR-10 e tags |
-| Conclusão | **Ainda não liberada.** Liberar depois das pendências da lista no fim desta seção |
+| Não conformidades | Nenhuma |
+| Conclusão | **Liberada** em 03/12/2026, depois do merge do CR-10 (PR #9) e deste fechamento (veja "Fechamento") |
 
 ### Detalhe dos itens
 
@@ -131,7 +131,7 @@ Feita em 03/12/2026 sobre a `main` no commit `998ef73` (merge do PR #8) mais a b
 | G3 | OK | Todos os 8 PRs aprovados por um membro que não é o autor (`filipivg` ou `SkilledJohn`) |
 | G4 | OK | Cloudflare verde nos 8 PRs; "mvn test (API + PostgreSQL)" verde nos PRs #3 a #8 (o check foi criado pelo CR-06, no #3, e é obrigatório desde então) |
 | G5 | OK | Cada PR mudou os arquivos da coluna "Documentação" do seu pedido |
-| G6 | **Pendente** | Tags `v1.0.0` e `v1.1.0` e a *release* são criadas depois desta auditoria |
+| G6 | OK no fechamento | Tags `v1.0.0` (em `44df13e`) e `v1.1.0` (no merge do PR de fechamento) e a *release* com a lista dos pedidos, criadas depois do merge deste fechamento |
 | Q1 | OK | `git ls-files` sem `.env`, `.dump` ou `backups/` |
 | Q2 | OK | `.gitignore` continua cobrindo `.env`, `*.env`, `backups/`, `*.dump` e `backend/target/` |
 | Q3 | OK | `innerHTML`/`outerHTML`/`insertAdjacentHTML` só em comentários (1 por arquivo, 11 arquivos), nenhum em código |
@@ -158,7 +158,16 @@ Feita em 03/12/2026 sobre a `main` no commit `998ef73` (merge do PR #8) mais a b
 | E1 | OK (PC, dados de teste). Descrição editada e salva ("Alterações salvas!"), conferida na API; o CNPJ aparece bloqueado |
 | C1 | OK (PC, dados de teste). Minha conta lista as 2 favoritas e a avaliação que sobrou; trocar senha mostra "Senha alterada" e a senha antiga deixa de entrar |
 
-### Pendências para liberar a `v1.1.0`
+### Fechamento
 
-1. Abrir, aprovar e fazer o merge do PR do CR-10.
-2. Criar as tags `v1.0.0` (em `44df13e`) e `v1.1.0` (no merge do CR-10) e a *release* com a lista dos pedidos (fecha o G6).
+As pendências que impediam a liberação foram resolvidas em 03/12/2026:
+
+| Pendência | Como foi resolvida |
+|---|---|
+| Ata da reunião 2 (F1 do CR-10) | Reunião registrada na ata (2.5), com print em `evidencias/ccb-2-votacao.jpg` |
+| Segundo auditor (4.1) | João Victor Gonçalves conferiu esta auditoria ([print](evidencias/auditoria-v1.1.0-conferencia.jpg)) |
+| PR do CR-10 | PR #9, aprovado por outro integrante, com os checks verdes; merge em `ed8c1a2`. Rótulos novos conferidos no site no ar |
+| Documentação final | CR-10 marcado como "Concluído (PR #9)" e esta conclusão atualizada, num pull request só de documentação (`docs/fechamento-v1.1.0`) |
+| Tags e *release* (G6) | Criadas depois do merge do fechamento: `v1.0.0` em `44df13e` e `v1.1.0` no merge do fechamento |
+
+A `v1.1.0` é, portanto, o merge do pull request de fechamento. O código é o mesmo do merge do PR #9; só a documentação muda.
