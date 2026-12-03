@@ -3283,8 +3283,28 @@ function iniciarAdmin() {
             item.replaceWith(desenharEmpresa(e, texto));
             algoMudou('empresas');
         }));
-        acoes.append(formPlano(e, item, mostrar), botaoSuspensao(e.usuarioId, e.situacao, e.nome, mostrar, 'empresas', () => empresas.recarregar()));
+        acoes.append(formPlano(e, item, mostrar));
+        if (e.plano === 'GRATUITO' && !e.gratisVencido) acoes.append(botaoEncerrarGratis(e, item, mostrar));
+        acoes.append(botaoSuspensao(e.usuarioId, e.situacao, e.nome, mostrar, 'empresas', () => empresas.recarregar()));
         return item;
+    }
+
+    // Encerra o grátis na hora (o prazo vira "agora"): o anúncio sai do site até a empresa escolher um plano
+    function botaoEncerrarGratis(e, item, mostrar) {
+        const b = botao('Encerrar grátis agora', 'perigo', async () => {
+            if (!window.confirm(`Encerrar agora o período grátis de "${e.nome}"? O anúncio sai do site na hora, até a empresa escolher um plano.`)) return;
+            b.disabled = true;
+            mostrar('Encerrando…');
+            try {
+                const atualizada = await api(`/empresas/${encodeURIComponent(e.id)}/encerrar-gratis`, { method: 'PUT' });
+                item.replaceWith(desenharEmpresa(atualizada, 'Período grátis encerrado. O anúncio saiu do site.'));
+                algoMudou('empresas');
+            } catch (erro) {
+                mostrar(mensagemDoErro(erro), true);
+                b.disabled = false;
+            }
+        });
+        return b;
     }
 
     // Logo e fotos da empresa, cada um com "Remover" (a imagem é apagada de vez). Depois de remover, "e" é

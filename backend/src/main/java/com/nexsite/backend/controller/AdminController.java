@@ -51,6 +51,13 @@ public class AdminController {
         return adminService.trocarPlano(admin(authorization), empresaId, pedido.getPlano(), pedido.getDiasGratis());
     }
 
+    /** Encerra agora o período grátis da empresa (o anúncio sai do site até ela escolher um plano). */
+    @PutMapping("/empresas/{empresaId}/encerrar-gratis")
+    public AdminDTO.EmpresaAdmin encerrarGratis(@RequestHeader(value = "Authorization", required = false) String authorization,
+                                                @PathVariable Long empresaId) {
+        return adminService.encerrarGratis(admin(authorization), empresaId);
+    }
+
     /** ?q= busca por nome ou e-mail. Só contas de pessoa (as de empresa estão em /empresas). */
     @GetMapping("/pessoas")
     public PaginaDTO<AdminDTO.PessoaAdmin> pessoas(@RequestHeader(value = "Authorization", required = false) String authorization,

@@ -136,6 +136,27 @@ public class AdminService {
         return AdminDTO.EmpresaAdmin.de(empresa, agora, fotoRepository.idsDaGaleria(empresa.getId()));
     }
 
+    /**
+     * Encerra agora o período grátis: o prazo passa a ser este momento e o anúncio sai do site
+     * até a empresa escolher Normal ou Patrocinado (como quando o prazo acaba sozinho).
+     */
+    @Transactional
+    public AdminDTO.EmpresaAdmin encerrarGratis(Usuario admin, Long empresaId) {
+        exigirAdmin(admin);
+        Empresa empresa = empresaRepository.findById(empresaId)
+                .orElseThrow(() -> new NaoEncontradoException("Empresa não encontrada."));
+        Instant agora = clock.instant();
+        if (empresa.getPlano() != Plano.GRATUITO || empresa.gratisVencido(agora)) {
+            throw new RegraNegocioException("Esta empresa não está no período grátis.");
+        }
+        empresa.setGratisAte(agora);
+        empresaRepository.save(empresa);
+
+        log.info("[admin {}] empresa {} ({}) teve o período grátis encerrado", admin.getEmail(), empresa.getId(),
+                empresa.getResponsavel().getEmail());
+        return AdminDTO.EmpresaAdmin.de(empresa, agora, fotoRepository.idsDaGaleria(empresa.getId()));
+    }
+
     // ---------- pessoas e contas ----------
 
     @Transactional(readOnly = true)

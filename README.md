@@ -40,7 +40,7 @@ Plataforma onde empresas se anunciam e pessoas descobrem negócios que ainda nã
 - **Denúncias**, em duas partes:
   - *Empresas denunciadas*: os motivos, quem denunciou, o logo e as fotos. O admin pode **remover** uma foto ou o logo, **suspender** a conta (o que encerra as denúncias) ou **encerrar** as denúncias sem mudar nada. Nome e categoria o admin não edita: só a própria empresa
   - *Avaliações denunciadas*: com quantas denúncias, os motivos e quem denunciou. **Ocultar** tira a avaliação do perfil, da média e do ranking; **Manter** deixa como está; as duas encerram as denúncias
-- **Empresas**: busca por nome, e-mail ou CNPJ; trocar o plano (no Gratuito, os dias somam ao prazo que ainda resta); ver e remover o logo e as fotos; suspender ou reativar a conta
+- **Empresas**: busca por nome, e-mail ou CNPJ; trocar o plano (no Gratuito, os dias somam ao prazo que ainda resta); encerrar o grátis na hora (o anúncio sai do site até a empresa escolher Normal ou Patrocinado, como quando o prazo acaba sozinho); ver e remover o logo e as fotos; suspender ou reativar a conta
 - **Pessoas**: busca por nome ou e-mail; suspender ou reativar a conta
 - **Avaliações**: as mais recentes (ou só as ocultas), com ocultar e mostrar de novo
 - Só as fotos que o admin remove são apagadas de vez; o resto pode ser desfeito: avaliação oculta pode voltar e conta suspensa pode ser reativada. **Suspensa** é diferente de inativa: a conta sai do site e o login é recusado até o admin reativar (entrar de novo não reativa). O autor de uma avaliação oculta ainda a vê em "Minha conta", com um aviso
@@ -186,7 +186,7 @@ São três camadas: unitários (regras, sem banco), integração (Spring + Postg
 | `GET /api/admin/resumo`, `GET /api/admin/denuncias` | números do painel e avaliações com denúncia pendente |
 | `GET /api/admin/denuncias-empresas`, `PUT /api/admin/empresas/{id}/denuncias/encerrar` | empresas com denúncia pendente (com logo e fotos); encerrar as denúncias sem mudar nada |
 | `DELETE /api/admin/fotos/{fotoId}` | remover um logo ou uma foto imprópria (204) |
-| `GET /api/admin/empresas?q=`, `PUT /api/admin/empresas/{id}/plano` | buscar empresas e trocar o plano (`{"plano": "GRATUITO", "diasGratis": 15}`) |
+| `GET /api/admin/empresas?q=`, `PUT /api/admin/empresas/{id}/plano`, `PUT /api/admin/empresas/{id}/encerrar-gratis` | buscar empresas, trocar o plano (`{"plano": "GRATUITO", "diasGratis": 15}`) e encerrar o grátis agora (400 se a empresa não está no grátis) |
 | `GET /api/admin/pessoas?q=`, `PUT /api/admin/contas/{usuarioId}/suspensa` | buscar pessoas; suspender ou reativar uma conta (`{"suspensa": true}`) |
 | `GET /api/admin/avaliacoes?ocultas=`, `PUT /api/admin/avaliacoes/{id}/oculta` | avaliações (inclusive ocultas); ocultar ou mostrar de novo (`{"oculta": true}`), o que também encerra as denúncias |
 

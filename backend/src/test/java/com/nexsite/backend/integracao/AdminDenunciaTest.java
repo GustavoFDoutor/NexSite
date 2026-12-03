@@ -306,6 +306,49 @@ class AdminDenunciaTest extends TesteComBanco {
     }
 
     @Test
+    @DisplayName("admin encerra o grátis: o anúncio sai do site até a empresa escolher um plano")
+    void encerrarGratisPeloAdmin() throws Exception {
+        Empresa padaria = criarEmpresa("Padaria Pão");
+        padaria.setPlano(Plano.GRATUITO);
+        padaria.setGratisAte(Instant.now().plus(Duration.ofDays(20)));
+        empresas.save(padaria);
+        String rota = "/api/admin/empresas/" + padaria.getId() + "/encerrar-gratis";
+        String perfil = "/api/empresas/" + padaria.getId();
+        String tokenDono = sessaoService.criar(padaria.getResponsavel());
+        assertThat(chamar(get(perfil), null).status()).isEqualTo(200);
+
+        // só o admin pode
+        assertThat(chamar(put(rota), null).status()).isEqualTo(401);
+        assertThat(chamar(put(rota), sessaoService.criar(criarPessoa("Ana Souza"))).status()).isEqualTo(403);
+        assertThat(chamar(put(rota), tokenDono).status()).isEqualTo(403);
+        assertThat(empresas.findById(padaria.getId()).orElseThrow().getGratisAte()).isAfter(Instant.now());
+
+        Resposta encerrado = chamar(put(rota), tokenAdmin);
+        assertThat(encerrado.status()).isEqualTo(200);
+        assertThat(encerrado.corpo().get("gratisVencido").asBoolean()).isTrue();
+        assertThat(encerrado.corpo().get("plano").asString()).isEqualTo("GRATUITO");
+        assertThat(empresas.findById(padaria.getId()).orElseThrow().getGratisAte()).isBeforeOrEqualTo(Instant.now());
+
+        // fora do site; a empresa vê o aviso em "Minha empresa"
+        assertThat(chamar(get(perfil), null).status()).isEqualTo(404);
+        assertThat(chamar(get("/api/empresas"), null).corpo().get("totalElementos").asLong()).isZero();
+        assertThat(chamar(get("/api/empresas/minha"), tokenDono).corpo().get("gratisVencido").asBoolean()).isTrue();
+
+        // de novo (já vencido) é recusado
+        Resposta deNovo = chamar(put(rota), tokenAdmin);
+        assertThat(deNovo.status()).isEqualTo(400);
+        assertThat(deNovo.erro()).isEqualTo("Esta empresa não está no período grátis.");
+
+        // a empresa escolhe um plano e volta ao site
+        assertThat(enviar(put("/api/empresas/minha/plano"), tokenDono, "{\"plano\":\"NORMAL\"}").status()).isEqualTo(200);
+        assertThat(chamar(get(perfil), null).status()).isEqualTo(200);
+
+        // empresa em outro plano também é recusada; empresa que não existe dá 404
+        assertThat(chamar(put(rota), tokenAdmin).erro()).isEqualTo("Esta empresa não está no período grátis.");
+        assertThat(chamar(put("/api/admin/empresas/999999/encerrar-gratis"), tokenAdmin).status()).isEqualTo(404);
+    }
+
+    @Test
     @DisplayName("resumo: empresas por plano, no site, grátis acabando em 7 dias e vencidos")
     void resumoDosNumeros() throws Exception {
         Empresa normal = criarEmpresa("Normal");
