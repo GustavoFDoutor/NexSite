@@ -373,7 +373,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | ICs afetados | IC-01: `conta.html`, `css/conta.css`, `js/conta.js`; API: rota nova `PUT /api/conta/nome` (`ContaController`, `ContaService`, `TrocaNomeDTO`), só para conta de pessoa e com as mesmas regras de nome do cadastro; testes novos em `ContaServiceTest` (3 casos) e `TrocaNomeTest` (3 casos) |
 | Risco | Médio. Mexe na API e nos testes perto da entrega |
 | Testes de regressão | `mvn test` e roteiro manual C1 |
-| Documentação | Esta ficha |
+| Documentação | Esta ficha e a tabela de rotas do `README.md` |
 | Proposta | Na reunião 4: adiar para a próxima versão. Reaberto em 04/12/2026 pelo gerente de configuração, com a proposta de incluir na `v1.1.1`, porque ainda havia tempo antes da entrega. O nome da empresa continua mudando só pelo anúncio ("Minha empresa") |
 | Decisão do CCB | **Adiado** em 04/12/2026 (4 a 0), na reunião 4. A reabertura está em votação na reunião 5 |
 
