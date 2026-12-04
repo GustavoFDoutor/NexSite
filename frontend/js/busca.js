@@ -49,6 +49,11 @@ function paramsDaUrl(f) {
     return p.toString();
 }
 
+// Link "Entrar" do filtro de favoritas: depois do login, volta à busca com os filtros atuais e as favoritas marcadas (CR-15)
+function linkEntrarComFavoritas(f) {
+    return 'login.html?retorno=' + encodeURIComponent('busca.html?' + paramsDaUrl({ ...f, favoritas: true, pagina: 1 }));
+}
+
 // Parâmetros da chamada à API
 function paramsDaApi(f, tamanho) {
     const p = new URLSearchParams();
@@ -158,6 +163,11 @@ async function iniciarBusca() {
     elDicaNota.hidden = f.notaMin === '';
 
     // grupo "Favoritas": só funciona para contas de usuário logadas (as favoritas ficam salvas no servidor)
+    // CR-15: o link "Entrar" leva os filtros atuais; sincronizarUrl() atualiza o endereço a cada mudança
+    let entrarFavoritas = null;
+    const atualizarEntrarFavoritas = () => {
+        if (entrarFavoritas) entrarFavoritas.href = linkEntrarComFavoritas(f);
+    };
     function configurarFavoritas() {
         const usuario = obterUsuarioLogado();
         elFavoritas.checked = f.favoritas;
@@ -165,9 +175,9 @@ async function iniciarBusca() {
         elFavoritas.disabled = false;
         if (!usuario || !usuario.token) {
             elFavoritas.disabled = true;
-            const entrar = criar('a', null, 'Entrar');
-            entrar.href = 'login.html?retorno=' + encodeURIComponent('busca.html?' + paramsDaUrl({ ...f, favoritas: true, pagina: 1 }));
-            elDicaFavoritas.replaceChildren(document.createTextNode('Entre na sua conta para filtrar pelas suas favoritas. '), entrar);
+            entrarFavoritas = criar('a', null, 'Entrar');
+            atualizarEntrarFavoritas();
+            elDicaFavoritas.replaceChildren(document.createTextNode('Entre na sua conta para filtrar pelas suas favoritas. '), entrarFavoritas);
             elDicaFavoritas.hidden = false;
         } else if (usuario.tipoPerfil !== 'USUARIO') {
             elFavoritas.disabled = true;
@@ -218,6 +228,7 @@ async function iniciarBusca() {
     function sincronizarUrl() {
         const qs = paramsDaUrl(f);
         queryAtual = qs ? '?' + qs : '';
+        atualizarEntrarFavoritas();
         try {
             history.replaceState(null, '', location.pathname + queryAtual);
         } catch (_) { /* arquivo aberto direto do disco: o navegador não deixa mexer na URL */ }
@@ -480,11 +491,12 @@ async function iniciarFiltrosMobile() {
     });
     chipsFavoritas.append(chipFavoritas);
     const usuarioLogado = obterUsuarioLogado();
+    let entrarFavoritas = null; // CR-15: atualizado em atualizar(), junto com o botão "Ver N empresas"
     if (!usuarioLogado || !usuarioLogado.token) {
         chipFavoritas.disabled = true;
-        const entrar = criar('a', null, 'Entrar');
-        entrar.href = 'login.html?retorno=' + encodeURIComponent('busca.html?' + paramsDaUrl({ ...f, favoritas: true, pagina: 1 }));
-        elDicaFavoritas.replaceChildren(document.createTextNode('Entre na sua conta para filtrar pelas suas favoritas. '), entrar);
+        entrarFavoritas = criar('a', null, 'Entrar');
+        entrarFavoritas.href = linkEntrarComFavoritas(f);
+        elDicaFavoritas.replaceChildren(document.createTextNode('Entre na sua conta para filtrar pelas suas favoritas. '), entrarFavoritas);
         elDicaFavoritas.hidden = false;
     } else if (usuarioLogado.tipoPerfil !== 'USUARIO') {
         chipFavoritas.disabled = true;
@@ -559,6 +571,7 @@ async function iniciarFiltrosMobile() {
         if (!precoValido()) return;
         const qs = paramsDaUrl(f);
         btnVer.href = 'busca.html' + (qs ? '?' + qs : '');
+        if (entrarFavoritas) entrarFavoritas.href = linkEntrarComFavoritas(f);
         contar();
     }
 
