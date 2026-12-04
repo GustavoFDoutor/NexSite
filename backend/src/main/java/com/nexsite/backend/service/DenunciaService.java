@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
+import java.util.List;
 
 /**
  * Denunciar uma avaliação ou uma empresa. Avaliação: pode qualquer pessoa ou empresa logada (inclusive a empresa avaliada),
@@ -65,6 +66,16 @@ public class DenunciaService {
         }
         // flush: dois envios ao mesmo tempo esbarram na UNIQUE aqui, e o GlobalExceptionHandler responde JA_DENUNCIOU
         denunciaRepository.saveAndFlush(new Denuncia(avaliacao, quem, pedido.getMotivo(), limpar(pedido.getDetalhe()), clock.instant()));
+    }
+
+    /**
+     * CR-19: quais avaliações desta empresa a conta logada já denunciou, para o perfil mostrar "Denunciada"
+     * no lugar do botão depois de recarregar. O admin não denuncia, então a lista dele é sempre vazia.
+     */
+    @Transactional(readOnly = true)
+    public List<Long> avaliacoesDenunciadasPor(Long empresaId, Usuario quem) {
+        if (quem.getTipoPerfil() == TipoPerfil.ADMIN) return List.of();
+        return denunciaRepository.avaliacoesDenunciadasPor(empresaId, quem.getId());
     }
 
     /**

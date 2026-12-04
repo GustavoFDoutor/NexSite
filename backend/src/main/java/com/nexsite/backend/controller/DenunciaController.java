@@ -9,6 +9,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /** Denúncias de avaliações e de empresas. Exigem login (pessoa ou empresa); 204 quando a denúncia foi registrada. */
 @RestController
 @RequestMapping("/api")
@@ -29,6 +31,14 @@ public class DenunciaController {
         Usuario usuario = sessaoService.exigirUsuario(authorization);
         denunciaService.denunciar(avaliacaoId, usuario, pedido);
         return ResponseEntity.noContent().build();
+    }
+
+    /** CR-19: ids das avaliações desta empresa que a conta logada já denunciou (lista vazia se nenhuma). */
+    @GetMapping("/empresas/{empresaId}/avaliacoes/denunciadas-por-mim")
+    public List<Long> avaliacoesDenunciadas(@PathVariable Long empresaId,
+                                            @RequestHeader(value = "Authorization", required = false) String authorization) {
+        Usuario usuario = sessaoService.exigirUsuario(authorization);
+        return denunciaService.avaliacoesDenunciadasPor(empresaId, usuario);
     }
 
     @PostMapping("/empresas/{empresaId}/denuncias")

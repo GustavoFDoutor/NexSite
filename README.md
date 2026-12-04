@@ -210,6 +210,7 @@ O teste de sistema (`sistema/FluxoCompletoSistemaTest`) é um roteiro só, mostr
 | `PUT /api/conta/email`, `PUT /api/conta/senha`, `PUT /api/conta/inativar` | trocar e-mail ou senha, ou inativar a conta logada (pedem `senhaAtual`; o admin não troca o e-mail: 403; trocar a senha encerra as outras sessões, inativar encerra todas; o login reativa e responde `"reativada": true`) |
 | `GET /api/favoritos`, `PUT` / `DELETE /api/favoritos/{empresaId}` | favoritos |
 | `POST /api/avaliacoes/{id}/denuncias` | denunciar uma avaliação (`{"motivo": "OFENSIVA", "detalhe": "..."}`; 204; o próprio autor e o admin não podem; repetir dá 400) |
+| `GET /api/empresas/{id}/avaliacoes/denunciadas-por-mim` | ids das avaliações da empresa que a conta logada já denunciou (CR-19; o perfil mostra "Denunciada"; 401 sem login; lista vazia para o admin) |
 | `POST /api/empresas/{id}/denuncias` | denunciar uma empresa (`{"motivo": "FOTO", "detalhe": "..."}`; 204; a própria empresa e o admin não podem; outra enquanto a anterior está pendente dá 400) |
 | `GET /api/fotos/{id}` | a imagem (logo ou foto) de uma empresa que está no site |
 | `GET /api/empresas/minha/fotos` | logo e fotos da empresa logada (`{"logoId", "fotos", "maxFotos"}`) |

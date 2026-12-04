@@ -18,6 +18,10 @@ public interface DenunciaRepository extends JpaRepository<Denuncia, Long> {
     @Query("select count(d) > 0 from Denuncia d where d.avaliacao.id = :avaliacaoId and d.autor.id = :autorId")
     boolean jaDenunciou(@Param("avaliacaoId") Long avaliacaoId, @Param("autorId") Long autorId);
 
+    /** CR-19: ids das avaliações desta empresa que esta conta já denunciou (pendentes ou já decididas). */
+    @Query("select d.avaliacao.id from Denuncia d where d.autor.id = :autorId and d.avaliacao.empresa.id = :empresaId")
+    List<Long> avaliacoesDenunciadasPor(@Param("empresaId") Long empresaId, @Param("autorId") Long autorId);
+
     /** Avaliações com denúncia pendente, da denúncia mais recente para a mais antiga (área "Denúncias" do admin). */
     @Query(value = "select d.avaliacao.id from Denuncia d where d.resolvida = false group by d.avaliacao.id order by max(d.criadaEm) desc, d.avaliacao.id desc",
            countQuery = "select count(distinct d.avaliacao.id) from Denuncia d where d.resolvida = false")
