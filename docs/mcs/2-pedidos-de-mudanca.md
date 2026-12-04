@@ -62,7 +62,7 @@ Cada pedido responde, antes de ir ao CCB:
 | [CR-10](#cr-10-rótulos-nas-buscas-da-administração) | Rótulos nas buscas da Administração | Corretiva | Encontrado ao implementar o CR-02 | Baixa | P | Aprovado em 03/12/2026 (3 a 0, 1 ausente) | Concluído (PR #9) |
 | [CR-11](#cr-11-confirmação-antes-de-trocar-o-plano) | Confirmação antes de trocar o plano do anúncio | Corretiva | Teste completo do sistema | Média | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/11-confirmar-plano`) |
 | [CR-12](#cr-12-painel-de-exemplo-da-página-inicial) | Painel de exemplo da página inicial igual ao painel real | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/12-painel-exemplo`) |
-| [CR-13](#cr-13-texto-do-compare-sem-prometer-o-que-não-existe) | Texto do "Compare" sem prometer o que não existe | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Registrado |
+| [CR-13](#cr-13-texto-do-compare-sem-prometer-o-que-não-existe) | Texto do "Compare" sem prometer o que não existe | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/13-texto-comparar`) |
 | [CR-14](#cr-14-mensagem-de-erro-antiga-no-cadastro) | Mensagem de erro antiga no cadastro | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Registrado |
 
 As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 a 0)`. A reunião está registrada na ata (2.5).
