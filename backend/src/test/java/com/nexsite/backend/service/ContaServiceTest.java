@@ -2,6 +2,7 @@ package com.nexsite.backend.service;
 
 import com.nexsite.backend.dto.InativarContaDTO;
 import com.nexsite.backend.dto.TrocaEmailDTO;
+import com.nexsite.backend.dto.TrocaNomeDTO;
 import com.nexsite.backend.dto.TrocaSenhaDTO;
 import com.nexsite.backend.exception.AcessoNegadoException;
 import com.nexsite.backend.exception.MuitasTentativasException;
@@ -181,5 +182,49 @@ class ContaServiceTest {
         assertThatThrownBy(() -> servico.trocarEmail(maria, email("errada-123", "joao@exemplo.com"), IP))
                 .hasMessage("A senha atual está incorreta.");
         verify(usuarios, never()).existsByEmail(any());
+    }
+
+    // ---------- CR-20: trocar o próprio nome ----------
+
+    private static TrocaNomeDTO nome(String novo) {
+        TrocaNomeDTO dto = new TrocaNomeDTO();
+        dto.setNome(novo);
+        return dto;
+    }
+
+    @Test
+    @DisplayName("trocar nome (CR-20): grava com as regras do cadastro (espaços limpos e maiúsculas)")
+    void trocaNome() {
+        String gravado = servico.trocarNome(maria, nome("  maria   souza  "));
+
+        assertThat(gravado).isEqualTo("Maria Souza");
+        assertThat(maria.getNome()).isEqualTo("Maria Souza");
+        verify(usuarios).save(maria);
+    }
+
+    @Test
+    @DisplayName("trocar nome (CR-20): recusa nome sem sobrenome ou com números, sem gravar")
+    void trocaNomeInvalido() {
+        assertThatThrownBy(() -> servico.trocarNome(maria, nome("Maria")))
+                .isInstanceOf(RegraNegocioException.class)
+                .hasMessage("Informe o nome completo (nome e sobrenome).");
+        assertThatThrownBy(() -> servico.trocarNome(maria, nome("Maria 123")))
+                .isInstanceOf(RegraNegocioException.class)
+                .hasMessage("O nome deve ter apenas letras.");
+        assertThat(maria.getNome()).isEqualTo("Maria da Silva");
+        verify(usuarios, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("trocar nome (CR-20): empresa e admin não usam esta rota")
+    void trocaNomeSoPessoa() {
+        maria.setTipoPerfil(TipoPerfil.EMPRESA);
+        assertThatThrownBy(() -> servico.trocarNome(maria, nome("Outro Nome")))
+                .isInstanceOf(AcessoNegadoException.class)
+                .hasMessage(ContaService.MSG_NOME_SO_PESSOA);
+        maria.setTipoPerfil(TipoPerfil.ADMIN);
+        assertThatThrownBy(() -> servico.trocarNome(maria, nome("Outro Nome")))
+                .isInstanceOf(AcessoNegadoException.class);
+        verify(usuarios, never()).save(any());
     }
 }
