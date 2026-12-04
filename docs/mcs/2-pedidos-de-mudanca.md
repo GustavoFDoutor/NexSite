@@ -68,8 +68,13 @@ Cada pedido responde, antes de ir ao CCB:
 | [CR-16](#cr-16-botão-de-favoritar-escondido-para-empresa-e-admin) | Botão de favoritar escondido para empresa e admin | Corretiva | Teste completo do sistema (achado 5) | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/16-esconder-favoritar`) |
 | [CR-17](#cr-17-nome-da-empresa-no-botão-de-favoritar) | Nome da empresa no botão de favoritar (leitor de tela) | Corretiva | Teste completo do sistema (achado 8) | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/17-nome-no-favorito`) |
 | [CR-18](#cr-18-comentário-errado-sobre-a-contagem-de-cliques) | Comentário errado sobre a contagem de cliques | Corretiva | Teste completo do sistema (achado 9) | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/18-comentario-cliques`) |
+<<<<<<< HEAD
 | [CR-19](#cr-19-denunciar-de-novo-depois-de-recarregar) | "Denunciar" de novo depois de recarregar | Corretiva | Teste completo do sistema (achado 6) | Baixa | M | Adiado em 04/12/2026 (4 a 0); reaberto, em votação na reunião 5 | Implementado (branch `cr/19-denuncia-marcada`) |
-| [CR-20](#cr-20-editar-o-próprio-nome) | Editar o próprio nome em Minha conta | Perfectiva | Teste completo do sistema (achado 7) | Baixa | M | Adiado em 04/12/2026 (4 a 0); reaberto, em votação na reunião 5 | Implementado (branch `cr/20-editar-nome`) |
+| [CR-20](#cr-20-editar-o-próprio-nome) | Editar o próprio nome em Minha conta | Perfectiva | Teste completo do sistema (achado 7) | Baixa | M | Adiado em 04/12/2026 (4 a 0); reaberto e aprovado em 04/12/2026 (4 a 0), na reunião 5 | Implementado (branch `cr/20-editar-nome`) |
+=======
+| [CR-19](#cr-19-denunciar-de-novo-depois-de-recarregar) | "Denunciar" de novo depois de recarregar | Corretiva | Teste completo do sistema (achado 6) | Baixa | M | Adiado em 04/12/2026 (4 a 0); reaberto e aprovado em 04/12/2026 (4 a 0), na reunião 5 | Implementado (branch `cr/19-denuncia-marcada`) |
+| [CR-20](#cr-20-editar-o-próprio-nome) | Editar o próprio nome em Minha conta | Perfectiva | Teste completo do sistema (achado 7) | Baixa | M | Adiado em 04/12/2026 (4 a 0) | Adiado |
+>>>>>>> cr/19-denuncia-marcada
 
 As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 a 0)`. A reunião está registrada na ata (2.5).
 
@@ -359,7 +364,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Testes de regressão | `mvn test` e roteiro manual P1 |
 | Documentação | Esta ficha e a tabela de rotas do `README.md` |
 | Proposta | Na reunião 4: adiar para a próxima versão (mexe na API e o efeito é só visual). Reaberto em 04/12/2026 pelo gerente de configuração, com a proposta de incluir na `v1.1.1`, porque ainda havia tempo antes da entrega |
-| Decisão do CCB | **Adiado** em 04/12/2026 (4 a 0), na reunião 4. A reabertura está em votação na reunião 5 |
+| Decisão do CCB | **Adiado** em 04/12/2026 (4 a 0), na reunião 4. **Reaberto e aprovado** em 04/12/2026 (4 a 0), na reunião 5, para a `v1.1.1` |
 
 ### CR-20: Editar o próprio nome
 
@@ -375,7 +380,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Testes de regressão | `mvn test` e roteiro manual C1 |
 | Documentação | Esta ficha e a tabela de rotas do `README.md` |
 | Proposta | Na reunião 4: adiar para a próxima versão. Reaberto em 04/12/2026 pelo gerente de configuração, com a proposta de incluir na `v1.1.1`, porque ainda havia tempo antes da entrega. O nome da empresa continua mudando só pelo anúncio ("Minha empresa") |
-| Decisão do CCB | **Adiado** em 04/12/2026 (4 a 0), na reunião 4. A reabertura está em votação na reunião 5 |
+| Decisão do CCB | **Adiado** em 04/12/2026 (4 a 0), na reunião 4. **Reaberto e aprovado** em 04/12/2026 (4 a 0), na reunião 5, para a `v1.1.1` |
 
 ## 2.5 Ata das reuniões do CCB
 
@@ -387,3 +392,4 @@ Uma linha por reunião. A reunião pode ser presencial, por chamada ou por mensa
 | 2 | 03/12/2026, 17:54 às 17:55 | Votação por mensagem no grupo do WhatsApp ([print](evidencias/ccb-2-votacao.jpg)) | Gustavo Fernandes (autor da proposta), João Victor Gonçalves e Filipi Vieira Giaconete (quórum de 3 atingido). Ausente: Samuel da Silva | CR-10 e a liberação da versão `v1.1.0` | 3 a 0, como proposto: CR-10 aprovado; versão `v1.1.0` aprovada para ser marcada depois da auditoria, com a `v1.0.0` como linha de base. CR-08 e CR-09 continuam adiados |
 | 3 | 03/12/2026, 23:43, a 04/12/2026, 05:22 | Votação por mensagem no grupo do WhatsApp ([print](evidencias/ccb-3-votacao.jpg)) | Os 4 membros (quórum atingido): Gustavo Fernandes (autor da proposta), João Victor Gonçalves, Samuel da Silva e Filipi Vieira Giaconete | CR-11 a CR-14 (achados do teste completo do sistema) para a versão `v1.1.1` | 4 a 0, como proposto: CR-11, CR-12, CR-13 e CR-14 aprovados |
 | 4 | 04/12/2026, 14:53 às 14:54 | Votação por mensagem no grupo do WhatsApp ([print](evidencias/ccb-4-votacao.jpg)) | Os 4 membros (quórum atingido): Gustavo Fernandes (autor da proposta), João Victor Gonçalves, Samuel da Silva e Filipi Vieira Giaconete | CR-15 a CR-20 (achados do teste completo depois do CR-11 ao CR-14) | 4 a 0, como proposto: CR-15, CR-16, CR-17 e CR-18 aprovados para a versão `v1.1.1`; CR-19 e CR-20 adiados para a próxima versão |
+| 5 | 04/12/2026, 15:57 às 16:10 | Votação por mensagem no grupo do WhatsApp ([print](evidencias/ccb-5-votacao.jpg)) | Os 4 membros (quórum atingido): Gustavo Fernandes (autor da proposta), João Victor Gonçalves, Samuel da Silva e Filipi Vieira Giaconete | Reabertura do CR-19 e do CR-20, adiados na reunião 4 | 4 a 0, como proposto: CR-19 e CR-20 reabertos e aprovados para a versão `v1.1.1` |
