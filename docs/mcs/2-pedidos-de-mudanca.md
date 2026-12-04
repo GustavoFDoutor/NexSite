@@ -60,10 +60,16 @@ Cada pedido responde, antes de ir ao CCB:
 | [CR-08](#cr-08-filtros-ativos-visíveis-no-celular) | Filtros ativos visíveis no celular | Perfectiva | P04 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
 | [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
 | [CR-10](#cr-10-rótulos-nas-buscas-da-administração) | Rótulos nas buscas da Administração | Corretiva | Encontrado ao implementar o CR-02 | Baixa | P | Aprovado em 03/12/2026 (3 a 0, 1 ausente) | Concluído (PR #9) |
-| [CR-11](#cr-11-confirmação-antes-de-trocar-o-plano) | Confirmação antes de trocar o plano do anúncio | Corretiva | Teste completo do sistema | Média | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/11-confirmar-plano`) |
-| [CR-12](#cr-12-painel-de-exemplo-da-página-inicial) | Painel de exemplo da página inicial igual ao painel real | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/12-painel-exemplo`) |
-| [CR-13](#cr-13-texto-do-compare-sem-prometer-o-que-não-existe) | Texto do "Compare" sem prometer o que não existe | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/13-texto-comparar`) |
-| [CR-14](#cr-14-mensagem-de-erro-antiga-no-cadastro) | Mensagem de erro antiga no cadastro | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/14-erro-cadastro`) |
+| [CR-11](#cr-11-confirmação-antes-de-trocar-o-plano) | Confirmação antes de trocar o plano do anúncio | Corretiva | Teste completo do sistema | Média | P | Aprovado em 04/12/2026 (4 a 0) | Concluído (PR #11) |
+| [CR-12](#cr-12-painel-de-exemplo-da-página-inicial) | Painel de exemplo da página inicial igual ao painel real | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Concluído (PR #12) |
+| [CR-13](#cr-13-texto-do-compare-sem-prometer-o-que-não-existe) | Texto do "Compare" sem prometer o que não existe | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Concluído (PR #13) |
+| [CR-14](#cr-14-mensagem-de-erro-antiga-no-cadastro) | Mensagem de erro antiga no cadastro | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Concluído (PR #14) |
+| [CR-15](#cr-15-link-entrar-do-filtro-de-favoritas-com-filtros-antigos) | Link "Entrar" do filtro de favoritas com filtros antigos | Corretiva | Teste completo da `v1.1.1` | Baixa | P | *pendente* | Registrado |
+| [CR-16](#cr-16-botão-de-favoritar-escondido-para-empresa-e-admin) | Botão de favoritar escondido para empresa e admin | Corretiva | Teste completo do sistema (achado 5) | Baixa | P | *pendente* | Registrado |
+| [CR-17](#cr-17-nome-da-empresa-no-botão-de-favoritar) | Nome da empresa no botão de favoritar (leitor de tela) | Corretiva | Teste completo do sistema (achado 8) | Baixa | P | *pendente* | Registrado |
+| [CR-18](#cr-18-comentário-errado-sobre-a-contagem-de-cliques) | Comentário errado sobre a contagem de cliques | Corretiva | Teste completo do sistema (achado 9) | Baixa | P | *pendente* | Registrado |
+| [CR-19](#cr-19-denunciar-de-novo-depois-de-recarregar) | "Denunciar" de novo depois de recarregar | Corretiva | Teste completo do sistema (achado 6) | Baixa | M | *pendente (proposta: adiar)* | Registrado |
+| [CR-20](#cr-20-editar-o-próprio-nome) | Editar o próprio nome em Minha conta | Perfectiva | Teste completo do sistema (achado 7) | Baixa | M | *pendente (proposta: adiar)* | Registrado |
 
 As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 a 0)`. A reunião está registrada na ata (2.5).
 
@@ -278,6 +284,98 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Testes de regressão | Roteiro manual L1 (cadastro e entrada) |
 | Documentação | Esta ficha |
 | Decisão do CCB | **Aprovado** em 04/12/2026 (4 a 0), na reunião 3 |
+
+### CR-15: Link "Entrar" do filtro de favoritas com filtros antigos
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 04/12/2026 |
+| Solicitante | Gustavo Fernandes (teste completo do sistema depois do CR-11 ao CR-14) |
+| Tipo · Prioridade · Tamanho | Corretiva · Baixa · P (menos de 1 h) |
+| Descrição | Na busca, sem login, o filtro "Só as minhas favoritas" mostra um link "Entrar" que, depois do login, volta para a busca com as favoritas marcadas. O link é montado só quando a página abre (`js/busca.js`, função `configurarFavoritas`). Se a pessoa muda os filtros (ou usa "Limpar filtros") e depois clica nele, volta do login com os filtros **do início**, não com os que estava vendo. |
+| Mudança proposta | Montar o link de novo a cada mudança de filtro, no mesmo ponto em que o endereço da página é atualizado. |
+| ICs afetados | IC-01: `js/busca.js` |
+| Risco | Baixo. Só o endereço de retorno do link muda |
+| Testes de regressão | Roteiro manual F2, F4 e L1 |
+| Documentação | Esta ficha |
+| Decisão do CCB | *pendente (reunião 4)* |
+
+### CR-16: Botão de favoritar escondido para empresa e admin
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 04/12/2026 |
+| Solicitante | Gustavo Fernandes (teste completo do sistema, achado 5) |
+| Tipo · Prioridade · Tamanho | Corretiva · Baixa · P (menos de 1 h) |
+| Descrição | Logada como empresa ou admin, a pessoa vê o coração de favoritar nos cartões da busca e no perfil (no topo e na barra do celular), mas ao clicar recebe "Contas de empresa não podem favoritar empresas". O botão oferece uma ação que essas contas nunca podem fazer. |
+| Mudança proposta | Não mostrar o botão de favoritar para contas de empresa e de admin. Sem login, o botão continua aparecendo (o clique convida a entrar na conta). |
+| ICs afetados | IC-01: `js/nucleo.js` (cartões), `js/perfil.js` (perfil) |
+| Risco | Baixo. A API não muda (ela já recusa o favorito dessas contas) |
+| Testes de regressão | Roteiro manual F1 e P1 (como pessoa, empresa, admin e sem login) |
+| Documentação | Esta ficha |
+| Decisão do CCB | *pendente (reunião 4)* |
+
+### CR-17: Nome da empresa no botão de favoritar
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 04/12/2026 |
+| Solicitante | Gustavo Fernandes (teste completo do sistema, achado 8) |
+| Tipo · Prioridade · Tamanho | Corretiva · Baixa · P (menos de 1 h) |
+| Descrição | Na busca, todos os corações têm o mesmo nome para o leitor de tela ("Adicionar aos favoritos"). Quem usa leitor de tela ouve uma lista de botões iguais e não sabe de qual empresa é cada um (WCAG 2.4.6 e 4.1.2). |
+| Mudança proposta | Incluir o nome da empresa no nome acessível do botão: "Adicionar Padaria Pão Quente aos favoritos" e "Remover Padaria Pão Quente dos favoritos". O que aparece na tela não muda. |
+| ICs afetados | IC-01: `js/nucleo.js` (função que desenha o coração e cartões), `js/perfil.js`, `js/conta.js` |
+| Risco | Baixo. Só o `aria-label` muda; o nome entra com `setAttribute`, como texto |
+| Testes de regressão | Roteiro manual F1, P1, C1 e T1 |
+| Documentação | Esta ficha e `docs/ihc/5-acessibilidade.md` (novo item A10) |
+| Decisão do CCB | *pendente (reunião 4)* |
+
+### CR-18: Comentário errado sobre a contagem de cliques
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 04/12/2026 |
+| Solicitante | Gustavo Fernandes (teste completo do sistema, achado 9) |
+| Tipo · Prioridade · Tamanho | Corretiva · Baixa · P (menos de 1 h) |
+| Descrição | O comentário do painel Desempenho (`js/desempenho.js`) diz que "cada clique conta separado". O servidor (`MetricaService`) conta no máximo um clique por dia em cada contato (site, WhatsApp e ligar) para cada endereço de internet. Quem lê o código entende a regra errada. |
+| Mudança proposta | Corrigir o comentário: cada endereço conta uma visita e até um clique em cada contato por dia, então a média de cliques por visita pode chegar a 3. |
+| ICs afetados | IC-01: `js/desempenho.js` (só comentário) |
+| Risco | Nenhum. O comportamento do site não muda |
+| Testes de regressão | Roteiro manual D1 |
+| Documentação | Esta ficha |
+| Decisão do CCB | *pendente (reunião 4)* |
+
+### CR-19: "Denunciar" de novo depois de recarregar
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 04/12/2026 |
+| Solicitante | Gustavo Fernandes (teste completo do sistema, achado 6) |
+| Tipo · Prioridade · Tamanho | Corretiva · Baixa · M (algumas horas) |
+| Descrição | Depois de denunciar uma avaliação, se a pessoa recarrega o perfil, o botão "Denunciar" aparece de novo. Ao tentar de novo, o servidor recusa e o site mostra "Você já denunciou". Nada é gravado duas vezes, mas o botão sugere que a denúncia não foi feita. |
+| Mudança proposta | A API passa a informar, para a pessoa logada, quais avaliações ela já denunciou, e o perfil mostra "Denunciada" no lugar do botão. |
+| ICs afetados | IC-01: `js/perfil.js`; API: avaliações e denúncias, com testes automáticos novos |
+| Risco | Médio. Mexe na API e nos testes perto da entrega |
+| Testes de regressão | `mvn test` e roteiro manual P1 |
+| Documentação | Esta ficha |
+| Proposta | Adiar para a próxima versão: mexe na API e o efeito é só visual |
+| Decisão do CCB | *pendente (reunião 4)* |
+
+### CR-20: Editar o próprio nome
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 04/12/2026 |
+| Solicitante | Gustavo Fernandes (teste completo do sistema, achado 7) |
+| Tipo · Prioridade · Tamanho | Perfectiva · Baixa · M (algumas horas) |
+| Descrição | Em "Minha conta", a pessoa troca o e-mail e a senha, mas não o nome. Quem digitou o nome errado no cadastro não tem como corrigir. |
+| Mudança proposta | Rota nova na API para a pessoa trocar o próprio nome, com validação e testes, e o campo em "Minha conta". |
+| ICs afetados | IC-01: `js/conta.js`, `conta.html`; API: conta, com testes automáticos novos |
+| Risco | Médio. Mexe na API e nos testes perto da entrega |
+| Testes de regressão | `mvn test` e roteiro manual C1 |
+| Documentação | Esta ficha |
+| Proposta | Adiar para a próxima versão |
+| Decisão do CCB | *pendente (reunião 4)* |
 
 ## 2.5 Ata das reuniões do CCB
 
