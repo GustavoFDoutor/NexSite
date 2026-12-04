@@ -85,6 +85,7 @@ async function iniciarConta() {
         const cartao = criarCartaoDestaque(e);
         const coracao = criar('button', 'co-fav');
         coracao.type = 'button';
+        coracao.dataset.nome = e.nome; // CR-17
         pintarCoracao(coracao, ehFavorita(e.id));
         coracao.addEventListener('click', async () => {
             const aceito = await alternarFavorito(coracao, e.id, 'conta.html');

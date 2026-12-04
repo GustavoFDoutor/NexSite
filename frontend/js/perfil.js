@@ -25,6 +25,7 @@ function montarPerfil(e) {
     if (mostrarBotaoFavoritar()) { // CR-16: empresa e admin não veem o botão
         const favoritar = criar('button', 'p-fav');
         favoritar.type = 'button';
+        favoritar.dataset.nome = e.nome; // CR-17
         pintarCoracao(favoritar, false);
         cabecalho.append(favoritar);
     }
@@ -103,6 +104,7 @@ function montarPerfil(e) {
     if (mostrarBotaoFavoritar()) { // CR-16
         const favoritarBarra = criar('button', 'pb-fav');
         favoritarBarra.type = 'button';
+        favoritarBarra.dataset.nome = e.nome; // CR-17
         pintarCoracao(favoritarBarra, false);
         barra.append(favoritarBarra);
     }
