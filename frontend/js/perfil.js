@@ -21,10 +21,13 @@ function montarPerfil(e) {
     const categorias = e.categorias && e.categorias.length ? e.categorias : [{ valor: e.categoria, rotulo: e.categoriaRotulo }];
     categorias.forEach((c) => tags.append(criar('span', 'tag', c.rotulo)));
     tags.append(criar('span', 'tag tipo', e.tipoRotulo));
-    const favoritar = criar('button', 'p-fav');
-    favoritar.type = 'button';
-    pintarCoracao(favoritar, false);
-    cabecalho.append(criar('h1', 'p-nome', e.nome), tags, criar('p', 'p-local', `📍 ${e.cidade}, ${e.estado}`), criar('div', 'p-nota'), favoritar);
+    cabecalho.append(criar('h1', 'p-nome', e.nome), tags, criar('p', 'p-local', `📍 ${e.cidade}, ${e.estado}`), criar('div', 'p-nota'));
+    if (mostrarBotaoFavoritar()) { // CR-16: empresa e admin não veem o botão
+        const favoritar = criar('button', 'p-fav');
+        favoritar.type = 'button';
+        pintarCoracao(favoritar, false);
+        cabecalho.append(favoritar);
+    }
     topo.append(cabecalho);
 
     // ---- coluna da esquerda: sobre + informações ----
@@ -97,10 +100,12 @@ function montarPerfil(e) {
         link.setAttribute('aria-label', c.rotulo);
         barra.append(link);
     });
-    const favoritarBarra = criar('button', 'pb-fav');
-    favoritarBarra.type = 'button';
-    pintarCoracao(favoritarBarra, false);
-    barra.append(favoritarBarra);
+    if (mostrarBotaoFavoritar()) { // CR-16
+        const favoritarBarra = criar('button', 'pb-fav');
+        favoritarBarra.type = 'button';
+        pintarCoracao(favoritarBarra, false);
+        barra.append(favoritarBarra);
+    }
 
     if (acoes.children.length) {
         contato.append(acoes);
