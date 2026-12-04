@@ -171,3 +171,86 @@ As pendências que impediam a liberação foram resolvidas em 03/12/2026:
 | Tags e *release* (G6) | Criadas depois do merge do fechamento: `v1.0.0` em `44df13e` e `v1.1.0` no merge do fechamento |
 
 A `v1.1.0` é, portanto, o merge do pull request de fechamento. O código é o mesmo do merge do PR #9; só a documentação muda.
+
+## 4.8 Auditoria da versão `v1.1.1` (antes da liberação)
+
+Feita em 04/12/2026 sobre a `main` no commit `4d206e5` (merge do PR #20), com os pedidos CR-11 a CR-20 já integrados. Segue o modelo da seção 4.5.
+
+| Campo | Valor |
+|---|---|
+| Versão auditada | `v1.1.1` (candidata: `main` em `4d206e5`) |
+| Data | 04/12/2026 |
+| Auditores | Gustavo Fernandes (gerente de configuração) e João Victor Gonçalves, que não implementou os pedidos (4.1). *Conferência dele: pendente* |
+| Pedidos incluídos | CR-11 a CR-20 (10 pedidos) |
+| Itens F1–F4 | OK. Detalhes abaixo |
+| Itens G1–G6, Q1–Q5 | OK. O G6 fecha com a criação da tag (veja "Fechamento"). Detalhes abaixo |
+| Testes automáticos | OK: **325 testes, 0 falhas, 0 erros** (`mvn test` no PC em 04/12/2026, banco `nexsite_test`, sobre `4d206e5`): os 316 da `v1.1.0` mais 9 novos (3 do CR-19 e 6 do CR-20). Os testes também passaram no GitHub Actions nos PRs #11 a #20 |
+| Roteiro manual | Três rodadas no PC com dados de teste: a completa (16 itens) depois do CR-14, uma depois do CR-18 e a final depois do CR-20, mais a conferência do site no ar sem login. Sem regressão. Detalhes abaixo |
+| Não conformidades | Nenhuma |
+| Conclusão | *Pendente*: liberada depois da conferência do segundo auditor, da votação da reunião 6 e do merge deste fechamento |
+
+### Detalhe dos itens
+
+| Item | Resultado | Evidência |
+|---|---|---|
+| F1 | OK | CR-11 a CR-14 aprovados na reunião 3, CR-15 a CR-18 na reunião 4 e CR-19 e CR-20 (adiados na reunião 4) reabertos e aprovados na reunião 5, todos 4 a 0 (ata, 2.5, com prints) |
+| F2 | OK | Os diffs dos PRs #11 a #20 batem com a "Mudança proposta" de cada ficha. No CR-12, a troca das visitas fictícias (12.450 para 1.245) já estava na ficha antes da votação. No CR-20, o nome da empresa continua mudando só pelo anúncio, como a ficha diz |
+| F3 | OK | Checks verdes nos 10 PRs; roteiros indicados nas fichas feitos no PC (veja "Roteiro manual") |
+| F4 | OK | A10 (nome da empresa no botão de favoritar) marcado como resolvido pelo CR-17 em `docs/ihc/5-acessibilidade.md`. Os outros pedidos vieram do teste do sistema, não dos problemas P/A |
+| G1 | OK | `git log --first-parent 6538bc6..main` (`6538bc6` = `v1.1.0`): 10 entradas, todas merges de pull request (#11 a #20) |
+| G2 | OK | Os 10 PRs têm o pedido no título |
+| G3 | OK | Aprovados por quem não é o autor: #11 a #14 e #19 por `filipivg`; #15 a #18 e #20 por `SkilledJohn` |
+| G4 | OK | "mvn test (API + PostgreSQL)" e Cloudflare verdes nos 10 PRs |
+| G5 | OK | Cada PR mudou a ficha do seu pedido em `docs/mcs/2-pedidos-de-mudanca.md`; o CR-17 também mudou `docs/ihc/5-acessibilidade.md`, e os CR-19 e CR-20 a tabela de rotas do `README.md` |
+| G6 | OK no fechamento | Tag `v1.1.1` e *release* criadas depois do merge deste fechamento |
+| Q1 | OK | `git ls-files` sem `.env`, `.dump` ou `backups/` |
+| Q2 | OK | `.gitignore` sem mudança desde a `v1.1.0` |
+| Q3 | OK | `innerHTML`/`outerHTML`/`insertAdjacentHTML` só em comentários (11 arquivos), nenhum em código |
+| Q4 | OK | `RankingParidadeTest` passou (2 casos; o ranking não mudou nesta versão) |
+| Q5 | OK | Só a exceção documentada (`index.html`, linhas 123 a 125) |
+
+Observação sobre os PRs empilhados: como cada branch partia da anterior, o merge de um PR mudava a base do seguinte e a regra "Proteger main" descartava a aprovação ("The merge-base changed after approval"). A solução foi trazer a `main` para a branch seguinte antes da aprovação, sem mudar nenhum arquivo (commits "Atualiza a branch do CR-NN com a main").
+
+### Roteiro manual
+
+Rodada completa, depois do CR-11 ao CR-14 (todos os 16 itens):
+
+| Item | Resultado |
+|---|---|
+| V1 | OK. As 13 páginas abrem no PC sem erro de JavaScript |
+| V2 | OK (375 px). Início, busca, perfil, filtros, login, cadastro e termos sem rolagem para o lado; barra inferior e barra de contato do perfil visíveis |
+| V3 | OK. Nenhuma cor mudou nesta versão; vale a medição do CR-01 |
+| I1 | OK. Exemplo do painel com "Cliques por visita" e "Desempenho" (CR-12); passo 3 com o texto novo (CR-13); cartões levam ao perfil certo |
+| F1 | OK. Busca "a" em GO: "10 empresas encontradas"; com Educação: 2 |
+| F2 | OK. Estado, categoria e ordem ficam no endereço (`?q=a&categorias=EDUCACAO&estado=GO&ordem=nome`) e continuam depois de recarregar |
+| F3 | OK (375 px). Filtrar → Tecnologia e GO → "Ver 2 empresas" → busca com os 2 resultados |
+| F4 | OK. "Limpar filtros" voltou às 15 empresas |
+| P1 | OK. Favoritar; avaliação de 5 para 3 estrelas mudou a média de 5,0 para 4,0; excluir pediu confirmação ("Excluir a sua avaliação?") |
+| L1 | OK. Senha errada: "E-mail ou senha incorretos."; pessoa volta à página de onde saiu, empresa vai ao início, admin ao painel |
+| E1 | OK. Descrição salva ("Alterações salvas!") e vista no perfil público; o CNPJ não muda nem por pedido direto à API; foto e logo enviados aparecem no perfil |
+| D1 | OK. Desempenho com 7 e 30 dias; a visita da própria empresa não conta |
+| C1 | OK. Minha conta com favoritas e avaliações; troca de senha recusa a senha atual errada e aceita a certa |
+| A1 | OK. Denúncia aparece no contador e a repetida é recusada; ocultar e "Mostrar de novo" mudam a média; suspender (com confirmação) bloqueia o login e tira o perfil do ar; reativar e trocar o plano funcionam |
+| T1 | OK. Primeiro Tab foca "Pular para o conteúdo"; foco visível (borda âmbar) e na ordem da tela |
+
+Rodadas depois do CR-18 e depois do CR-20 (sistema inteiro, com foco nos pedidos novos):
+
+| Pedido / item | Resultado |
+|---|---|
+| V1, V2 | OK. As 13 páginas abrem sem erro de JavaScript como visitante, pessoa, empresa e admin; início, busca, perfil, filtros e Minha conta sem rolagem para o lado em 375 px |
+| CR-11 (E1) | OK. Trocar de Gratuito para outro plano pede confirmação e avisa dos dias grátis; "Cancelar" mantém o plano; "Mudar plano" troca; o plano atual não abre o diálogo |
+| CR-12 e CR-13 (I1, L1) | OK. Rótulo do exemplo do painel, passo 3 e texto do login com o texto novo |
+| CR-14 (L1) | OK. Cadastro com e-mail já usado mostra "Este e-mail já está em uso."; com o e-mail apagado, o navegador barra o envio e o aviso antigo some |
+| CR-15 (F2, F3) | OK. O link "Entrar" do filtro de favoritas acompanha a ordem e os filtros, na busca (1280 px) e na página Filtrar (375 px) |
+| CR-16 (P1) | OK. Visitante e pessoa veem o coração; empresa e admin não veem na busca nem no perfil |
+| CR-17 (P1, C1) | OK. O botão diz "Adicionar Code Labs aos favoritos" e, depois do clique, "Remover Code Labs dos favoritos", na busca, no perfil e em Minha conta |
+| CR-18 (D1) | OK. Só comentário no código; o painel Desempenho carrega igual |
+| CR-19 (P1, A1) | OK. A pessoa denuncia, recarrega o perfil e vê "Denunciada" (travado); as outras contas continuam vendo "Denunciar"; o admin recebe a denúncia, oculta e mostra de novo (o total de avaliações vai de 2 para 1 e volta) |
+| CR-20 (C1) | OK. Nome sem sobrenome é recusado ("Informe o nome completo"); "bruno lima costa" foi salvo como "Bruno Lima Costa", aparece no cabeçalho na hora e no login seguinte; conta de empresa recebe 403 |
+| P1, L1, E1, A1 | OK. Avaliar (3 estrelas) atualiza a média; senha errada dá "E-mail ou senha incorretos."; descrição salva ("Alterações salvas!"); suspender bloqueia o login (403) e reativar libera |
+
+Site no ar (sem login): as mudanças dos 10 pedidos publicadas (arquivos `js/` e textos conferidos); as rotas novas dos CR-19 e CR-20 respondem 401 sem login, ou seja, a API no ar já tem a versão nova. A API leva até 3 minutos para responder no primeiro acesso, por estar "dormindo" (plano gratuito do Render).
+
+### Fechamento
+
+*A preencher depois da conferência do segundo auditor e da reunião 6.*
