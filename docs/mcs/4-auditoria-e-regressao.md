@@ -187,6 +187,7 @@ Feita em 04/12/2026 sobre a `main` no commit `4d206e5` (merge do PR #20), com os
 | Testes automáticos | OK: **325 testes, 0 falhas, 0 erros** (`mvn test` no PC em 04/12/2026, banco `nexsite_test`, sobre `4d206e5`): os 316 da `v1.1.0` mais 9 novos (3 do CR-19 e 6 do CR-20). Os testes também passaram no GitHub Actions nos PRs #11 a #20 |
 | Roteiro manual | Três rodadas no PC com dados de teste: a completa (16 itens) depois do CR-14, uma depois do CR-18 e a final depois do CR-20, mais a conferência do site no ar sem login. Sem regressão. Detalhes abaixo |
 | Não conformidades | Nenhuma |
+| Número da versão | Exceção registrada: pela regra do plano (1.3), os CR-19 e CR-20 (rotas novas na API) pediriam a parte MENOR (`v1.2.0`). O grupo manteve `v1.1.1` porque esse número já tinha sido votado nas reuniões 3 a 6 e os dois pedidos só acrescentam rotas, sem mudar nada do que já existia. A próxima versão segue a regra normalmente |
 | Conclusão | **Liberada** em 04/12/2026 (reunião 6, 3 a 0), depois da conferência do segundo auditor e do merge deste fechamento (veja "Fechamento") |
 
 ### Detalhe dos itens
