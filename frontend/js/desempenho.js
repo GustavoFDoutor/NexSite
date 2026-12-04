@@ -71,8 +71,9 @@ function iniciarDesempenho() {
         );
 
         // Cliques por visita (CR-04): média de cliques em contatos para cada visita.
-        // Não é porcentagem: cada pessoa conta uma visita por dia, mas cada clique conta separado,
-        // então a média pode passar de 1 (antes aparecia, por exemplo, "300%", que parecia erro).
+        // Não é porcentagem: cada endereço de internet conta uma visita por dia e até um clique por dia em cada
+        // contato (site, WhatsApp e ligar), como o MetricaService faz (CR-18). Por isso a média pode chegar a 3
+        // e passar de 1 (antes aparecia, por exemplo, "300%", que parecia erro).
         const ctr = document.getElementById('desCtr');
         if (a.visitas > 0) {
             const media = (a.cliques / a.visitas).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
