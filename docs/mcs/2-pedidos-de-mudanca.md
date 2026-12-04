@@ -60,6 +60,10 @@ Cada pedido responde, antes de ir ao CCB:
 | [CR-08](#cr-08-filtros-ativos-visíveis-no-celular) | Filtros ativos visíveis no celular | Perfectiva | P04 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
 | [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
 | [CR-10](#cr-10-rótulos-nas-buscas-da-administração) | Rótulos nas buscas da Administração | Corretiva | Encontrado ao implementar o CR-02 | Baixa | P | Aprovado em 03/12/2026 (3 a 0, 1 ausente) | Concluído (PR #9) |
+| [CR-11](#cr-11-confirmação-antes-de-trocar-o-plano) | Confirmação antes de trocar o plano do anúncio | Corretiva | Teste completo do sistema | Média | P | *pendente* | Implementado (branch `cr/11-confirmar-plano`) |
+| [CR-12](#cr-12-painel-de-exemplo-da-página-inicial) | Painel de exemplo da página inicial igual ao painel real | Corretiva | Teste completo do sistema | Baixa | P | *pendente* | Registrado |
+| [CR-13](#cr-13-texto-do-compare-sem-prometer-o-que-não-existe) | Texto do "Compare" sem prometer o que não existe | Corretiva | Teste completo do sistema | Baixa | P | *pendente* | Registrado |
+| [CR-14](#cr-14-mensagem-de-erro-antiga-no-cadastro) | Mensagem de erro antiga no cadastro | Corretiva | Teste completo do sistema | Baixa | P | *pendente* | Registrado |
 
 As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 a 0)`. A reunião está registrada na ata (2.5).
 
@@ -214,6 +218,66 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Testes de regressão | Roteiro manual A1 (Administração) |
 | Documentação | `docs/ihc/5-acessibilidade.md` (A09) |
 | Decisão do CCB | **Aprovado** em 03/12/2026 (3 a 0, com 1 ausente), na reunião 2. A forma de fazer mudou depois da aprovação (veja "Correção na implementação") |
+
+### CR-11: Confirmação antes de trocar o plano do anúncio
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Gustavo Fernandes (teste completo do sistema antes da entrega) |
+| Tipo · Prioridade · Tamanho | Corretiva · Média · P (menos de 1 h) |
+| Descrição | Em "Minha empresa", um clique em "Normal" ou "Patrocinado" troca o plano na hora, sem perguntar. Quem ainda está no período grátis perde os dias que faltam sem aviso, e um clique sem querer já muda o plano. |
+| Mudança proposta | Antes de trocar, abrir a mesma tela de confirmação usada no resto do site ("Mudar para Patrocinado?", com Cancelar e Mudar plano). Se a empresa ainda estiver no grátis, o texto avisa que os dias grátis que faltam serão perdidos. Cancelar não muda nada. |
+| ICs afetados | IC-01: `js/editar-empresa.js` |
+| Risco | Baixo. A API (`PUT /api/empresas/minha/plano`) não muda |
+| Testes de regressão | Roteiro manual E1 (empresa); testes automáticos sem mudança |
+| Documentação | Esta ficha |
+| Decisão do CCB | *pendente (reunião 3)* |
+
+### CR-12: Painel de exemplo da página inicial
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Gustavo Fernandes (teste completo do sistema antes da entrega) |
+| Tipo · Prioridade · Tamanho | Corretiva · Baixa · P (menos de 1 h) |
+| Descrição | O painel de exemplo da página inicial ainda mostra "CTR 6,77%", que o CR-04 trocou no painel real, e diz que o painel fica em "Minha empresa", mas no menu ele se chama "Desempenho". |
+| Mudança proposta | No exemplo, trocar "CTR" pela mesma medida do painel real (cliques por visita, com número fictício) e "Minha empresa" por "Desempenho" no aviso e na descrição para leitor de tela. |
+| ICs afetados | IC-01: `index.html` |
+| Risco | Baixo. Só texto |
+| Testes de regressão | Roteiro manual V1 e I1 |
+| Documentação | Esta ficha |
+| Decisão do CCB | *pendente (reunião 3)* |
+
+### CR-13: Texto do "Compare" sem prometer o que não existe
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Gustavo Fernandes (teste completo do sistema antes da entrega) |
+| Tipo · Prioridade · Tamanho | Corretiva · Baixa · P (menos de 1 h) |
+| Descrição | O passo 3 da página inicial diz "Analise as empresas encontradas lado a lado" e a página de login fala em "comparar opções", mas o site não tem tela de comparação lado a lado. |
+| Mudança proposta | Passo 3: "Veja preço, nota e cidade de cada empresa nos cartões da busca." Login: "Acesse para favoritar e avaliar empresas." |
+| ICs afetados | IC-01: `index.html`, `login.html` |
+| Risco | Baixo. Só texto |
+| Testes de regressão | Roteiro manual V1 e I1 |
+| Documentação | Esta ficha |
+| Decisão do CCB | *pendente (reunião 3)* |
+
+### CR-14: Mensagem de erro antiga no cadastro
+
+| Campo | Valor |
+|---|---|
+| Registrado em | 03/12/2026 |
+| Solicitante | Gustavo Fernandes (teste completo do sistema antes da entrega) |
+| Tipo · Prioridade · Tamanho | Corretiva · Baixa · P (menos de 1 h) |
+| Descrição | No cadastro, depois de um erro da API (ex.: e-mail já cadastrado), se a pessoa corrige um campo e o próprio navegador barra o envio (ex.: e-mail sem "@"), a mensagem de erro antiga continua na tela, junto com o aviso do navegador. |
+| Mudança proposta | Apagar a mensagem de erro do cadastro a cada tentativa de envio, inclusive quando o navegador barra o formulário. |
+| ICs afetados | IC-01: script do cadastro |
+| Risco | Baixo. A validação e a API não mudam |
+| Testes de regressão | Roteiro manual L1 (cadastro e entrada) |
+| Documentação | Esta ficha |
+| Decisão do CCB | *pendente (reunião 3)* |
 
 ## 2.5 Ata das reuniões do CCB
 
