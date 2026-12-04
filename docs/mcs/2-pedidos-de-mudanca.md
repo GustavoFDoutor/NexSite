@@ -61,7 +61,7 @@ Cada pedido responde, antes de ir ao CCB:
 | [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
 | [CR-10](#cr-10-rótulos-nas-buscas-da-administração) | Rótulos nas buscas da Administração | Corretiva | Encontrado ao implementar o CR-02 | Baixa | P | Aprovado em 03/12/2026 (3 a 0, 1 ausente) | Concluído (PR #9) |
 | [CR-11](#cr-11-confirmação-antes-de-trocar-o-plano) | Confirmação antes de trocar o plano do anúncio | Corretiva | Teste completo do sistema | Média | P | *pendente* | Implementado (branch `cr/11-confirmar-plano`) |
-| [CR-12](#cr-12-painel-de-exemplo-da-página-inicial) | Painel de exemplo da página inicial igual ao painel real | Corretiva | Teste completo do sistema | Baixa | P | *pendente* | Registrado |
+| [CR-12](#cr-12-painel-de-exemplo-da-página-inicial) | Painel de exemplo da página inicial igual ao painel real | Corretiva | Teste completo do sistema | Baixa | P | *pendente* | Implementado (branch `cr/12-painel-exemplo`) |
 | [CR-13](#cr-13-texto-do-compare-sem-prometer-o-que-não-existe) | Texto do "Compare" sem prometer o que não existe | Corretiva | Teste completo do sistema | Baixa | P | *pendente* | Registrado |
 | [CR-14](#cr-14-mensagem-de-erro-antiga-no-cadastro) | Mensagem de erro antiga no cadastro | Corretiva | Teste completo do sistema | Baixa | P | *pendente* | Registrado |
 
@@ -242,7 +242,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Solicitante | Gustavo Fernandes (teste completo do sistema antes da entrega) |
 | Tipo · Prioridade · Tamanho | Corretiva · Baixa · P (menos de 1 h) |
 | Descrição | O painel de exemplo da página inicial ainda mostra "CTR 6,77%", que o CR-04 trocou no painel real, e diz que o painel fica em "Minha empresa", mas no menu ele se chama "Desempenho". |
-| Mudança proposta | No exemplo, trocar "CTR" pela mesma medida do painel real (cliques por visita, com número fictício) e "Minha empresa" por "Desempenho" no aviso e na descrição para leitor de tela. |
+| Mudança proposta | No exemplo, trocar "CTR" pela mesma medida do painel real (cliques por visita, com número fictício; as visitas fictícias passam de 12.450 para 1.245, para a conta 843 ÷ 1.245 ≈ 0,7 fechar) e "Minha empresa" por "Desempenho" no aviso e na descrição para leitor de tela. |
 | ICs afetados | IC-01: `index.html` |
 | Risco | Baixo. Só texto |
 | Testes de regressão | Roteiro manual V1 e I1 |
