@@ -60,10 +60,10 @@ Cada pedido responde, antes de ir ao CCB:
 | [CR-08](#cr-08-filtros-ativos-visíveis-no-celular) | Filtros ativos visíveis no celular | Perfectiva | P04 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
 | [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
 | [CR-10](#cr-10-rótulos-nas-buscas-da-administração) | Rótulos nas buscas da Administração | Corretiva | Encontrado ao implementar o CR-02 | Baixa | P | Aprovado em 03/12/2026 (3 a 0, 1 ausente) | Concluído (PR #9) |
-| [CR-11](#cr-11-confirmação-antes-de-trocar-o-plano) | Confirmação antes de trocar o plano do anúncio | Corretiva | Teste completo do sistema | Média | P | *pendente* | Implementado (branch `cr/11-confirmar-plano`) |
-| [CR-12](#cr-12-painel-de-exemplo-da-página-inicial) | Painel de exemplo da página inicial igual ao painel real | Corretiva | Teste completo do sistema | Baixa | P | *pendente* | Registrado |
-| [CR-13](#cr-13-texto-do-compare-sem-prometer-o-que-não-existe) | Texto do "Compare" sem prometer o que não existe | Corretiva | Teste completo do sistema | Baixa | P | *pendente* | Registrado |
-| [CR-14](#cr-14-mensagem-de-erro-antiga-no-cadastro) | Mensagem de erro antiga no cadastro | Corretiva | Teste completo do sistema | Baixa | P | *pendente* | Registrado |
+| [CR-11](#cr-11-confirmação-antes-de-trocar-o-plano) | Confirmação antes de trocar o plano do anúncio | Corretiva | Teste completo do sistema | Média | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/11-confirmar-plano`) |
+| [CR-12](#cr-12-painel-de-exemplo-da-página-inicial) | Painel de exemplo da página inicial igual ao painel real | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Registrado |
+| [CR-13](#cr-13-texto-do-compare-sem-prometer-o-que-não-existe) | Texto do "Compare" sem prometer o que não existe | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Registrado |
+| [CR-14](#cr-14-mensagem-de-erro-antiga-no-cadastro) | Mensagem de erro antiga no cadastro | Corretiva | Teste completo do sistema | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Registrado |
 
 As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 a 0)`. A reunião está registrada na ata (2.5).
 
@@ -232,7 +232,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Risco | Baixo. A API (`PUT /api/empresas/minha/plano`) não muda |
 | Testes de regressão | Roteiro manual E1 (empresa); testes automáticos sem mudança |
 | Documentação | Esta ficha |
-| Decisão do CCB | *pendente (reunião 3)* |
+| Decisão do CCB | **Aprovado** em 04/12/2026 (4 a 0), na reunião 3 |
 
 ### CR-12: Painel de exemplo da página inicial
 
@@ -247,7 +247,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Risco | Baixo. Só texto |
 | Testes de regressão | Roteiro manual V1 e I1 |
 | Documentação | Esta ficha |
-| Decisão do CCB | *pendente (reunião 3)* |
+| Decisão do CCB | **Aprovado** em 04/12/2026 (4 a 0), na reunião 3 |
 
 ### CR-13: Texto do "Compare" sem prometer o que não existe
 
@@ -262,7 +262,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Risco | Baixo. Só texto |
 | Testes de regressão | Roteiro manual V1 e I1 |
 | Documentação | Esta ficha |
-| Decisão do CCB | *pendente (reunião 3)* |
+| Decisão do CCB | **Aprovado** em 04/12/2026 (4 a 0), na reunião 3 |
 
 ### CR-14: Mensagem de erro antiga no cadastro
 
@@ -277,7 +277,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Risco | Baixo. A validação e a API não mudam |
 | Testes de regressão | Roteiro manual L1 (cadastro e entrada) |
 | Documentação | Esta ficha |
-| Decisão do CCB | *pendente (reunião 3)* |
+| Decisão do CCB | **Aprovado** em 04/12/2026 (4 a 0), na reunião 3 |
 
 ## 2.5 Ata das reuniões do CCB
 
@@ -287,3 +287,4 @@ Uma linha por reunião. A reunião pode ser presencial, por chamada ou por mensa
 |---|---|---|---|---|---|
 | 1 | 03/12/2026, 14:58 às 15:09 | Votação por mensagem no grupo do WhatsApp ([print](evidencias/ccb-1-votacao.jpg)) | Os 4 membros (quórum atingido) | CR-01 a CR-09 e a escolha do gerente de configuração | Unanimidade (4 a 0), como proposto: CR-01, CR-02, CR-03, CR-05 e CR-06 aprovados; CR-04 aprovado com a opção A; CR-07 (emergencial) confirmado; CR-08 e CR-09 adiados para a próxima versão; Gustavo Fernandes escolhido como gerente de configuração |
 | 2 | 03/12/2026, 17:54 às 17:55 | Votação por mensagem no grupo do WhatsApp ([print](evidencias/ccb-2-votacao.jpg)) | Gustavo Fernandes (autor da proposta), João Victor Gonçalves e Filipi Vieira Giaconete (quórum de 3 atingido). Ausente: Samuel da Silva | CR-10 e a liberação da versão `v1.1.0` | 3 a 0, como proposto: CR-10 aprovado; versão `v1.1.0` aprovada para ser marcada depois da auditoria, com a `v1.0.0` como linha de base. CR-08 e CR-09 continuam adiados |
+| 3 | 03/12/2026, 23:43, a 04/12/2026, 05:22 | Votação por mensagem no grupo do WhatsApp ([print](evidencias/ccb-3-votacao.jpg)) | Os 4 membros (quórum atingido): Gustavo Fernandes (autor da proposta), João Victor Gonçalves, Samuel da Silva e Filipi Vieira Giaconete | CR-11 a CR-14 (achados do teste completo do sistema) para a versão `v1.1.1` | 4 a 0, como proposto: CR-11, CR-12, CR-13 e CR-14 aprovados |
