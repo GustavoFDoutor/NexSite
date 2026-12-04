@@ -65,6 +65,8 @@ async function iniciarEdicaoEmpresa() {
 
     area.replaceChildren(criar('p', 'vazio', 'Carregando…'));
     let minhaInicial; // a empresa como está no servidor (dados do anúncio e plano)
+    let planoAtual = null; // CR-11: plano atual, para o texto da confirmação de troca
+    const ROTULOS_PLANO = { GRATUITO: 'Gratuito', NORMAL: 'Normal', PATROCINADO: 'Patrocinado' };
     try {
         await camposEmpresaProntos; // opções de categoria, tipos e estados
         minhaInicial = await chamarApiAutenticada('/empresas/minha');
@@ -89,6 +91,7 @@ async function iniciarEdicaoEmpresa() {
     function desenharPlano(minha) {
         const secao = document.getElementById('planoEmpresa');
         if (!secao) return;
+        planoAtual = minha;
         secao.hidden = false;
         const atual = document.getElementById('planoAtual');
         atual.replaceChildren(document.createTextNode('Seu plano: '), criar('b', null, minha.planoRotulo));
@@ -110,6 +113,19 @@ async function iniciarEdicaoEmpresa() {
     const statusPlano = document.getElementById('planoStatus');
     document.querySelectorAll('#planoEmpresa .plano-opcao').forEach((botao) => {
         botao.addEventListener('click', async () => {
+            if (botao.classList.contains('atual')) return;
+            // CR-11: troca de plano só depois de confirmar (e avisando se ainda há dias grátis)
+            const novo = ROTULOS_PLANO[botao.dataset.plano] || botao.dataset.plano;
+            const aindaGratis = planoAtual && planoAtual.plano === 'GRATUITO' && planoAtual.gratisAte && !planoAtual.gratisVencido;
+            const ok = await confirmar({
+                titulo: `Mudar para ${novo}?`,
+                texto: aindaGratis
+                    ? `Os dias grátis que faltam (até ${formatarData(planoAtual.gratisAte)}) serão perdidos e o anúncio passa para o plano ${novo}.`
+                    : `O anúncio passa para o plano ${novo}.`,
+                acao: 'Mudar plano',
+                perigo: false
+            });
+            if (!ok) return;
             const botoes = document.querySelectorAll('#planoEmpresa .plano-opcao');
             botoes.forEach((b) => { b.disabled = true; });
             statusPlano.className = 'seg-status';
