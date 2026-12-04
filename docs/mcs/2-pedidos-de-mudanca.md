@@ -59,7 +59,7 @@ Cada pedido responde, antes de ir ao CCB:
 | [CR-07](#cr-07-prévias-do-site-por-branch-no-cloudflare) | Prévias do site por branch no Cloudflare | Adaptativa | Falha do check no PR #1 | Alta (Emergencial) | P | Confirmado em 03/12/2026 (4 a 0) | Concluído (PR #1) |
 | [CR-08](#cr-08-filtros-ativos-visíveis-no-celular) | Filtros ativos visíveis no celular | Perfectiva | P04 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
 | [CR-09](#cr-09-página-de-ajuda) | Página de Ajuda | Perfectiva | P06 | Baixa | M | Adiado em 03/12/2026 (4 a 0) | Adiado |
-| [CR-10](#cr-10-rótulos-nas-buscas-da-administração) | Rótulos nas buscas da Administração | Corretiva | Encontrado ao implementar o CR-02 | Baixa | P | Aprovado em 03/12/2026 (3 a 0, 1 ausente) | Implementado (branch `cr/10-rotulos-admin`) |
+| [CR-10](#cr-10-rótulos-nas-buscas-da-administração) | Rótulos nas buscas da Administração | Corretiva | Encontrado ao implementar o CR-02 | Baixa | P | Aprovado em 03/12/2026 (3 a 0, 1 ausente) | Concluído (PR #9) |
 
 As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 a 0)`. A reunião está registrada na ata (2.5).
 
