@@ -451,6 +451,20 @@ function iniciarAvaliacoes(empresa) {
 
     // ---------- denunciar uma avaliação ----------
     // Qualquer pessoa ou empresa logada pode denunciar (menos a própria avaliação). O admin modera pelo painel.
+
+    // CR-19: ids das avaliações desta empresa que a conta logada já denunciou (pedido uma vez só por página).
+    // Sem login, admin ou erro: conjunto vazio, e os botões ficam como estão (o servidor continua recusando a repetida).
+    async function buscarDenunciadas() {
+        const usuario = obterUsuarioLogado();
+        if (!usuario || !usuario.token || usuario.tipoPerfil === 'ADMIN') return new Set();
+        try {
+            return new Set(await chamarApiAutenticada(`${base}/denunciadas-por-mim`));
+        } catch (_) {
+            return new Set();
+        }
+    }
+    const denunciadas = buscarDenunciadas();
+
     function comDenuncia(item, av) {
         const usuario = obterUsuarioLogado();
         if (usuario && usuario.tipoPerfil === 'ADMIN') return item;
@@ -459,6 +473,12 @@ function iniciarAvaliacoes(empresa) {
         const botao = criar('button', 'av-denunciar', 'Denunciar');
         botao.dataset.denunciar = String(av.id);
         item.append(botao);
+        // CR-19: já denunciada por esta conta (em outra visita): mostra "Denunciada" no lugar do botão
+        denunciadas.then((ids) => {
+            if (!ids.has(av.id)) return;
+            botao.disabled = true;
+            botao.textContent = 'Denunciada';
+        });
         ligarBotaoDenuncia(botao, item, {
             id: 'av-' + av.id,
             pergunta: 'Por que esta avaliação deve ser revista?',
