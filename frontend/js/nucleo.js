@@ -438,11 +438,14 @@ function criarCartaoLista(e) {
     const acoes = criar('div', 'co-actions');
     const ver = criar('a', 'co-btn', 'Ver empresa');
     ver.href = linkPerfil(e);
-    const favorito = criar('button', 'co-fav');
-    favorito.type = 'button';
-    favorito.dataset.id = e.id;
-    pintarCoracao(favorito, ehFavorita(e.id));
-    acoes.append(ver, favorito);
+    acoes.append(ver);
+    if (mostrarBotaoFavoritar()) {
+        const favorito = criar('button', 'co-fav');
+        favorito.type = 'button';
+        favorito.dataset.id = e.id;
+        pintarCoracao(favorito, ehFavorita(e.id));
+        acoes.append(favorito);
+    }
 
     linha.append(corpo, acoes);
     return linha;
@@ -775,6 +778,13 @@ function msgNaoFavorita(usuario) {
 function usuarioPodeFavoritar() {
     const usuario = obterUsuarioLogado();
     return Boolean(usuario && usuario.token && usuario.tipoPerfil === 'USUARIO');
+}
+
+// CR-16: o botão de favoritar aparece para quem pode usar (conta de usuário) e para quem não entrou
+// (o clique convida a entrar). Contas de empresa e de administrador nunca favoritam, então não veem o botão.
+function mostrarBotaoFavoritar() {
+    const usuario = obterUsuarioLogado();
+    return !usuario || !usuario.token || usuario.tipoPerfil === 'USUARIO';
 }
 
 async function carregarFavoritos() {
