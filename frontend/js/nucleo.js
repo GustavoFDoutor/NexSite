@@ -443,6 +443,7 @@ function criarCartaoLista(e) {
         const favorito = criar('button', 'co-fav');
         favorito.type = 'button';
         favorito.dataset.id = e.id;
+        favorito.dataset.nome = e.nome;
         pintarCoracao(favorito, ehFavorita(e.id));
         acoes.append(favorito);
     }
@@ -810,7 +811,11 @@ function ehFavorita(id) {
 function pintarCoracao(botao, favorita) {
     botao.classList.toggle('favorita', favorita);
     botao.setAttribute('aria-pressed', String(favorita));
-    botao.setAttribute('aria-label', favorita ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
+    // CR-17: com o nome da empresa (data-nome), o leitor de tela diferencia os corações da lista
+    const nome = botao.dataset.nome;
+    botao.setAttribute('aria-label', nome
+        ? (favorita ? `Remover ${nome} dos favoritos` : `Adicionar ${nome} aos favoritos`)
+        : (favorita ? 'Remover dos favoritos' : 'Adicionar aos favoritos'));
     if (botao.classList.contains('p-fav')) botao.textContent = favorita ? '♥ Favorita' : '♡ Favoritar';
     else botao.textContent = favorita ? '♥' : '♡';
 }
