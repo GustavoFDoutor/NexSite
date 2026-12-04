@@ -180,14 +180,14 @@ Feita em 04/12/2026 sobre a `main` no commit `4d206e5` (merge do PR #20), com os
 |---|---|
 | Versão auditada | `v1.1.1` (candidata: `main` em `4d206e5`) |
 | Data | 04/12/2026 |
-| Auditores | Gustavo Fernandes (gerente de configuração) e João Victor Gonçalves, que não implementou os pedidos (4.1). *Conferência dele: pendente* |
+| Auditores | Gustavo Fernandes (gerente de configuração) e João Victor Gonçalves, que não implementou os pedidos (4.1). Conferência dele em 04/12/2026, às 17:09 ([print](evidencias/ccb-6-votacao.jpg)) |
 | Pedidos incluídos | CR-11 a CR-20 (10 pedidos) |
 | Itens F1–F4 | OK. Detalhes abaixo |
 | Itens G1–G6, Q1–Q5 | OK. O G6 fecha com a criação da tag (veja "Fechamento"). Detalhes abaixo |
 | Testes automáticos | OK: **325 testes, 0 falhas, 0 erros** (`mvn test` no PC em 04/12/2026, banco `nexsite_test`, sobre `4d206e5`): os 316 da `v1.1.0` mais 9 novos (3 do CR-19 e 6 do CR-20). Os testes também passaram no GitHub Actions nos PRs #11 a #20 |
 | Roteiro manual | Três rodadas no PC com dados de teste: a completa (16 itens) depois do CR-14, uma depois do CR-18 e a final depois do CR-20, mais a conferência do site no ar sem login. Sem regressão. Detalhes abaixo |
 | Não conformidades | Nenhuma |
-| Conclusão | *Pendente*: liberada depois da conferência do segundo auditor, da votação da reunião 6 e do merge deste fechamento |
+| Conclusão | **Liberada** em 04/12/2026 (reunião 6, 3 a 0), depois da conferência do segundo auditor e do merge deste fechamento (veja "Fechamento") |
 
 ### Detalhe dos itens
 
@@ -253,4 +253,14 @@ Site no ar (sem login): as mudanças dos 10 pedidos publicadas (arquivos `js/` e
 
 ### Fechamento
 
-*A preencher depois da conferência do segundo auditor e da reunião 6.*
+As pendências que impediam a liberação foram resolvidas em 04/12/2026:
+
+| Pendência | Como foi resolvida |
+|---|---|
+| Reabertura do CR-19 e do CR-20 (F1) | Adiados na reunião 4 e reabertos e aprovados na reunião 5 (4 a 0), registrada na ata (2.5) com print em `evidencias/ccb-5-votacao.jpg` |
+| Segundo auditor (4.1) | João Victor Gonçalves conferiu esta auditoria ("Conferido", 17:09, [print](evidencias/ccb-6-votacao.jpg)) |
+| Votação da liberação | Reunião 6, 3 a 0 (Samuel da Silva ausente; quórum de 3 atingido), registrada na ata (2.5) |
+| Documentação final | CR-15 a CR-20 marcados como "Concluído (PR #15…#20)" e esta conclusão atualizada, num pull request só de documentação (`docs/fechamento-v1.1.1`) |
+| Tag e *release* (G6) | Criadas depois do merge do fechamento: `v1.1.1` no merge do fechamento |
+
+A `v1.1.1` é, portanto, o merge do pull request de fechamento. O código é o mesmo do merge do PR #20; só a documentação muda.
