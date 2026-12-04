@@ -357,7 +357,7 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | ICs afetados | IC-01: `js/perfil.js`; API: rota nova `GET /api/empresas/{empresaId}/avaliacoes/denunciadas-por-mim` (`DenunciaController`, `DenunciaService`, `DenunciaRepository`), com o teste novo `DenunciadasPorMimTest` (3 casos) |
 | Risco | Médio. Mexe na API e nos testes perto da entrega |
 | Testes de regressão | `mvn test` e roteiro manual P1 |
-| Documentação | Esta ficha |
+| Documentação | Esta ficha e a tabela de rotas do `README.md` |
 | Proposta | Na reunião 4: adiar para a próxima versão (mexe na API e o efeito é só visual). Reaberto em 04/12/2026 pelo gerente de configuração, com a proposta de incluir na `v1.1.1`, porque ainda havia tempo antes da entrega |
 | Decisão do CCB | **Adiado** em 04/12/2026 (4 a 0), na reunião 4. A reabertura está em votação na reunião 5 |
 
