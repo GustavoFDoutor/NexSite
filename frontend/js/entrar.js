@@ -76,6 +76,10 @@ function iniciarEntrada() {
             link.href = 'login.html?retorno=' + encodeURIComponent(retorno);
         });
 
+        // CR-14: quando o próprio navegador barra o envio (ex.: e-mail sem "@"), o "submit" nem acontece.
+        // O evento "invalid" não sobe para o form, por isso a escuta é na fase de captura.
+        cadastroForm.addEventListener('invalid', () => limparErroNoFormulario(caixaErro), true);
+
         cadastroForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (botao.disabled) return;
