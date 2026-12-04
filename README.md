@@ -208,6 +208,7 @@ O teste de sistema (`sistema/FluxoCompletoSistemaTest`) é um roteiro só, mostr
 | `GET /api/avaliacoes/minhas` | avaliações da pessoa logada (paginado, máx. 20; 401 sem login, 403 para empresa) |
 | `PUT /api/empresas/minha/plano` | trocar o plano da empresa logada (`{"plano": "NORMAL"}` ou `"PATROCINADO"`; o gratuito só vale no começo) |
 | `PUT /api/conta/email`, `PUT /api/conta/senha`, `PUT /api/conta/inativar` | trocar e-mail ou senha, ou inativar a conta logada (pedem `senhaAtual`; o admin não troca o e-mail: 403; trocar a senha encerra as outras sessões, inativar encerra todas; o login reativa e responde `"reativada": true`) |
+| `PUT /api/conta/nome` | a pessoa corrige o próprio nome (CR-20; `{"nome": "Ana Souza"}`; mesmas regras do cadastro; devolve `{"nome": ...}`; 403 para empresa e admin) |
 | `GET /api/favoritos`, `PUT` / `DELETE /api/favoritos/{empresaId}` | favoritos |
 | `POST /api/avaliacoes/{id}/denuncias` | denunciar uma avaliação (`{"motivo": "OFENSIVA", "detalhe": "..."}`; 204; o próprio autor e o admin não podem; repetir dá 400) |
 | `GET /api/empresas/{id}/avaliacoes/denunciadas-por-mim` | ids das avaliações da empresa que a conta logada já denunciou (CR-19; o perfil mostra "Denunciada"; 401 sem login; lista vazia para o admin) |

@@ -2,6 +2,7 @@ package com.nexsite.backend.service;
 
 import com.nexsite.backend.dto.InativarContaDTO;
 import com.nexsite.backend.dto.TrocaEmailDTO;
+import com.nexsite.backend.dto.TrocaNomeDTO;
 import com.nexsite.backend.dto.TrocaSenhaDTO;
 import com.nexsite.backend.exception.AcessoNegadoException;
 import com.nexsite.backend.exception.NaoAutenticadoException;
@@ -9,6 +10,7 @@ import com.nexsite.backend.exception.RegraNegocioException;
 import com.nexsite.backend.model.TipoPerfil;
 import com.nexsite.backend.model.Usuario;
 import com.nexsite.backend.repository.UsuarioRepository;
+import com.nexsite.backend.util.NomeUtil;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,12 +18,38 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * Dados de acesso da conta logada (pessoa ou empresa): trocar a senha e o e-mail de login.
  * As duas ações pedem a senha atual. Errar a senha atual conta no mesmo limite de tentativas do login.
+ * A pessoa também troca o próprio nome (CR-20), sem senha, com as mesmas regras do cadastro.
  */
 @Service
 public class ContaService {
 
     static final String SENHA_ATUAL_INCORRETA = "A senha atual está incorreta.";
     static final String MSG_EMAIL_DO_ADMIN = "O e-mail do administrador não pode ser trocado.";
+    static final String MSG_NOME_SO_PESSOA = "Só contas de pessoa trocam o nome aqui. O nome da empresa fica em \"Minha empresa\".";
+
+    /**
+     * CR-20: troca o nome da pessoa. Mesmas regras do cadastro (CadastroService): só letras, nome e sobrenome,
+     * e a primeira letra de cada parte em maiúscula quando vier tudo minúsculo. Devolve o nome gravado.
+     * Empresa e admin não usam esta rota: o nome da empresa é o do anúncio, e mudá-lo é outra regra.
+     */
+    @Transactional
+    public String trocarNome(Usuario logado, TrocaNomeDTO pedido) {
+        Usuario usuario = recarregar(logado);
+        if (usuario.getTipoPerfil() != TipoPerfil.USUARIO) {
+            throw new AcessoNegadoException(MSG_NOME_SO_PESSOA);
+        }
+        String nome = NomeUtil.limpar(pedido.getNome());
+        if (!NomeUtil.temSoLetras(nome)) {
+            throw new RegraNegocioException("O nome deve ter apenas letras.");
+        }
+        if (!NomeUtil.ehNomeCompleto(nome)) {
+            throw new RegraNegocioException("Informe o nome completo (nome e sobrenome).");
+        }
+        nome = NomeUtil.capitalizar(nome);
+        usuario.setNome(nome);
+        usuarioRepository.save(usuario);
+        return nome;
+    }
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;

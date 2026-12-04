@@ -19,6 +19,8 @@ h2{font-size:19px;font-weight:600;}
 .dados{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 .dados dt{font-size:13px;color:var(--muted);font-weight:600;}
 .dados dd{font-size:16px;margin-top:2px;overflow-wrap:anywhere;}
+.troca-nome{margin-top:22px;max-width:420px;}
+.troca-nome .field{margin-bottom:12px;}
 
 /* ===== Favoritas (cartões com coração) ===== */
 .co-fav{

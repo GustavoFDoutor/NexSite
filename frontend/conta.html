@@ -45,6 +45,16 @@
         <div><dt>Nome</dt><dd id="contaNome"></dd></div>
         <div><dt>E-mail</dt><dd id="contaEmail"></dd></div>
       </dl>
+      <!-- CR-20: corrigir o próprio nome (PUT /api/conta/nome) -->
+      <form id="formTrocaNome" class="troca-nome" novalidate>
+        <div class="field">
+          <label for="novoNome">Corrigir o nome</label>
+          <input type="text" id="novoNome" maxlength="150" autocomplete="name" aria-describedby="dicaNome">
+          <p class="hint" id="dicaNome">Nome e sobrenome, só com letras.</p>
+        </div>
+        <button type="submit" class="btn-seg">Salvar nome</button>
+        <p class="seg-status" id="statusNome" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <section class="card bloco" aria-labelledby="tituloFavoritas">

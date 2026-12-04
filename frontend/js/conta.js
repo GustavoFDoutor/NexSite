@@ -51,6 +51,40 @@ async function iniciarConta() {
 
     const sessaoVencida = (erro) => erro instanceof ErroApi && erro.status === 401;
 
+    // ---------- Corrigir o nome (CR-20) ----------
+    const formNome = document.getElementById('formTrocaNome');
+    const campoNome = document.getElementById('novoNome');
+    const statusNome = document.getElementById('statusNome');
+    campoNome.value = usuario.nome;
+
+    function mostrarStatusNome(texto, erro) {
+        statusNome.className = 'seg-status' + (erro ? ' erro' : '');
+        statusNome.textContent = texto;
+    }
+
+    formNome.addEventListener('submit', async (evento) => {
+        evento.preventDefault();
+        const nome = campoNome.value.trim().replace(/\s+/g, ' ');
+        if (!nome) { mostrarStatusNome('Informe o nome.', true); return; }
+        if (nome === obterUsuarioLogado()?.nome) { mostrarStatusNome('Esse já é o seu nome.', true); return; }
+        const botao = formNome.querySelector('button[type="submit"]');
+        botao.disabled = true;
+        mostrarStatusNome('Salvando…', false);
+        try {
+            const resposta = await chamarApiAutenticada('/conta/nome', { method: 'PUT', corpo: { nome } });
+            guardarNoUsuarioLogado('nome', resposta.nome);
+            document.getElementById('contaNome').textContent = resposta.nome;
+            campoNome.value = resposta.nome;
+            renderizarCabecalho(); // o nome do cabeçalho muda na hora
+            mostrarStatusNome('Nome alterado.', false);
+        } catch (erro) {
+            if (sessaoVencida(erro)) { pedirLogin('Sua sessão expirou. Entre novamente para ver a sua conta.'); return; }
+            mostrarStatusNome(mensagemDoErro(erro), true);
+        } finally {
+            botao.disabled = false;
+        }
+    });
+
     // ---------- Minhas favoritas ----------
     const gradeFavoritas = document.getElementById('contaFavoritas');
     const verTodas = document.getElementById('verTodasFavoritas');

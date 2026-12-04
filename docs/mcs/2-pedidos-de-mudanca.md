@@ -69,7 +69,7 @@ Cada pedido responde, antes de ir ao CCB:
 | [CR-17](#cr-17-nome-da-empresa-no-botão-de-favoritar) | Nome da empresa no botão de favoritar (leitor de tela) | Corretiva | Teste completo do sistema (achado 8) | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/17-nome-no-favorito`) |
 | [CR-18](#cr-18-comentário-errado-sobre-a-contagem-de-cliques) | Comentário errado sobre a contagem de cliques | Corretiva | Teste completo do sistema (achado 9) | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/18-comentario-cliques`) |
 | [CR-19](#cr-19-denunciar-de-novo-depois-de-recarregar) | "Denunciar" de novo depois de recarregar | Corretiva | Teste completo do sistema (achado 6) | Baixa | M | Adiado em 04/12/2026 (4 a 0); reaberto e aprovado em 04/12/2026 (4 a 0), na reunião 5 | Implementado (branch `cr/19-denuncia-marcada`) |
-| [CR-20](#cr-20-editar-o-próprio-nome) | Editar o próprio nome em Minha conta | Perfectiva | Teste completo do sistema (achado 7) | Baixa | M | Adiado em 04/12/2026 (4 a 0) | Adiado |
+| [CR-20](#cr-20-editar-o-próprio-nome) | Editar o próprio nome em Minha conta | Perfectiva | Teste completo do sistema (achado 7) | Baixa | M | Adiado em 04/12/2026 (4 a 0); reaberto e aprovado em 04/12/2026 (4 a 0), na reunião 5 | Implementado (branch `cr/20-editar-nome`) |
 
 As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 a 0)`. A reunião está registrada na ata (2.5).
 
@@ -370,12 +370,12 @@ As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada 
 | Tipo · Prioridade · Tamanho | Perfectiva · Baixa · M (algumas horas) |
 | Descrição | Em "Minha conta", a pessoa troca o e-mail e a senha, mas não o nome. Quem digitou o nome errado no cadastro não tem como corrigir. |
 | Mudança proposta | Rota nova na API para a pessoa trocar o próprio nome, com validação e testes, e o campo em "Minha conta". |
-| ICs afetados | IC-01: `js/conta.js`, `conta.html`; API: conta, com testes automáticos novos |
+| ICs afetados | IC-01: `conta.html`, `css/conta.css`, `js/conta.js`; API: rota nova `PUT /api/conta/nome` (`ContaController`, `ContaService`, `TrocaNomeDTO`), só para conta de pessoa e com as mesmas regras de nome do cadastro; testes novos em `ContaServiceTest` (3 casos) e `TrocaNomeTest` (3 casos) |
 | Risco | Médio. Mexe na API e nos testes perto da entrega |
 | Testes de regressão | `mvn test` e roteiro manual C1 |
-| Documentação | Esta ficha |
-| Proposta | Adiar para a próxima versão |
-| Decisão do CCB | **Adiado** em 04/12/2026 (4 a 0), na reunião 4, para a próxima versão |
+| Documentação | Esta ficha e a tabela de rotas do `README.md` |
+| Proposta | Na reunião 4: adiar para a próxima versão. Reaberto em 04/12/2026 pelo gerente de configuração, com a proposta de incluir na `v1.1.1`, porque ainda havia tempo antes da entrega. O nome da empresa continua mudando só pelo anúncio ("Minha empresa") |
+| Decisão do CCB | **Adiado** em 04/12/2026 (4 a 0), na reunião 4. **Reaberto e aprovado** em 04/12/2026 (4 a 0), na reunião 5, para a `v1.1.1` |
 
 ## 2.5 Ata das reuniões do CCB
 
