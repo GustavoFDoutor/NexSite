@@ -68,13 +68,8 @@ Cada pedido responde, antes de ir ao CCB:
 | [CR-16](#cr-16-botão-de-favoritar-escondido-para-empresa-e-admin) | Botão de favoritar escondido para empresa e admin | Corretiva | Teste completo do sistema (achado 5) | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/16-esconder-favoritar`) |
 | [CR-17](#cr-17-nome-da-empresa-no-botão-de-favoritar) | Nome da empresa no botão de favoritar (leitor de tela) | Corretiva | Teste completo do sistema (achado 8) | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/17-nome-no-favorito`) |
 | [CR-18](#cr-18-comentário-errado-sobre-a-contagem-de-cliques) | Comentário errado sobre a contagem de cliques | Corretiva | Teste completo do sistema (achado 9) | Baixa | P | Aprovado em 04/12/2026 (4 a 0) | Implementado (branch `cr/18-comentario-cliques`) |
-<<<<<<< HEAD
-| [CR-19](#cr-19-denunciar-de-novo-depois-de-recarregar) | "Denunciar" de novo depois de recarregar | Corretiva | Teste completo do sistema (achado 6) | Baixa | M | Adiado em 04/12/2026 (4 a 0); reaberto, em votação na reunião 5 | Implementado (branch `cr/19-denuncia-marcada`) |
 | [CR-20](#cr-20-editar-o-próprio-nome) | Editar o próprio nome em Minha conta | Perfectiva | Teste completo do sistema (achado 7) | Baixa | M | Adiado em 04/12/2026 (4 a 0); reaberto e aprovado em 04/12/2026 (4 a 0), na reunião 5 | Implementado (branch `cr/20-editar-nome`) |
-=======
 | [CR-19](#cr-19-denunciar-de-novo-depois-de-recarregar) | "Denunciar" de novo depois de recarregar | Corretiva | Teste completo do sistema (achado 6) | Baixa | M | Adiado em 04/12/2026 (4 a 0); reaberto e aprovado em 04/12/2026 (4 a 0), na reunião 5 | Implementado (branch `cr/19-denuncia-marcada`) |
-| [CR-20](#cr-20-editar-o-próprio-nome) | Editar o próprio nome em Minha conta | Perfectiva | Teste completo do sistema (achado 7) | Baixa | M | Adiado em 04/12/2026 (4 a 0) | Adiado |
->>>>>>> cr/19-denuncia-marcada
 
 As colunas **Decisão do CCB** e **Situação** são atualizadas depois de cada reunião, no formato `Aprovado em DD/MM/AAAA (4 a 0)`. A reunião está registrada na ata (2.5).
 
