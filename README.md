@@ -4,6 +4,84 @@ Plataforma onde empresas se anunciam e pessoas descobrem negócios que ainda nã
 
 > *"Enquanto o Google ajuda você a achar o que já procura, o NexSite ajuda você a descobrir o que ainda não conhecia."*
 
+## Guia para a avaliação
+
+Onde está cada item pedido no Projeto Integrador, separado por disciplina. Cada link abre o documento já na parte certa.
+
+### Ver funcionando
+
+> O primeiro acesso do dia pode levar **até 3 minutos**: a API fica num plano gratuito e "dorme" quando ninguém usa. Depois disso, responde na hora.
+
+| Link | O que mostra |
+|---|---|
+| [Página inicial](https://nexsite.gustavofdoutor.workers.dev) | Categorias, destaques e novidades para descobrir empresas |
+| [Busca já filtrada](https://nexsite.gustavofdoutor.workers.dev/busca?categorias=ALIMENTACAO&ordem=melhores) | Filtros guardados no endereço e o ranking "Mais bem avaliadas", que pesa a quantidade de avaliações |
+| [Perfil de uma empresa](https://nexsite.gustavofdoutor.workers.dev/perfil?id=1) | Fotos, preços, contatos e avaliações (empresa fictícia, de demonstração) |
+| [Saúde da API](https://nexsite-api.onrender.com/actuator/health) | `{"status":"UP"}` quando a API está no ar e consegue falar com o banco |
+| [Versão no ar (`v1.1.1`)](https://github.com/GustavoFDoutor/NexSite/releases/tag/v1.1.1) | A versão publicada, auditada antes de ser liberada |
+
+### Interação Humano-Computador (IHC)
+
+| Pedido | Onde está |
+|---|---|
+| Análise contextual e modelo de usuário | [1. Análise contextual](docs/ihc/1-analise-contextual.md) |
+| Modelagem de tarefas e projeto de diálogo | [2. Tarefas e diálogo](docs/ihc/2-tarefas-e-dialogo.md) |
+| Prototipação e apresentação visual (baixa, média e alta fidelidade) | [3. Protótipos](docs/ihc/3-prototipos.md) e as imagens em [`docs/ihc/prototipos`](docs/ihc/prototipos) |
+| Heurísticas de Nielsen | [4. Heurísticas de Nielsen](docs/ihc/4-heuristicas-nielsen.md) |
+| Acessibilidade | [5. Acessibilidade](docs/ihc/5-acessibilidade.md) |
+
+### Gerência de Configuração e Mudanças (MCS)
+
+| Pedido | Onde está |
+|---|---|
+| Registro e classificação dos pedidos de mudança (mínimo de 5) | [Classificação](docs/mcs/2-pedidos-de-mudanca.md#22-classificação) e o [registro dos 20 pedidos](docs/mcs/2-pedidos-de-mudanca.md#24-registro-dos-pedidos), CR-01 a CR-20 |
+| Avaliação de impacto e fluxo de aprovação do CCB | [Fluxo de um pedido](docs/mcs/2-pedidos-de-mudanca.md#21-fluxo-de-um-pedido), [avaliação de impacto](docs/mcs/2-pedidos-de-mudanca.md#23-avaliação-de-impacto) e as [atas das reuniões do CCB](docs/mcs/2-pedidos-de-mudanca.md#25-ata-das-reuniões-do-ccb) |
+| Controle de versão e itens de configuração (ICs) | [Itens de configuração](docs/mcs/1-plano-de-configuracao.md#12-itens-de-configuração-ics), [versionamento](docs/mcs/1-plano-de-configuracao.md#13-versionamento), [branches](docs/mcs/1-plano-de-configuracao.md#14-branches) e as [versões publicadas](https://github.com/GustavoFDoutor/NexSite/releases) |
+| Qualidade de código, modularização e documentação técnica | [3. Qualidade e documentação](docs/mcs/3-qualidade-e-documentacao.md) e a [arquitetura](docs/ARQUITETURA.md) |
+| Auditoria e testes de regressão | [4. Auditoria e regressão](docs/mcs/4-auditoria-e-regressao.md), com a [auditoria da `v1.1.1`](docs/mcs/4-auditoria-e-regressao.md#48-auditoria-da-versão-v111-antes-da-liberação) |
+| Commits | [Histórico da `main`](https://github.com/GustavoFDoutor/NexSite/commits/main) |
+| Branches | [Todas as branches](https://github.com/GustavoFDoutor/NexSite/branches/all) (`cr/...`, `docs/...`, `fix/...`) |
+| Pull requests | [Todos os pull requests](https://github.com/GustavoFDoutor/NexSite/pulls?q=is%3Apr), com revisão, aprovação e checks |
+
+Resumo do processo: [docs/mcs/README.md](docs/mcs/README.md).
+
+### Teste de software
+
+| Pedido | Onde está |
+|---|---|
+| Testes unitários | Pastas [`util`](backend/src/test/java/com/nexsite/backend/util), [`service`](backend/src/test/java/com/nexsite/backend/service), [`repository`](backend/src/test/java/com/nexsite/backend/repository), [`config`](backend/src/test/java/com/nexsite/backend/config) e [`exception`](backend/src/test/java/com/nexsite/backend/exception): regras testadas sem banco |
+| Testes de integração | Pasta [`integracao`](backend/src/test/java/com/nexsite/backend/integracao): Spring com o PostgreSQL de verdade |
+| Teste de sistema (fim a fim) | [`FluxoCompletoSistemaTest`](backend/src/test/java/com/nexsite/backend/sistema/FluxoCompletoSistemaTest.java): o fluxo completo de uso em 17 etapas, do cadastro da empresa até a moderação pelo admin |
+| Como rodar e onde ver o resultado | Seção [Testes](#4-testes) deste README. São 325 testes, que rodam sozinhos no GitHub a cada envio ([aba *Actions*](https://github.com/GustavoFDoutor/NexSite/actions)) |
+
+### Gerenciamento de banco de dados
+
+| Pedido | Onde está |
+|---|---|
+| Qual plataforma | [1.1 Plataforma](docs/ARQUITETURA.md#11-plataforma) |
+| Multi-tenant ou single-tenant | [1.2 Single-tenant ou multi-tenant?](docs/ARQUITETURA.md#12-single-tenant-ou-multi-tenant) |
+| Modelagem | [1.3 Modelagem](docs/ARQUITETURA.md#13-modelagem) |
+| Arquitetura | [1.4 Arquitetura de acesso ao banco](docs/ARQUITETURA.md#14-arquitetura-de-acesso-ao-banco) |
+| Infraestrutura | [1.5 Infraestrutura do banco](docs/ARQUITETURA.md#15-infraestrutura-do-banco) |
+| Backup | [1.6 Backup e restauração](docs/ARQUITETURA.md#16-backup-e-restauração) e o script [`scripts/backup-banco.ps1`](scripts/backup-banco.ps1) |
+| Segurança | [1.7 Segurança dos dados](docs/ARQUITETURA.md#17-segurança-dos-dados) |
+
+### Desenvolvimento de sistemas distribuídos
+
+| Pedido | Onde está |
+|---|---|
+| A aplicação | [2.1 A aplicação](docs/ARQUITETURA.md#21-a-aplicação) |
+| Arquitetura e camadas | [2.2 Arquitetura e camadas](docs/ARQUITETURA.md#22-arquitetura-e-camadas) |
+| Componentes | [2.3 Componentes](docs/ARQUITETURA.md#23-componentes) |
+| Serviços e integrações | [2.4 Serviços e integrações](docs/ARQUITETURA.md#24-serviços-e-integrações) |
+| Protocolos | [2.5 Protocolos](docs/ARQUITETURA.md#25-protocolos) |
+| Provisionamento | [2.6 Provisionamento](docs/ARQUITETURA.md#26-provisionamento) |
+| Orquestração | [2.7 Orquestração](docs/ARQUITETURA.md#27-orquestração) |
+| Observabilidade | [2.8 Observabilidade](docs/ARQUITETURA.md#28-observabilidade) |
+| Segurança | [2.9 Segurança](docs/ARQUITETURA.md#29-segurança) |
+
+Os testes que comprovam essas duas partes estão em [Testes que comprovam o que está aqui](docs/ARQUITETURA.md#testes-que-comprovam-o-que-está-aqui).
+
 ## O que já funciona
 
 **Para quem procura empresas**

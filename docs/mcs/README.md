@@ -5,9 +5,9 @@ Como o NexSite controla o que muda, quem decide e como se garante que nada quebr
 | Parte | Documento | Conteúdo |
 |---|---|---|
 | 1 | [Plano de gerência de configuração](1-plano-de-configuracao.md) | Papéis, os 17 itens de configuração (ICs), versionamento semântico e linha de base, branches, regras da `main`, commits, pull requests e mudanças urgentes |
-| 2 | [Pedidos de mudança e o CCB](2-pedidos-de-mudanca.md) | Fluxo de aprovação, classificação, avaliação de impacto e o registro dos pedidos CR-01 a CR-10 |
+| 2 | [Pedidos de mudança e o CCB](2-pedidos-de-mudanca.md) | Fluxo de aprovação, classificação, avaliação de impacto, o registro dos pedidos CR-01 a CR-20 e as atas das 6 reuniões do CCB |
 | 3 | [Qualidade, modularização e documentação](3-qualidade-e-documentacao.md) | Camadas da API, organização do site, testes automáticos, padrões de código e documentação técnica |
-| 4 | [Auditoria e testes de regressão](4-auditoria-e-regressao.md) | Checklists de auditoria, roteiro de regressão, modelo de relatório e a auditoria da linha de base `v1.0.0` |
+| 4 | [Auditoria e testes de regressão](4-auditoria-e-regressao.md) | Checklists de auditoria, roteiro de regressão, modelo de relatório e as auditorias da linha de base `v1.0.0` e das versões `v1.1.0` e `v1.1.1` |
 
 ## Resumo do processo
 
